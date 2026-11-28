@@ -1,6 +1,6 @@
 # MedicineBank Production Database Schema & Migration Guide
 
-This document contains the verified production schema configuration for **MedicineBank Data** (`igfooetzorzhhvpakgqa.supabase.co`).
+This document contains the verified production schema configuration for **MedicineBank Data** (`vnkrrolvmcdvdmyphfxo.supabase.co`).
 
 ---
 
