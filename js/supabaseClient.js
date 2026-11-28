@@ -16,8 +16,8 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  const SUPABASE_URL = 'https://igfooetzorzhhvpakgqa.supabase.co';
-  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlnZm9vZXR6b3J6aGh2cGFrZ3FhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg5ODg2NTksImV4cCI6MjEwNDU2NDY1OX0.1XLeeRi4KFJptk73JKx_vs0FlO5EXM17KIyFSaKWLCA';
+  const SUPABASE_URL = 'https://vnkrrolvmcdvdmyphfxo.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZua3Jyb2x2bWNkdmRteXBoZnhvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NzI5MDMsImV4cCI6MjExMTQ0ODkwM30.gq77Z-OIJOqGdNT4ncwmfJudnH3bCMjjlUGi8NslKrk';
   const MATERIALS_BUCKET = 'materials';
   const MAX_FLASH_UPLOAD_BYTES = 50 * 1024 * 1024; // 50 MB standard Supabase limit
 
