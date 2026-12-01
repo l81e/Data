@@ -13,15 +13,15 @@
     var hash = window.location.hash || '';
 
     // Route clean URLs to their corresponding HTML files on GitHub Pages
-    if (path === '/flash' || path === '/flash/' || path.startsWith('/flash?')){
+    if (path === '/flash' || path === '/flash/'){
       window.location.replace(window.location.origin + '/flash.html' + search + hash);
       return;
     }
-    if (path === '/flashmake' || path === '/flashmake/' || path.startsWith('/flashmake?')){
+    if (path === '/flashmake' || path === '/flashmake/'){
       window.location.replace(window.location.origin + '/flashmake.html' + search + hash);
       return;
     }
-    if (path === '/imagetool' || path === '/imagetool/' || path.startsWith('/imagetool?')){
+    if (path === '/imagetool' || path === '/imagetool/'){
       window.location.replace(window.location.origin + '/imagetool.html' + search + hash);
       return;
     }
@@ -32,7 +32,7 @@
 
     // Capture date routes (e.g. /11-9-2026) and bounce to index.html
     var full = path + search + hash;
-    sessionStorage.setItem('mb_redirect_path', full);
+    try { sessionStorage.setItem('mb_redirect_path', full); } catch (e) {}
     window.location.replace(window.location.origin + '/index.html');
   })();
 </script>

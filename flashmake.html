@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Create Flashcards — MedicineBank</title>
 <link rel="icon" type="image/png" href="favicon.png" />
 <link rel="icon" type="image/x-icon" href="favicon.ico" />
@@ -456,10 +456,15 @@
   html[dir="rtl"] .footer-nav-btn.next svg{transform:scaleX(-1);}
   html[dir="rtl"] .footer-nav-btn.back svg{transform:scaleX(-1);}
 
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .mfield-label{display:block;font-size:0.78rem;font-weight:700;color:var(--text-dim);margin-bottom:7px;}
+  .upload-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
   @media (max-width:560px){
     .site-header{padding:16px 18px 4px;}
     .page-hero{padding:6px 18px 18px;}
     main{padding:0 14px 110px;}
+    .upload-grid-2{grid-template-columns:1fr;gap:0;}
   }
 </style>
 </head>
@@ -484,7 +489,7 @@
 </header>
 
 <section class="page-hero">
-  <div class="page-title" data-en="Create flashcards" data-ar="إنشاء بطاقات تعليمية">Create flashcards</div>
+  <h1 class="page-title" data-en="Create flashcards" data-ar="إنشاء بطاقات تعليمية">Create flashcards</h1>
   <div class="page-sub" data-en="Build one or more decks, add cards with optional images, then export a ready-to-upload .apkg file." data-ar="اعمل مجموعة أو أكتر، ضيف البطاقات مع صور لو حبيت، وبعدين صدّر ملف .apkg جاهز للرفع.">Build one or more decks, add cards with optional images, then export a ready-to-upload .apkg file.</div>
 </section>
 
@@ -510,48 +515,51 @@
 </main>
 
 <!-- NEW / EDIT DECK MODAL -->
-<div class="modal-overlay" id="deckModalOverlay">
+<div class="modal-overlay" id="deckModalOverlay" role="dialog" aria-modal="true" aria-labelledby="deckModalTitle">
   <div class="modal-sheet">
     <div class="modal-title" id="deckModalTitle" data-en="New deck" data-ar="مجموعة جديدة">New deck</div>
     <div class="mfield" id="deckNameField">
-      <label data-en="Deck name" data-ar="اسم المجموعة">Deck name</label>
+      <label for="deckNameInput" data-en="Deck name" data-ar="اسم المجموعة">Deck name</label>
       <input type="text" id="deckNameInput" data-ph-en="e.g. Cardiology — Arrhythmias" data-ph-ar="مثال: قلبية — اضطرابات نظم" placeholder="e.g. Cardiology — Arrhythmias" maxlength="120" />
       <div class="mfield-err" data-en="Please enter a deck name." data-ar="من فضلك اكتب اسم المجموعة.">Please enter a deck name.</div>
     </div>
     <div class="mfield">
-      <label data-en="Color" data-ar="اللون">Color</label>
+      <span class="mfield-label" data-en="Color" data-ar="اللون">Color</span>
       <div class="color-swatches" id="deckColorSwatches"></div>
       <input type="hidden" id="deckColorInput" value="#7aaee8" />
     </div>
     <div class="modal-btn-row">
-      <button class="modal-btn" id="deckCancelBtn" data-en="Cancel" data-ar="إلغاء">Cancel</button>
-      <button class="modal-btn primary" id="deckSaveBtn" data-en="Save" data-ar="حفظ">Save</button>
+      <button type="button" class="modal-btn" id="deckCancelBtn" data-en="Cancel" data-ar="إلغاء">Cancel</button>
+      <button type="button" class="modal-btn primary" id="deckSaveBtn" data-en="Save" data-ar="حفظ">Save</button>
     </div>
   </div>
 </div>
 
 <!-- DELETE CONFIRM MODAL -->
-<div class="modal-overlay" id="confirmModalOverlay">
+<div class="modal-overlay" id="confirmModalOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
   <div class="modal-sheet">
     <div class="modal-title" id="confirmModalTitle">—</div>
     <div class="modal-btn-row">
-      <button class="modal-btn" id="confirmCancelBtn" data-en="Cancel" data-ar="إلغاء">Cancel</button>
-      <button class="modal-btn danger" id="confirmOkBtn" data-en="Delete" data-ar="حذف">Delete</button>
+      <button type="button" class="modal-btn" id="confirmCancelBtn" data-en="Cancel" data-ar="إلغاء">Cancel</button>
+      <button type="button" class="modal-btn danger" id="confirmOkBtn" data-en="Delete" data-ar="حذف">Delete</button>
     </div>
   </div>
+</div>
+
 <!-- BULK IMPORT MODAL -->
-<div class="modal-overlay" id="bulkModalOverlay">
+<div class="modal-overlay" id="bulkModalOverlay" role="dialog" aria-modal="true" aria-labelledby="bulkModalTitle">
   <div class="modal-sheet" style="max-width:540px;">
-    <div class="modal-title" data-en="Bulk Import Cards" data-ar="استيراد بطاقات متعددة">Bulk Import Cards</div>
+    <div class="modal-title" id="bulkModalTitle" data-en="Bulk Import Cards" data-ar="استيراد بطاقات متعددة">Bulk Import Cards</div>
     <p style="font-size:0.75rem; color:var(--text-faint); margin-bottom:12px;" data-en="Paste cards (one per line). Separate question and answer with a TAB or semicolon (;)." data-ar="الصق البطاقات (واحدة في كل سطر). افصل بين السؤال والإجابة بـ TAB أو فاصلة منقوطة (;).">
       Paste cards (one per line). Separate question and answer with a TAB or semicolon (;).
     </p>
     <div class="mfield">
+      <label for="bulkImportTextarea" class="sr-only" data-en="Cards text (one per line)" data-ar="نص البطاقات (واحدة في كل سطر)">Cards text (one per line)</label>
       <textarea id="bulkImportTextarea" rows="8" placeholder="What is MAP?	MAP = DP + 1/3(SP - DP)&#10;Wolff-Parkinson-White;Delta wave with short PR interval" style="font-family:'JetBrains Mono',monospace; font-size:0.8rem; width:100%; border-radius:10px; background:var(--bg); border:1px solid var(--line); color:var(--text); padding:10px;"></textarea>
     </div>
     <div class="modal-btn-row">
-      <button class="modal-btn" id="bulkCancelBtn" data-en="Cancel" data-ar="إلغاء">Cancel</button>
-      <button class="modal-btn primary" id="bulkSaveBtn" data-en="Import Cards" data-ar="استيراد البطاقات">Import Cards</button>
+      <button type="button" class="modal-btn" id="bulkCancelBtn" data-en="Cancel" data-ar="إلغاء">Cancel</button>
+      <button type="button" class="modal-btn primary" id="bulkSaveBtn" data-en="Import Cards" data-ar="استيراد البطاقات">Import Cards</button>
     </div>
   </div>
 </div>
@@ -605,7 +613,7 @@
       if (document.referrer && document.referrer.indexOf(window.location.hostname) !== -1) {
         window.history.back();
       } else {
-        window.location.href = '/';
+        window.location.href = 'index.html';
       }
     });
   }
@@ -618,7 +626,7 @@
   const MAX_FLASH_UPLOAD_BYTES = (typeof MBI_SUPABASE !== 'undefined' && MBI_SUPABASE.MAX_FLASH_UPLOAD_BYTES) ? MBI_SUPABASE.MAX_FLASH_UPLOAD_BYTES : (50 * 1024 * 1024);
 
   /* ---------------- state ---------------- */
-  // decks: [{ id, name, color, cards:[{id, front, back, imageFile, imageDataUrl, imageName}] }]
+  // decks: [{ id, name, color, cards:[{id, front, back, isDual, imageFile, imageDataUrl, imageName}] }]
   let decks = [];
   let activeDeckId = null;
   let currentStep = 'decks'; // decks | cards | export
@@ -626,27 +634,47 @@
 
   const DECK_COLORS = ['#e05a4f','#e0a23a','#3ba55c','#3a8ee0','#7a5ce0','#c94fa0'];
 
-  function uid(){ return Math.random().toString(36).slice(2,10); }
+  function uid(){ return Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2,8); }
 
   function escapeHtml(str){
-    const div = document.createElement('div');
-    div.textContent = str == null ? '' : str;
-    return div.innerHTML;
+    if (typeof MBI_SUPABASE !== 'undefined' && typeof MBI_SUPABASE.escapeHtml === 'function') {
+      return MBI_SUPABASE.escapeHtml(str);
+    }
+    if (str == null) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
+  function safeHexColor(c){
+    const s = String(c || '').trim();
+    return /^#[0-9a-f]{3,8}$/i.test(s) ? s : '#7aaee8';
+  }
+
+  let toastTimer = null;
   function showToast(msg){
     const toast = document.getElementById('toast');
+    if (!toast) return;
     toast.textContent = msg;
     toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 2200);
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
   }
 
   function activeDeck(){
     return decks.find(d => d.id === activeDeckId) || null;
   }
 
+  function deckCardCount(deck){
+    if (!deck || !Array.isArray(deck.cards)) return 0;
+    return deck.cards.reduce((sum, c) => sum + (c && c.isDual ? 2 : 1), 0);
+  }
+
   function totalCards(){
-    return decks.reduce((sum, d) => sum + d.cards.length, 0);
+    return decks.reduce((sum, d) => sum + deckCardCount(d), 0);
   }
 
   /* ---------------- step tabs ---------------- */
@@ -702,17 +730,18 @@
     } else {
       let html = '<div class="deck-list">';
       decks.forEach(d => {
+        const cnt = deckCardCount(d);
         const countLabel = currentLang === 'ar'
-          ? `${d.cards.length} ${d.cards.length===1 ? 'بطاقة' : 'بطاقات'}`
-          : `${d.cards.length} card${d.cards.length===1?'':'s'}`;
+          ? `${cnt} ${cnt===1 ? 'بطاقة' : 'بطاقات'}`
+          : `${cnt} card${cnt===1?'':'s'}`;
         html += `
-          <div class="deck-row" data-deck-id="${d.id}" style="--subj-color:${escapeHtml(d.color)}">
+          <div class="deck-row" data-deck-id="${escapeHtml(d.id)}" tabindex="0" role="button" style="--subj-color:${safeHexColor(d.color)}">
             <span class="deck-row-dot"></span>
             <div class="deck-row-body">
               <div class="deck-row-name">${escapeHtml(d.name)}</div>
               <div class="deck-row-count">${countLabel}</div>
             </div>
-            <button type="button" class="deck-row-del" data-del-deck="${d.id}" aria-label="Delete deck">
+            <button type="button" class="deck-row-del" data-del-deck="${escapeHtml(d.id)}" aria-label="Delete deck">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
           </div>
@@ -732,6 +761,14 @@
           if (e.target.closest('.deck-row-del')) return;
           activeDeckId = row.dataset.deckId;
           goStep('cards');
+        });
+        row.addEventListener('keydown', (e) => {
+          if (e.target !== row) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activeDeckId = row.dataset.deckId;
+            goStep('cards');
+          }
         });
       });
       container.querySelectorAll('[data-del-deck]').forEach(btn => {
@@ -769,7 +806,7 @@
 
   function renderDeckColorSwatches(selected){
     deckColorSwatches.innerHTML = DECK_COLORS.map(c => `
-      <button type="button" class="swatch-btn ${c===selected?'selected':''}" style="background:${c};" data-pick="${c}"></button>
+      <button type="button" class="swatch-btn ${c===selected?'selected':''}" style="background:${safeHexColor(c)};" data-pick="${escapeHtml(c)}" aria-label="Color ${escapeHtml(c)}"></button>
     `).join('');
     deckColorSwatches.querySelectorAll('[data-pick]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -850,14 +887,15 @@
 
     if (!deck){
       // no active deck chosen — show deck picker
-      let html = `<div class="mfield"><label>${currentLang==='ar'?'اختار مجموعة':'Choose a deck'}</label></div>`;
+      let html = `<div class="mfield"><span class="mfield-label">${currentLang==='ar'?'اختار مجموعة':'Choose a deck'}</span></div>`;
       html += '<div class="deck-list">';
       decks.forEach(d => {
+        const cnt = deckCardCount(d);
         const countLabel = currentLang === 'ar'
-          ? `${d.cards.length} ${d.cards.length===1 ? 'بطاقة' : 'بطاقات'}`
-          : `${d.cards.length} card${d.cards.length===1?'':'s'}`;
+          ? `${cnt} ${cnt===1 ? 'بطاقة' : 'بطاقات'}`
+          : `${cnt} card${cnt===1?'':'s'}`;
         html += `
-          <div class="deck-row" data-deck-id="${d.id}" style="--subj-color:${escapeHtml(d.color)}">
+          <div class="deck-row" data-deck-id="${escapeHtml(d.id)}" tabindex="0" role="button" style="--subj-color:${safeHexColor(d.color)}">
             <span class="deck-row-dot"></span>
             <div class="deck-row-body">
               <div class="deck-row-name">${escapeHtml(d.name)}</div>
@@ -873,16 +911,24 @@
           activeDeckId = row.dataset.deckId;
           renderStep();
         });
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activeDeckId = row.dataset.deckId;
+            renderStep();
+          }
+        });
       });
       return;
     }
 
+    const activeCnt = deckCardCount(deck);
     const countLabel = currentLang === 'ar'
-      ? `${deck.cards.length} ${deck.cards.length===1 ? 'بطاقة' : 'بطاقات'}`
-      : `${deck.cards.length} card${deck.cards.length===1?'':'s'}`;
+      ? `${activeCnt} ${activeCnt===1 ? 'بطاقة' : 'بطاقات'}`
+      : `${activeCnt} card${activeCnt===1?'':'s'}`;
 
     let html = `
-      <div class="active-deck-banner" style="--subj-color:${escapeHtml(deck.color)}">
+      <div class="active-deck-banner" style="--subj-color:${safeHexColor(deck.color)}">
         <span class="active-deck-banner-dot"></span>
         <span class="active-deck-banner-name">${escapeHtml(deck.name)}</span>
         <span class="active-deck-banner-count">${countLabel}</span>
@@ -902,15 +948,19 @@
       html += '<div class="card-list">';
       deck.cards.forEach((c, i) => {
         const hasImg = !!c.imageDataUrl;
+        const isDualCard = !!c.isDual;
         html += `
-          <div class="card-row" data-card-id="${c.id}">
+          <div class="card-row" data-card-id="${escapeHtml(c.id)}" tabindex="0" role="button">
             <div class="card-row-num">${i+1}</div>
             <div class="card-row-body">
               <div class="card-row-front">${escapeHtml(plainTextPreview(c.front)) || (currentLang==='ar'?'(بدون سؤال)':'(no question)')}</div>
               <div class="card-row-back">${escapeHtml(plainTextPreview(c.back)) || (currentLang==='ar'?'(بدون إجابة)':'(no answer)')}</div>
-              ${hasImg ? `<div class="card-row-img-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>${currentLang==='ar'?'فيها صورة':'Has image'}</span></div>` : ''}
+              ${(hasImg || isDualCard) ? `<div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:4px;">
+                ${hasImg ? `<div class="card-row-img-badge" style="margin-top:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>${currentLang==='ar'?'فيها صورة':'Has image'}</span></div>` : ''}
+                ${isDualCard ? `<span style="font-size:0.68rem; font-weight:700; color:var(--accent); background:var(--accent-glow); padding:1px 7px; border-radius:99px;">${currentLang==='ar'?'مزدوجة (بطاقتان)':'Dual (2 cards)'}</span>` : ''}
+              </div>` : ''}
             </div>
-            <button type="button" class="card-row-del" data-del-card="${c.id}" aria-label="Delete card">
+            <button type="button" class="card-row-del" data-del-card="${escapeHtml(c.id)}" aria-label="Delete card">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
           </div>
@@ -956,6 +1006,13 @@
       row.addEventListener('click', (e) => {
         if (e.target.closest('.card-row-del')) return;
         openCardEditor(row.dataset.cardId);
+      });
+      row.addEventListener('keydown', (e) => {
+        if (e.target !== row) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCardEditor(row.dataset.cardId);
+        }
       });
     });
     container.querySelectorAll('[data-del-card]').forEach(btn => {
@@ -1056,9 +1113,8 @@
   });
 
   function plainTextPreview(html){
-    const div = document.createElement('div');
-    div.innerHTML = html || '';
-    const text = (div.textContent || '').replace(/\s+/g, ' ').trim();
+    const doc = new DOMParser().parseFromString(html || '', 'text/html');
+    const text = (doc.body && doc.body.textContent ? doc.body.textContent : '').replace(/\s+/g, ' ').trim();
     return text;
   }
 
@@ -1080,7 +1136,7 @@
         <div class="panel-title">${existing ? (currentLang==='ar'?'تعديل البطاقة':'Edit card') : (currentLang==='ar'?'بطاقة جديدة':'New card')}</div>
         <div class="mfield">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <label style="margin-bottom:0;">${currentLang==='ar'?'السؤال (وش البطاقة)':'Question (front)'}</label>
+            <label for="cardFrontInput" style="margin-bottom:0;">${currentLang==='ar'?'السؤال (وش البطاقة)':'Question (front)'}</label>
             <div style="display:flex; gap:6px;">
               <button type="button" class="tool-chip" id="frontAddCloze" style="font-size:0.7rem; padding:2px 7px; border-radius:6px; background:var(--panel-hi); border:1px solid var(--line); color:var(--accent); cursor:pointer;">+ Cloze</button>
               <button type="button" class="tool-chip" id="frontAddMath" style="font-size:0.7rem; padding:2px 7px; border-radius:6px; background:var(--panel-hi); border:1px solid var(--line); color:var(--text); cursor:pointer;">+ Math $</button>
@@ -1093,7 +1149,7 @@
 
         <div class="mfield">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <label style="margin-bottom:0;">${currentLang==='ar'?'الإجابة (ضهر البطاقة)':'Answer (back)'}</label>
+            <label for="cardBackInput" style="margin-bottom:0;">${currentLang==='ar'?'الإجابة (ضهر البطاقة)':'Answer (back)'}</label>
             <div style="display:flex; gap:6px;">
               <button type="button" class="tool-chip" id="backAddMath" style="font-size:0.7rem; padding:2px 7px; border-radius:6px; background:var(--panel-hi); border:1px solid var(--line); color:var(--text); cursor:pointer;">+ Math $</button>
               <button type="button" class="tool-chip" id="backAddDisplayMath" style="font-size:0.7rem; padding:2px 7px; border-radius:6px; background:var(--panel-hi); border:1px solid var(--line); color:var(--text); cursor:pointer;">+ Block $$</button>
@@ -1105,21 +1161,21 @@
         </div>
 
         <div class="mfield">
-          <label style="font-size:0.75rem; color:var(--text-faint);">${currentLang==='ar'?'معاينة حية للصيغ والمعادلات (KaTeX)':'Live Math & Formula Preview'}</label>
+          <span class="mfield-label" style="font-size:0.75rem; color:var(--text-faint);">${currentLang==='ar'?'معاينة حية للصيغ والمعادلات (KaTeX)':'Live Math & Formula Preview'}</span>
           <div id="cardLivePreview" style="padding:10px 14px; border-radius:10px; background:var(--bg); border:1px solid var(--line-soft); min-height:46px; font-size:0.92rem; line-height:1.6; color:var(--text);"></div>
         </div>
 
         <div class="mfield">
-          <label>${currentLang==='ar'?'صورة (اختياري)':'Image (optional)'}</label>
+          <label for="cardImageInput">${currentLang==='ar'?'صورة (اختياري)':'Image (optional)'}</label>
           <div id="imagePreviewArea"></div>
-          <div class="image-drop" id="imageDrop" style="${pendingImage ? 'display:none;' : ''}">
+          <button type="button" class="image-drop" id="imageDrop" style="width:100%; font-family:inherit; ${pendingImage ? 'display:none;' : ''}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:block;margin:0 auto 6px;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
             <span>${currentLang==='ar'?'اضغط لإضافة صورة':'Tap to add an image'}</span>
-          </div>
+          </button>
           <input type="file" id="cardImageInput" accept="image/*" style="display:none;" />
         </div>
         <div class="mfield" style="margin-top:10px;">
-          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.86rem; color:var(--text); font-weight:600;">
+          <label for="cardIsDualInput" style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.86rem; color:var(--text); font-weight:600;">
             <input type="checkbox" id="cardIsDualInput" ${existing && existing.isDual ? 'checked' : ''} style="width:16px; height:16px; accent-color:var(--accent); cursor:pointer;" />
             <span>${currentLang==='ar'?'إنشاء بطاقة مزدوجة معكوسة (Card 1 وش لضهر & Card 2 ضهر لوش)':'Generate Dual/Reversed Sibling Card (Card 1: Forward & Card 2: Reversed)'}</span>
           </label>
@@ -1141,10 +1197,12 @@
       if (!file) return;
       if (!file.type.startsWith('image/')){
         showToast(currentLang==='ar' ? 'من فضلك اختار صورة' : 'Please choose an image file');
+        cardImageInput.value = '';
         return;
       }
       if (file.size > 8 * 1024 * 1024){
         showToast(currentLang==='ar' ? 'الصورة كبيرة أوي (الحد ٨ ميجا)' : 'Image is too large (8MB max)');
+        cardImageInput.value = '';
         return;
       }
       const reader = new FileReader();
@@ -1170,18 +1228,52 @@
       updateLivePreview();
     }
 
+    function sanitizeInlinePreview(raw){
+      if (!raw) return '';
+      const safeTags = [];
+      let work = String(raw).replace(/<\s*(\/?)\s*(b|strong|i|em|u|sub|sup)\s*>|<\s*br\s*\/?\s*>/gi, (m, slash, tag) => {
+        const idx = safeTags.length;
+        safeTags.push(tag ? `<${slash ? '/' : ''}${tag.toLowerCase()}>` : '<br>');
+        return `\u0000ST${idx}\u0000`;
+      });
+      work = escapeHtml(work).replace(/\n/g, '<br>');
+      return work.replace(/\u0000ST(\d+)\u0000/g, (_, idx) => safeTags[Number(idx)] || '');
+    }
+
     function renderMathPreview(str){
       if (!str) return '';
-      let res = str.replace(/{{c\d+::(.*?)(?:::.*?)?}}/g, '<span style="color:var(--accent); font-weight:700; background:rgba(6,182,212,0.15); padding:1px 5px; border-radius:4px;">[$1]</span>');
-      res = res.replace(/\$\$([\s\S]*?)\$\$/g, (m, f) => {
-        try { if (window.katex) return window.katex.renderToString(f, { displayMode: true, throwOnError: false }); } catch(e){}
-        return m;
+      const blocks = [];
+      let tokenized = String(str)
+        .replace(/\$\$([\s\S]*?)\$\$/g, (m, formula) => {
+          const idx = blocks.length;
+          blocks.push({ type: 'display', formula, raw: m });
+          return `\u0000MP${idx}\u0000`;
+        })
+        .replace(/\$([^\$\n\r]+?)\$/g, (m, formula) => {
+          const idx = blocks.length;
+          blocks.push({ type: 'inline', formula, raw: m });
+          return `\u0000MP${idx}\u0000`;
+        })
+        .replace(/{{c\d+::([\s\S]*?)(?:::[\s\S]*?)?}}/g, (m, inner) => {
+          const idx = blocks.length;
+          blocks.push({ type: 'cloze', inner });
+          return `\u0000MP${idx}\u0000`;
+        });
+
+      let safe = sanitizeInlinePreview(tokenized);
+      return safe.replace(/\u0000MP(\d+)\u0000/g, (_, idx) => {
+        const tok = blocks[Number(idx)];
+        if (!tok) return '';
+        if (tok.type === 'cloze') {
+          return `<span style="color:var(--accent); font-weight:700; background:rgba(6,182,212,0.15); padding:1px 5px; border-radius:4px;">[${sanitizeInlinePreview(tok.inner)}]</span>`;
+        }
+        try {
+          if (window.katex) {
+            return window.katex.renderToString(tok.formula, { displayMode: tok.type === 'display', throwOnError: false });
+          }
+        } catch(e){}
+        return escapeHtml(tok.raw);
       });
-      res = res.replace(/\$([^\$\n\r]+?)\$/g, (m, f) => {
-        try { if (window.katex) return window.katex.renderToString(f, { displayMode: false, throwOnError: false }); } catch(e){}
-        return m;
-      });
-      return res;
     }
 
     function updateLivePreview(){
@@ -1189,7 +1281,7 @@
       const f = frontInput.value.trim();
       const b = backInput.value.trim();
       if (!f && !b){
-        livePreview.innerHTML = '<span style="color:var(--text-faint); font-style:italic;">Type above to preview KaTeX formulas and clozes…</span>';
+        livePreview.innerHTML = `<span style="color:var(--text-faint); font-style:italic;">${currentLang==='ar'?'اكتب فوق لمعاينة المعادلات والكلوز…':'Type above to preview KaTeX formulas and clozes…'}</span>`;
         return;
       }
       livePreview.innerHTML = `
@@ -1225,11 +1317,11 @@
     const area = document.getElementById('imagePreviewArea');
     const drop = document.getElementById('imageDrop');
     if (!area) return;
-    if (pendingImage && pendingImage.dataUrl){
+    if (pendingImage && pendingImage.dataUrl && /^data:image\//i.test(pendingImage.dataUrl)){
       area.innerHTML = `
         <div class="image-preview-wrap">
-          <img src="${pendingImage.dataUrl}" alt="" />
-          <button type="button" class="image-remove-btn" id="removeImageBtn">
+          <img src="${pendingImage.dataUrl}" alt="${escapeHtml(pendingImage.name || '')}" />
+          <button type="button" class="image-remove-btn" id="removeImageBtn" aria-label="Remove image">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
         </div>
@@ -1237,6 +1329,8 @@
       if (drop) drop.style.display = 'none';
       document.getElementById('removeImageBtn').addEventListener('click', () => {
         pendingImage = null;
+        const imgInput = document.getElementById('cardImageInput');
+        if (imgInput) imgInput.value = '';
         renderImagePreview();
         if (drop) drop.style.display = '';
       });
@@ -1258,6 +1352,7 @@
     if (!back){ document.getElementById('backErr').classList.add('show'); ok = false; }
     if (!ok) return;
 
+    const isDualEl = document.getElementById('cardIsDualInput');
     const isDual = !!(isDualEl && isDualEl.checked);
     const sharedNoteId = uid();
     const cardData = {
@@ -1273,27 +1368,7 @@
       const idx = deck.cards.findIndex(c => c.id === editingCardId);
       if (idx !== -1) deck.cards[idx] = { id: editingCardId, noteId: deck.cards[idx].noteId || sharedNoteId, ord: 0, ...cardData };
     } else {
-      if (isDual) {
-        deck.cards.push({
-          id: uid(),
-          noteId: sharedNoteId,
-          ord: 0,
-          ...cardData
-        });
-        deck.cards.push({
-          id: uid(),
-          noteId: sharedNoteId,
-          ord: 1,
-          front: back,
-          back: front,
-          isDual: true,
-          imageFile: cardData.imageFile,
-          imageDataUrl: cardData.imageDataUrl,
-          imageName: cardData.imageName
-        });
-      } else {
-        deck.cards.push({ id: uid(), noteId: sharedNoteId, ord: 0, ...cardData });
-      }
+      deck.cards.push({ id: uid(), noteId: sharedNoteId, ord: 0, ...cardData });
     }
 
     editingCardId = null;
@@ -1306,6 +1381,64 @@
   /* ================================================================
      STEP 3 — EXPORT
      ================================================================ */
+  const ALL_STUDIO_MODULES = [
+    'CVS', 'CNS', 'RES', 'GIT', 'REN', 'MSK', 'END/REP', 'HEM', 'FND', 'BMS',
+    'MED', 'MED2', 'SURG', 'PED', 'OBGYN', 'OBS', 'OPHTH', 'ENT', 'FOR', 'COMM',
+    'DERM', 'PSYCH', 'CPATH', 'ORTHO', 'URO', 'RAD', 'GENERAL'
+  ];
+  const STUDIO_MODULE_LABELS = {
+    'CVS': 'Cardiovascular System (CVS)',
+    'CNS': 'Central Nervous System (CNS)',
+    'RES': 'Respiratory System (RES)',
+    'GIT': 'Gastrointestinal System (GIT)',
+    'REN': 'Renal & Urinary System (REN)',
+    'MSK': 'Musculoskeletal System (MSK)',
+    'END/REP': 'Endocrine & Reproductive (END/REP)',
+    'HEM': 'Hematology & Immunology (HEM)',
+    'FND': 'General Medical Foundation (FND)',
+    'BMS': 'BMS',
+    'MED': 'Internal Medicine (MED)',
+    'MED2': 'Medicine 2 (MED2)',
+    'SURG': 'General Surgery (SURG)',
+    'PED': 'Pediatrics (PED)',
+    'OBGYN': 'Obstetrics & Gynecology (OBGYN)',
+    'OBS': 'Obstetrics (OBS)',
+    'OPHTH': 'Ophthalmology (OPHTH)',
+    'ENT': 'ENT / Otorhinolaryngology (ENT)',
+    'FOR': 'Forensic & Toxicology (FOR)',
+    'COMM': 'Community Medicine (COMM)',
+    'DERM': 'Dermatology & Andrology (DERM)',
+    'PSYCH': 'Psychiatry (PSYCH)',
+    'CPATH': 'Clinical Pathology (CPATH)',
+    'ORTHO': 'Orthopedics (ORTHO)',
+    'URO': 'Urology (URO)',
+    'RAD': 'Radiology (RAD)',
+    'GENERAL': 'Clinical & Integrated Medicine (GENERAL)'
+  };
+  const STUDIO_YEAR_MODULES = {
+    'first year': ALL_STUDIO_MODULES,
+    'second year': ALL_STUDIO_MODULES,
+    'third year': ALL_STUDIO_MODULES,
+    'fourth year': ALL_STUDIO_MODULES,
+    'fifth year': ALL_STUDIO_MODULES
+  };
+
+  function populateStudioModuleSelect(yearVal){
+    const modSel = document.getElementById('uploadModuleSelect');
+    const customWrap = document.getElementById('uploadCustomModuleWrap');
+    if (!modSel) return;
+    const mods = STUDIO_YEAR_MODULES[yearVal] || ALL_STUDIO_MODULES;
+    const prevVal = modSel.value;
+    modSel.innerHTML = mods.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(STUDIO_MODULE_LABELS[m] || m)}</option>`).join('') +
+      `<option value="__custom__">${currentLang==='ar' ? '+ موديول مخصص...' : '+ Custom Module...'}</option>`;
+    if (prevVal && (mods.includes(prevVal) || prevVal === '__custom__')) {
+      modSel.value = prevVal;
+    } else {
+      modSel.value = mods.includes('GENERAL') ? 'GENERAL' : mods[0];
+    }
+    if (customWrap) customWrap.style.display = modSel.value === '__custom__' ? '' : 'none';
+  }
+
   function renderExportStep(){
     const container = document.getElementById('stepBody');
     const decksWithCards = decks.filter(d => d.cards.length > 0);
@@ -1321,13 +1454,20 @@
       return;
     }
 
+    let storedYear = 'first year';
+    try {
+      const sy = localStorage.getItem('mb_selected_year');
+      if (sy && STUDIO_YEAR_MODULES[sy]) storedYear = sy;
+    } catch(e){}
+
     let html = `<div class="panel"><div class="panel-title">${currentLang==='ar'?'ملخص':'Summary'}</div><div class="export-summary">`;
     decksWithCards.forEach(d => {
+      const cnt = deckCardCount(d);
       const countLabel = currentLang === 'ar'
-        ? `${d.cards.length} ${d.cards.length===1 ? 'بطاقة' : 'بطاقات'}`
-        : `${d.cards.length} card${d.cards.length===1?'':'s'}`;
+        ? `${cnt} ${cnt===1 ? 'بطاقة' : 'بطاقات'}`
+        : `${cnt} card${cnt===1?'':'s'}`;
       html += `
-        <div class="export-deck-row" style="--subj-color:${escapeHtml(d.color)}">
+        <div class="export-deck-row" style="--subj-color:${safeHexColor(d.color)}">
           <span class="export-deck-dot"></span>
           <span class="export-deck-name">${escapeHtml(d.name)}</span>
           <span class="export-deck-count">${countLabel}</span>
@@ -1350,11 +1490,11 @@
     html += `
       <div class="upload-toggle-row">
         <div>
-          <div class="upload-toggle-label">${currentLang==='ar'?'رفع مباشر كمحاضرة':'Upload directly as a lecture item'}</div>
-          <div class="upload-toggle-hint">${currentLang==='ar'?'يضيفها تحت تاريخ ومادة معينة':'Adds it under a date and subject'}</div>
+          <div class="upload-toggle-label">${currentLang==='ar'?'رفع مباشر للمنهج السحابي':'Upload directly to curriculum'}</div>
+          <div class="upload-toggle-hint">${currentLang==='ar'?'يضيفها تحت السنة والترم والموديول المحدد':'Publishes under your selected year, semester & module'}</div>
         </div>
-        <label class="switch">
-          <input type="checkbox" id="uploadToggle" />
+        <label class="switch" for="uploadToggle">
+          <input type="checkbox" id="uploadToggle" aria-label="${currentLang==='ar'?'رفع مباشر للمنهج السحابي':'Upload directly to curriculum'}" />
           <span class="switch-track"></span>
         </label>
       </div>
@@ -1363,27 +1503,56 @@
     html += `<div class="export-upload-fields" id="uploadFields">`;
     html += `
         <div class="mfield" style="margin-top:14px;">
-          <label>${currentLang==='ar'?'اسم البطاقات (العنوان)':'Flashcard title'}</label>
+          <label for="uploadTitleInput">${currentLang==='ar'?'اسم البطاقات (العنوان)':'Flashcard title'}</label>
           <input type="text" id="uploadTitleInput" placeholder="${currentLang==='ar'?'مثال: بطاقات محاضرة ٤':'e.g. Lecture 4 flashcards'}" />
         </div>
-        <div class="mfield">
-          <label>${currentLang==='ar'?'اسم المادة / المحاضرة':'Subject / lecture name'}</label>
-          <input type="text" id="uploadLectureInput" placeholder="${currentLang==='ar'?'مثال: قلبية — اضطرابات نظم':'e.g. Cardiology — Arrhythmias'}" />
+        <div class="upload-grid-2">
+          <div class="mfield">
+            <label for="uploadYearSelect">${currentLang==='ar'?'السنة الدراسية':'Academic year'}</label>
+            <select id="uploadYearSelect">
+              <option value="first year" ${storedYear==='first year'?'selected':''}>${currentLang==='ar'?'الأولى':'Year 1'}</option>
+              <option value="second year" ${storedYear==='second year'?'selected':''}>${currentLang==='ar'?'الثانية':'Year 2'}</option>
+              <option value="third year" ${storedYear==='third year'?'selected':''}>${currentLang==='ar'?'الثالثة':'Year 3'}</option>
+              <option value="fourth year" ${storedYear==='fourth year'?'selected':''}>${currentLang==='ar'?'الرابعة':'Year 4'}</option>
+              <option value="fifth year" ${storedYear==='fifth year'?'selected':''}>${currentLang==='ar'?'الخامسة':'Year 5'}</option>
+            </select>
+          </div>
+          <div class="mfield">
+            <label for="uploadSemesterSelect">${currentLang==='ar'?'الترم':'Semester'}</label>
+            <select id="uploadSemesterSelect">
+              <option value="1">${currentLang==='ar'?'الترم الأول':'Semester 1'}</option>
+              <option value="2">${currentLang==='ar'?'الترم الثاني':'Semester 2'}</option>
+            </select>
+          </div>
+        </div>
+        <div class="upload-grid-2">
+          <div class="mfield">
+            <label for="uploadModuleSelect">${currentLang==='ar'?'الموديول / التخصص':'Module / Block'}</label>
+            <select id="uploadModuleSelect"></select>
+          </div>
+          <div class="mfield">
+            <label for="uploadSubjectInput">${currentLang==='ar'?'اسم المادة (اختياري)':'Subject name (optional)'}</label>
+            <input type="text" id="uploadSubjectInput" placeholder="${currentLang==='ar'?'مثال: أمراض القلب / الأطفال':'e.g. Cardiology / Pediatrics'}" />
+          </div>
+        </div>
+        <div class="mfield" id="uploadCustomModuleWrap" style="display:none;">
+          <label for="uploadCustomModuleInput">${currentLang==='ar'?'كود الموديول المخصص':'Custom module code'}</label>
+          <input type="text" id="uploadCustomModuleInput" placeholder="${currentLang==='ar'?'مثال: NEURO أو PEDS':'e.g. NEURO or PEDS'}" maxlength="30" />
         </div>
         <div class="mfield">
-          <label>${currentLang==='ar'?'التاريخ':'Date'}</label>
-          <input type="text" id="uploadDateInput" placeholder="YYYY-MM-DD" />
-          <div class="mfield-hint">${currentLang==='ar'?'الصيغة: سنة-شهر-يوم':'Format: YYYY-MM-DD'}</div>
+          <label for="uploadLectureInput">${currentLang==='ar'?'اسم المحاضرة / الموضوع':'Lecture / topic name'}</label>
+          <input type="text" id="uploadLectureInput" placeholder="${currentLang==='ar'?'مثال: اضطرابات النظم القلبية':'e.g. Cardiac Arrhythmias'}" />
         </div>
-        <div class="mfield">
-          <label>${currentLang==='ar'?'السنة الدراسية':'Academic year'}</label>
-          <select id="uploadYearSelect">
-            <option value="first year">${currentLang==='ar'?'الأولى':'Year 1'}</option>
-            <option value="second year">${currentLang==='ar'?'الثانية':'Year 2'}</option>
-            <option value="third year">${currentLang==='ar'?'الثالثة':'Year 3'}</option>
-            <option value="fourth year">${currentLang==='ar'?'الرابعة':'Year 4'}</option>
-            <option value="fifth year">${currentLang==='ar'?'الخامسة':'Year 5'}</option>
-          </select>
+        <div class="upload-grid-2">
+          <div class="mfield">
+            <label for="uploadDateInput">${currentLang==='ar'?'التاريخ':'Date'}</label>
+            <input type="text" id="uploadDateInput" placeholder="YYYY-MM-DD" />
+            <div class="mfield-hint">${currentLang==='ar'?'الصيغة: سنة-شهر-يوم':'Format: YYYY-MM-DD'}</div>
+          </div>
+          <div class="mfield">
+            <label for="uploadAuthorInput">${currentLang==='ar'?'اسم الناشر (اختياري)':'Uploader name (optional)'}</label>
+            <input type="text" id="uploadAuthorInput" placeholder="${currentLang==='ar'?'مثال: د. أحمد':'e.g. Dr. Ahmed'}" maxlength="80" />
+          </div>
         </div>
         <button type="button" class="export-btn" id="uploadApkgBtn" style="margin-top:6px;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
@@ -1406,6 +1575,20 @@
 
     container.innerHTML = html;
 
+    populateStudioModuleSelect(storedYear);
+
+    const yearSel = document.getElementById('uploadYearSelect');
+    if (yearSel) {
+      yearSel.addEventListener('change', () => populateStudioModuleSelect(yearSel.value));
+    }
+    const modSel = document.getElementById('uploadModuleSelect');
+    if (modSel) {
+      modSel.addEventListener('change', () => {
+        const cw = document.getElementById('uploadCustomModuleWrap');
+        if (cw) cw.style.display = modSel.value === '__custom__' ? '' : 'none';
+      });
+    }
+
     // pre-fill date with today
     const dateInput = document.getElementById('uploadDateInput');
     if (dateInput){
@@ -1421,38 +1604,47 @@
     const testBtn = document.getElementById('testDeckBtn');
     if (testBtn){
       testBtn.addEventListener('click', () => {
+        testBtn.disabled = true;
         setExportStatus(currentLang==='ar' ? 'بيتم حفظ المجموعة للاختبار…' : 'Preparing test session…');
         try {
           const previewId = 'test-' + Date.now();
           const primaryDeck = decksWithCards[0];
           const flatCards = [];
+          const nowTs = Date.now();
+          let seq = 0;
           decksWithCards.forEach(d => {
-            d.cards.forEach((c, idx) => {
-              const noteId = 'nid-' + idx + '-' + Date.now();
-              const origId0 = 'card-' + idx + '-0';
+            d.cards.forEach((c) => {
+              seq++;
+              const noteId = 'nid-' + seq + '-' + nowTs;
+              const safeImg = (c.imageDataUrl && /^data:image\//i.test(c.imageDataUrl))
+                ? `<br><img src="${c.imageDataUrl}">`
+                : '';
+              const frontHtml = escapeHtmlForField(c.front);
+              const backHtml = escapeHtmlForField(c.back);
+              const origId0 = 'card-' + seq + '-0';
               flatCards.push({
                 id: `${previewId}:::${origId0}`,
                 originalId: origId0,
                 noteId: noteId,
                 ord: 0,
                 deckId: previewId,
-                front: c.front,
-                back: c.back + (c.imageDataUrl ? `<br><img src="${c.imageDataUrl}">` : ''),
+                front: frontHtml,
+                back: backHtml + safeImg,
                 stability: 0,
                 difficulty: 0,
                 reps: 0,
                 due: 0
               });
               if (c.isDual){
-                const origId1 = 'card-' + idx + '-1';
+                const origId1 = 'card-' + seq + '-1';
                 flatCards.push({
                   id: `${previewId}:::${origId1}`,
                   originalId: origId1,
                   noteId: noteId,
                   ord: 1,
                   deckId: previewId,
-                  front: c.back,
-                  back: c.front + (c.imageDataUrl ? `<br><img src="${c.imageDataUrl}">` : ''),
+                  front: backHtml,
+                  back: frontHtml + safeImg,
                   stability: 0,
                   difficulty: 0,
                   reps: 0,
@@ -1469,6 +1661,10 @@
             if (!db.objectStoreNames.contains('cards')) db.createObjectStore('cards', { keyPath: 'id' });
             if (!db.objectStoreNames.contains('media')) db.createObjectStore('media', { keyPath: 'name' });
           };
+          req.onblocked = () => {
+            testBtn.disabled = false;
+            setExportStatus(currentLang==='ar' ? 'أغلق التبويبات الأخرى المفتوحة أولاً' : 'Close other open study tabs to preview', 'err');
+          };
           req.onsuccess = (e) => {
             const db = e.target.result;
             const tx = db.transaction(['decks', 'cards'], 'readwrite');
@@ -1476,14 +1672,23 @@
             const cardStore = tx.objectStore('cards');
             flatCards.forEach(c => cardStore.put(c));
             tx.oncomplete = () => {
-              window.location.href = `/flash.html?id=${previewId}`;
+              try { db.close(); } catch(_) {}
+              window.location.href = `flash.html?id=${encodeURIComponent(previewId)}`;
             };
-            tx.onerror = () => { window.location.href = '/flash.html?deck=demo'; };
+            tx.onerror = () => {
+              try { db.close(); } catch(_) {}
+              testBtn.disabled = false;
+              window.location.href = 'flash.html?deck=demo';
+            };
           };
-          req.onerror = () => { window.location.href = '/flash.html?deck=demo'; };
+          req.onerror = () => {
+            testBtn.disabled = false;
+            window.location.href = 'flash.html?deck=demo';
+          };
         } catch(err){
           console.error(err);
-          window.location.href = '/flash.html?deck=demo';
+          testBtn.disabled = false;
+          window.location.href = 'flash.html?deck=demo';
         }
       });
     }
@@ -1504,7 +1709,8 @@
     setExportStatus(currentLang==='ar' ? 'بيتبني الملف…' : 'Building the file…');
     try {
       const blob = await buildApkgBlob(decksWithCards);
-      const fname = (decksWithCards.length === 1 ? decksWithCards[0].name : 'medicinebank-decks').replace(/[^\w\-]+/g, '_') + '.apkg';
+      const safeStem = (decksWithCards.length === 1 ? decksWithCards[0].name : 'medicinebank-decks').replace(/[^\w\-]+/g, '_').replace(/^_+|_+$/g, '') || 'medicinebank-decks';
+      const fname = safeStem + '.apkg';
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1526,16 +1732,29 @@
     const title = document.getElementById('uploadTitleInput')?.value?.trim();
     const lectureName = document.getElementById('uploadLectureInput')?.value?.trim();
     const dateVal = document.getElementById('uploadDateInput')?.value?.trim();
-    const yearVal = document.getElementById('uploadYearSelect')?.value;
+    const yearVal = document.getElementById('uploadYearSelect')?.value || 'first year';
+    const semRaw = document.getElementById('uploadSemesterSelect')?.value;
+    const semesterVal = semRaw === '2' ? 2 : 1;
+    const rawModSel = document.getElementById('uploadModuleSelect')?.value || 'GENERAL';
+    const customModVal = document.getElementById('uploadCustomModuleInput')?.value?.trim();
+    const rawSubject = document.getElementById('uploadSubjectInput')?.value?.trim();
+    const authorVal = document.getElementById('uploadAuthorInput')?.value?.trim() || '';
 
     if (!title || !lectureName || !/^\d{4}-\d{2}-\d{2}$/.test(dateVal)){
       setExportStatus(currentLang==='ar' ? 'كمّل الحقول فوق الأول (والتاريخ بصيغة سنة-شهر-يوم).' : 'Fill in the fields above first (date as YYYY-MM-DD).', 'err');
       return;
     }
 
+    if (rawModSel === '__custom__' && !customModVal) {
+      setExportStatus(currentLang==='ar' ? 'اكتب كود الموديول المخصص الأول.' : 'Please enter the custom module code.', 'err');
+      return;
+    }
+
     const btn = document.getElementById('uploadApkgBtn');
     if (btn) btn.disabled = true;
     setExportStatus(currentLang==='ar' ? 'بيتبني الملف…' : 'Building the file…');
+
+    let uploadedPublicUrl = null;
 
     try {
       const blob = await buildApkgBlob(decksWithCards);
@@ -1553,9 +1772,31 @@
         return;
       }
 
-      const fname = title.replace(/[^\w\-]+/g, '_') + '.apkg';
+      const safeTitleStem = title.replace(/[^\w\-]+/g, '_').replace(/^_+|_+$/g, '') || 'flashcards';
+      const fname = safeTitleStem + '.apkg';
 
       setExportStatus(currentLang==='ar' ? 'بيترفع…' : 'Uploading…');
+
+      let parsedMod = rawModSel === '__custom__'
+        ? customModVal.toUpperCase()
+        : (rawModSel || 'GENERAL').toUpperCase();
+      let parsedSubj = rawSubject || lectureName || 'General';
+
+      if ((!rawSubject) && rawModSel === 'GENERAL') {
+        if (lectureName.includes(':')) {
+          const parts = lectureName.split(':');
+          parsedMod = parts[0].trim().toUpperCase() || parsedMod;
+          parsedSubj = parts.slice(1).join(':').trim() || parsedSubj;
+        } else if (lectureName.includes('—')) {
+          const parts = lectureName.split('—');
+          parsedMod = parts[0].trim().toUpperCase() || parsedMod;
+          parsedSubj = parts.slice(1).join('—').trim() || parsedSubj;
+        } else if (lectureName.includes('-')) {
+          const parts = lectureName.split('-');
+          parsedMod = parts[0].trim().toUpperCase() || parsedMod;
+          parsedSubj = parts.slice(1).join('-').trim() || parsedSubj;
+        }
+      }
 
       let lectureId = null;
       const { data: existingLectures, error: findErr } = await supabase
@@ -1575,31 +1816,54 @@
         lectureId = existingLectures[0].id;
       } else {
         const colors = ['#e05a4f','#e0a23a','#3ba55c','#3a8ee0','#7a5ce0','#c94fa0'];
-        const { data: newLecture, error: lecErr } = await supabase
-          .from('lectures')
-          .insert({
-            date: dateVal,
-            name: lectureName,
-            color: colors[Math.floor(Math.random()*colors.length)],
-            year_of_view: yearVal
-          })
-          .select('id')
-          .single();
-        if (lecErr) {
-          console.error('Error creating lecture container:', lecErr);
-          throw lecErr;
+        const insertHelper = (typeof MBI_SUPABASE !== 'undefined' && typeof MBI_SUPABASE.insertLectureRow === 'function')
+          ? MBI_SUPABASE.insertLectureRow
+          : null;
+        if (insertHelper) {
+          const { data: newLecture, error: lecErr } = await insertHelper({
+            base: {
+              date: dateVal,
+              name: lectureName,
+              color: colors[Math.floor(Math.random()*colors.length)],
+              year_of_view: yearVal
+            },
+            normalized: {
+              module_code: parsedMod,
+              subject_name: parsedSubj,
+              semester: semesterVal
+            },
+            client: supabase
+          });
+          if (lecErr) throw lecErr;
+          lectureId = newLecture.id;
+        } else {
+          const { data: newLecture, error: lecErr } = await supabase
+            .from('lectures')
+            .insert({
+              date: dateVal,
+              name: lectureName,
+              color: colors[Math.floor(Math.random()*colors.length)],
+              year_of_view: yearVal
+            })
+            .select('id')
+            .single();
+          if (lecErr) throw lecErr;
+          lectureId = newLecture.id;
         }
-        lectureId = newLecture.id;
       }
 
       const path = `${lectureId}/${uid()}-${Date.now()}.apkg`;
       const { error: upErr } = await supabase.storage.from(MATERIALS_BUCKET).upload(path, blob, { cacheControl: '3600', upsert: false });
       if (upErr) {
         console.error('Storage upload error:', upErr);
-        const isTooLarge = upErr.statusCode === 413 || upErr.status === 413 || (upErr.message && /payload too large|exceeds|entity too large/i.test(upErr.message));
-        const upMsg = isTooLarge
-          ? (currentLang === 'ar' ? `حجم الملف يتجاوز الحد المسموح به للسيرفر (${maxMb} ميجابايت)` : `File exceeds the server upload limit (${maxMb} MB)`)
-          : (currentLang === 'ar' ? `فشل رفع الملف: [${upErr.code || 'ERR'}] ${upErr.message || ''}` : `Failed to upload file: [${upErr.code || 'ERR'}] ${upErr.message || ''}`);
+        const cls = (typeof MBI_SUPABASE !== 'undefined' && typeof MBI_SUPABASE.classifySupabaseError === 'function')
+          ? MBI_SUPABASE.classifySupabaseError(upErr, currentLang)
+          : null;
+        const upMsg = cls && (cls.kind === 'quota_exceeded' || cls.kind === 'payload_too_large')
+          ? cls.message
+          : (currentLang === 'ar'
+              ? `فشل رفع الملف: ${(cls && cls.message) || upErr.message || upErr.code || 'ERR'}`
+              : `Failed to upload file: ${(cls && cls.message) || upErr.message || upErr.code || 'ERR'}`);
         setExportStatus(upMsg, 'err');
         showToast(upMsg);
         if (btn) btn.disabled = false;
@@ -1607,39 +1871,26 @@
       }
 
       const { data: pub } = supabase.storage.from(MATERIALS_BUCKET).getPublicUrl(path);
+      uploadedPublicUrl = pub && pub.publicUrl ? pub.publicUrl : null;
 
-      // Total cards in deck
-      const totalCardCount = decksWithCards.reduce((acc, d) => acc + (d.cards ? d.cards.length : 0), 0);
-      let parsedMod = 'GENERAL';
-      let parsedSubj = lectureName || 'General';
-      if (lectureName.includes(':')) {
-        const parts = lectureName.split(':');
-        parsedMod = parts[0].trim().toUpperCase();
-        parsedSubj = parts.slice(1).join(':').trim() || parsedSubj;
-      } else if (lectureName.includes('—')) {
-        const parts = lectureName.split('—');
-        parsedMod = parts[0].trim().toUpperCase();
-        parsedSubj = parts.slice(1).join('—').trim() || parsedSubj;
-      } else if (lectureName.includes('-')) {
-        const parts = lectureName.split('-');
-        parsedMod = parts[0].trim().toUpperCase();
-        parsedSubj = parts.slice(1).join('-').trim() || parsedSubj;
-      }
+      // Total rendered flashcards across decks (dual cards generate 2 cards)
+      const totalCardCount = decksWithCards.reduce((acc, d) => acc + deckCardCount(d), 0);
 
       const captionMeta = {
         module: parsedMod,
         subject: parsedSubj,
-        semester: 1,
+        semester: semesterVal,
         lecture: title,
         cardCount: totalCardCount
       };
+      if (authorVal) captionMeta.author = authorVal;
 
       const basePayload = {
         lecture_id: lectureId,
         type: 'flashcards',
         kind: 'upload',
         title,
-        url: pub.publicUrl,
+        url: uploadedPublicUrl,
         file_name: fname,
         caption: JSON.stringify(captionMeta)
       };
@@ -1647,8 +1898,9 @@
       const normalizedPayload = {
         module_code: parsedMod,
         subject_name: parsedSubj,
-        semester: 1,
-        card_count: totalCardCount
+        semester: semesterVal,
+        card_count: totalCardCount,
+        uploaded_by_name: authorVal || null
       };
 
       const saveHelper = (typeof MBI_SUPABASE !== 'undefined' && typeof MBI_SUPABASE.saveMaterialRow === 'function')
@@ -1668,17 +1920,23 @@
         matErr = res.error;
       }
       if (matErr) {
+        if (uploadedPublicUrl && typeof MBI_SUPABASE !== 'undefined' && typeof MBI_SUPABASE.deleteStorageObjectFromUrl === 'function') {
+          await MBI_SUPABASE.deleteStorageObjectFromUrl(uploadedPublicUrl, supabase).catch(() => {});
+        }
         console.error('Material insert error:', matErr);
         throw matErr;
       }
 
-      setExportStatus(currentLang==='ar' ? 'تم الرفع بنجاح' : 'Uploaded successfully', 'ok');
-      showToast(currentLang==='ar' ? 'اتضاف للمحاضرة' : 'Added to the lecture');
+      setExportStatus(currentLang==='ar' ? 'تم الرفع بنجاح وسيظهر للدفعة' : 'Uploaded successfully & published to classmates', 'ok');
+      showToast(currentLang==='ar' ? 'اتضاف للمنهج' : 'Published to curriculum');
     } catch (e){
       console.error('handleUpload failed:', e);
-      const errMsg = e.code ? `[${e.code}] ${e.message || ''}` : (e.message || '');
-      setExportStatus(currentLang==='ar' ? `حصل خطأ في الرفع: ${errMsg}` : `Upload failed: ${errMsg}`, 'err');
-      showToast(currentLang==='ar' ? `فشل الرفع: ${errMsg}` : `Upload failed: ${errMsg}`);
+      const cls = (typeof MBI_SUPABASE !== 'undefined' && typeof MBI_SUPABASE.classifySupabaseError === 'function')
+        ? MBI_SUPABASE.classifySupabaseError(e, currentLang)
+        : null;
+      const errMsg = (cls && cls.message) || (e.code ? `[${e.code}] ${e.message || ''}` : (e.message || 'Unknown error'));
+      setExportStatus(errMsg, 'err');
+      showToast(errMsg);
     } finally {
       if (btn) btn.disabled = false;
     }
@@ -1860,88 +2118,95 @@
       return 'jpg';
     }
 
-    let noteIdCounter = now + 1000;
-    let cardIdCounter = now + 2000000;
-    let usnBase = -1;
+    try {
+      let noteIdCounter = now + 1000;
+      let cardIdCounter = now + 2000000;
+      let usnBase = -1;
 
-    for (const deck of decksWithCards){
-      const deckId = deckIdCounter++;
-      decksJson[String(deckId)] = {
-        id: deckId, name: deck.name, mod: nowSec, usn: 0,
-        lrnToday: [0,0], revToday: [0,0], newToday: [0,0], timeToday: [0,0],
-        collapsed: true, browserCollapsed: true, desc: '', dyn: 0, conf: 1, extendNew: 0, extendRev: 0
-      };
+      for (const deck of decksWithCards){
+        const deckId = deckIdCounter++;
+        decksJson[String(deckId)] = {
+          id: deckId, name: deck.name, mod: nowSec, usn: 0,
+          lrnToday: [0,0], revToday: [0,0], newToday: [0,0], timeToday: [0,0],
+          collapsed: true, browserCollapsed: true, desc: '', dyn: 0, conf: 1, extendNew: 0, extendRev: 0
+        };
 
-      let due = 1;
-      for (const card of deck.cards){
-        let frontHtml = escapeHtmlForField(card.front);
-        let backHtml = escapeHtmlForField(card.back);
+        let due = 1;
+        for (const card of deck.cards){
+          let frontHtml = escapeHtmlForField(card.front);
+          let backHtml = escapeHtmlForField(card.back);
 
-        if (card.imageDataUrl){
-          const blob = await dataUrlToBlob(card.imageDataUrl);
-          const ext = guessExt(card.imageName, blob.type);
-          const filename = `img_${noteIdCounter}.${ext}`;
-          registerMedia(blob, filename);
-          backHtml += `<br><img src="${filename}">`;
-        }
+          if (card.imageDataUrl && /^data:image\//i.test(card.imageDataUrl)){
+            const blob = await dataUrlToBlob(card.imageDataUrl);
+            const ext = guessExt(card.imageName, blob.type).replace(/[^a-z0-9]/g, '') || 'jpg';
+            const filename = `img_${noteIdCounter}.${ext}`;
+            registerMedia(blob, filename);
+            backHtml += `<br><img src="${filename}">`;
+          }
 
-        const guid = uid() + uid();
-        const flds = frontHtml + '\x1f' + backHtml;
-        const sfld = frontHtml.replace(/<[^>]+>/g, '').slice(0, 200);
-        const csum = fieldChecksum(sfld);
+          const guid = uid() + uid();
+          const flds = frontHtml + '\x1f' + backHtml;
+          const sfld = frontHtml.replace(/<[^>]+>/g, '').slice(0, 200);
+          const csum = fieldChecksum(sfld);
 
-        const noteId = noteIdCounter++;
-        db.run(
-          `INSERT INTO notes (id, guid, mid, mod, usn, tags, flds, sfld, csum, flags, data) VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
-          [noteId, guid, MODEL_ID, nowSec, usnBase, '', flds, sfld, csum, 0, '']
-        );
+          const noteId = noteIdCounter++;
+          db.run(
+            `INSERT INTO notes (id, guid, mid, mod, usn, tags, flds, sfld, csum, flags, data) VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
+            [noteId, guid, MODEL_ID, nowSec, usnBase, '', flds, sfld, csum, 0, '']
+          );
 
-        const cardId = cardIdCounter++;
-        db.run(
-          `INSERT INTO cards (id, nid, did, ord, mod, usn, type, queue, due, ivl, factor, reps, lapses, left, odue, odid, flags, data) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
-          [cardId, noteId, deckId, 0, nowSec, usnBase, 0, 0, due, 0, 0, 0, 0, 0, 0, 0, 0, '']
-        );
-        due++;
-
-        if (card.isDual){
-          const cardId2 = cardIdCounter++;
+          const cardId = cardIdCounter++;
           db.run(
             `INSERT INTO cards (id, nid, did, ord, mod, usn, type, queue, due, ivl, factor, reps, lapses, left, odue, odid, flags, data) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
-            [cardId2, noteId, deckId, 1, nowSec, usnBase, 0, 0, due, 0, 0, 0, 0, 0, 0, 0, 0, '']
+            [cardId, noteId, deckId, 0, nowSec, usnBase, 0, 0, due, 0, 0, 0, 0, 0, 0, 0, 0, '']
           );
           due++;
+
+          if (card.isDual){
+            const cardId2 = cardIdCounter++;
+            db.run(
+              `INSERT INTO cards (id, nid, did, ord, mod, usn, type, queue, due, ivl, factor, reps, lapses, left, odue, odid, flags, data) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+              [cardId2, noteId, deckId, 1, nowSec, usnBase, 0, 0, due, 0, 0, 0, 0, 0, 0, 0, 0, '']
+            );
+            due++;
+          }
         }
       }
+
+      const conf = {
+        nextPos: 1, estTimes: true, activeDecks: [1], sortType: 'noteFld',
+        timeLim: 0, sortBackwards: false, addToCur: true, curDeck: 1,
+        newBury: true, newSpread: 0, dueCounts: true, curModel: String(MODEL_ID),
+        collapseTime: 1200
+      };
+
+      db.run(
+        `INSERT INTO col (id, crt, mod, scm, ver, dty, usn, ls, conf, models, decks, dconf, tags) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+        [1, nowSec, now, now, 11, 0, 0, 0, JSON.stringify(conf), JSON.stringify(model), JSON.stringify(decksJson), JSON.stringify(dconf), JSON.stringify({})]
+      );
+
+      const dbBytes = db.export();
+      const zip = new JSZip();
+      zip.file('collection.anki2', dbBytes);
+      zip.file('media', JSON.stringify(mediaMap));
+      mediaBlobs.forEach(m => zip.file(m.idx, m.blob));
+
+      return await zip.generateAsync({ type: 'blob' });
+    } finally {
+      try { db.close(); } catch(_) {}
     }
-
-    const conf = {
-      nextPos: 1, estTimes: true, activeDecks: [1], sortType: 'noteFld',
-      timeLim: 0, sortBackwards: false, addToCur: true, curDeck: 1,
-      newBury: true, newSpread: 0, dueCounts: true, curModel: String(MODEL_ID),
-      collapseTime: 1200
-    };
-
-    db.run(
-      `INSERT INTO col (id, crt, mod, scm, ver, dty, usn, ls, conf, models, decks, dconf, tags) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
-      [1, nowSec, now, now, 11, 0, 0, 0, JSON.stringify(conf), JSON.stringify(model), JSON.stringify(decksJson), JSON.stringify(dconf), JSON.stringify({})]
-    );
-
-    const dbBytes = db.export();
-    db.close();
-
-    const zip = new JSZip();
-    zip.file('collection.anki2', dbBytes);
-    zip.file('media', JSON.stringify(mediaMap));
-    mediaBlobs.forEach(m => zip.file(m.idx, m.blob));
-
-    return await zip.generateAsync({ type: 'blob' });
   }
 
   function escapeHtmlForField(str){
-    const div = document.createElement('div');
-    div.textContent = str == null ? '' : str;
-    // Preserve line breaks as <br> since Anki fields are HTML
-    return div.innerHTML.replace(/\n/g, '<br>');
+    if (str == null) return '';
+    const tokens = [];
+    const tokenized = String(str).replace(/<\s*(\/?)\s*(b|strong|i|em|u|sub|sup)\s*>|<\s*br\s*\/?\s*>/gi, (m, slash, tag) => {
+      const idx = tokens.length;
+      tokens.push(tag ? `<${slash ? '/' : ''}${tag.toLowerCase()}>` : '<br>');
+      return `\u0000FT${idx}\u0000`;
+    });
+    const safe = escapeHtml(tokenized).replace(/\n/g, '<br>');
+    return safe.replace(/\u0000FT(\d+)\u0000/g, (_, idx) => tokens[Number(idx)] || '');
   }
 
   // Simple checksum matching Anki's approach closely enough for local
@@ -1968,6 +2233,14 @@
   }
 
   /* ---------------- init ---------------- */
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeDeckModal();
+      closeConfirmModal();
+      closeBulkModal();
+    }
+  });
+
   (function init(){
     const storedLang = getStoredLang();
     if (storedLang) setLang(storedLang, true);

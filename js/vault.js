@@ -88,9 +88,18 @@
         idbPromise = null;
         reject(req.error);
       };
+
+      req.onblocked = () => {
+        console.warn('IndexedDB vault open blocked by another open tab');
+      };
     });
 
     return idbPromise;
+  }
+
+  function buildDeckKeyRange(deckId) {
+    if (typeof IDBKeyRange === 'undefined' || !deckId) return null;
+    return IDBKeyRange.bound(`${deckId}:::`, `${deckId}:::\uffff`, false, false);
   }
 
   function scopeCardId(deckId, cardId) {
@@ -211,32 +220,42 @@
     inMemoryMediaCache.clear();
   }
 
+  function broadcastVaultEvent(message) {
+    if (typeof BroadcastChannel === 'undefined') return;
+    let bc = null;
+    try {
+      bc = new BroadcastChannel('mb_vault_channel');
+      bc.postMessage(message);
+    } catch (e) {} finally {
+      if (bc) {
+        try { bc.close(); } catch (e) {}
+      }
+    }
+  }
+
   /**
-   * Stop Sign Session Bookmarks
+   * Stop Sign Session Bookmarks (unified mb_bookmark_* key + legacy fallback)
    */
-  function saveStopSignBookmark(deckId, cardIndex, totalCards) {
+  function saveStopSignBookmark(deckId, cardIndex, totalCards, cardId = null, explicit = false) {
     if (!deckId) return;
     try {
       const payload = {
         deckId,
         index: cardIndex,
         total: totalCards,
+        cardId: cardId || null,
+        explicit: !!explicit,
         timestamp: Date.now()
       };
-      localStorage.setItem(`mb_stopsign_${deckId}`, JSON.stringify(payload));
-
-      if (typeof BroadcastChannel !== 'undefined') {
-        const bc = new BroadcastChannel('mb_vault_channel');
-        bc.postMessage({ type: 'BOOKMARK_UPDATED', deckId, index: cardIndex, total: totalCards });
-        bc.close();
-      }
+      localStorage.setItem(`mb_bookmark_${deckId}`, JSON.stringify(payload));
+      broadcastVaultEvent({ type: 'BOOKMARK_SAVED', deckId, index: cardIndex, total: totalCards, cardId: payload.cardId });
     } catch (e) {}
   }
 
   function getStopSignBookmark(deckId) {
     if (!deckId) return null;
     try {
-      const raw = localStorage.getItem(`mb_stopsign_${deckId}`);
+      const raw = localStorage.getItem(`mb_bookmark_${deckId}`) || localStorage.getItem(`mb_stopsign_${deckId}`);
       if (!raw) return null;
       return JSON.parse(raw);
     } catch (e) {
@@ -247,7 +266,9 @@
   function clearStopSignBookmark(deckId) {
     if (!deckId) return;
     try {
+      localStorage.removeItem(`mb_bookmark_${deckId}`);
       localStorage.removeItem(`mb_stopsign_${deckId}`);
+      broadcastVaultEvent({ type: 'BOOKMARK_SAVED', deckId, cleared: true });
     } catch (e) {}
   }
 
@@ -257,11 +278,13 @@
     inMemoryMediaCache,
     openVault,
     sanitizeVault,
+    buildDeckKeyRange,
     scopeCardId,
     scopeMediaKey,
     persistCardReview,
     getMediaBlobUrl,
     revokeAndClearMediaCache,
+    broadcastVaultEvent,
     saveStopSignBookmark,
     getStopSignBookmark,
     clearStopSignBookmark

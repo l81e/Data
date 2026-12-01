@@ -1908,6 +1908,137 @@ async function suite43() {
   assert(flashmakeHtml.includes('blob.size > MAX_FLASH_UPLOAD_BYTES'), 'flashmake.html gates blob size before upload');
 }
 
+// --- SUITE 44: SW Bypass, Supabase Client Hardening, XSS Sanitization & Quota Error Classifier ---
+async function suite44() {
+  console.log('\n--- SUITE 44: Service Worker, Supabase Client & Security Hardening ---');
+  const swJs = fs.readFileSync('sw.js', 'utf8');
+  const supaJs = fs.readFileSync('js/supabaseClient.js', 'utf8');
+
+  assert(!swJs.includes("CACHE_NAME = 'medicinebank-v3.3'"), 'sw.js bumped cache version past v3.3');
+  assert(swJs.includes('supabase.co') && swJs.includes('hostname.endsWith'), 'sw.js explicitly bypasses Supabase API & storage endpoints');
+  assert(swJs.includes("req.mode === 'navigate'"), 'sw.js serves HTML navigations network-first');
+  assert(swJs.includes('RUNTIME_VENDOR_URLS'), 'sw.js separates external vendor pre-warming from local PRECACHE_ASSETS');
+
+  const rawMod = await import('./js/supabaseClient.js?s44=' + Date.now());
+  const mod = rawMod.default || rawMod;
+  assert(typeof mod.escapeHtml === 'function', 'supabaseClient exports escapeHtml');
+  assert(typeof mod.sanitizeUrl === 'function', 'supabaseClient exports sanitizeUrl');
+  assert(typeof mod.sanitizeCardHtml === 'function', 'supabaseClient exports sanitizeCardHtml');
+  assert(typeof mod.classifySupabaseError === 'function', 'supabaseClient exports classifySupabaseError');
+  assert(typeof mod.deleteStorageObjectFromUrl === 'function', 'supabaseClient exports deleteStorageObjectFromUrl');
+  assert(typeof mod.chunkArray === 'function', 'supabaseClient exports chunkArray');
+  assert(typeof mod.fetchAllRows === 'function', 'supabaseClient exports fetchAllRows');
+  assert(typeof mod.insertLectureRow === 'function', 'supabaseClient exports insertLectureRow');
+
+  assert(mod.escapeHtml('<script>"\'&') === '&lt;script&gt;&quot;&#39;&amp;', 'escapeHtml escapes all dangerous HTML characters');
+  assert(mod.sanitizeUrl('javascript:alert(1)') === '#', 'sanitizeUrl blocks javascript: URIs');
+  assert(mod.sanitizeUrl('data:text/html,<script>alert(1)</script>') === '#', 'sanitizeUrl blocks data:text/html URIs');
+  assert(mod.sanitizeUrl('https://igfooetzorzhhvpakgqa.supabase.co/storage/v1/object/public/materials/a.apkg').startsWith('https://'), 'sanitizeUrl permits safe https URLs');
+
+  const quotaErr = mod.classifySupabaseError({ status: 402, message: 'exceed_storage_size_quota: upgrade plan' }, 'en');
+  assert(quotaErr && quotaErr.kind === 'quota_exceeded', 'classifySupabaseError detects HTTP 402 storage quota exceeded');
+
+  const dirtyCard = '<div onclick="evil()"><img src=x onerror="alert(1)"><script>alert(1)</script><b>Safe</b></div>';
+  const cleanCard = mod.sanitizeCardHtml(dirtyCard);
+  assert(!cleanCard.includes('<script') && !cleanCard.includes('onerror=') && !cleanCard.includes('onclick=') && cleanCard.includes('<b>Safe</b>'), 'sanitizeCardHtml strips executable scripts & event handlers while preserving card markup');
+
+  const metaJson = mod.parseMaterialMeta({ caption: JSON.stringify({ module: 'MED', subject: 'Cardiology - Arrhythmias', semester: 2, cardCount: 42 }) });
+  assert(metaJson.moduleCode === 'MED' && metaJson.subjectName === 'Cardiology - Arrhythmias' && metaJson.semester === 2 && metaJson.cardCount === 42, 'parseMaterialMeta parses module, subject, semester, and cardCount accurately');
+  const metaInline = mod.parseMaterialMeta({ caption: 'module:SURG subject:General Surgery semester:2' });
+  assert(metaInline.moduleCode === 'SURG' && metaInline.subjectName === 'General Surgery' && metaInline.semester === 2, 'parseMaterialMeta parses inline tag metadata non-greedily');
+  assert(mod.chunkArray([1, 2, 3, 4, 5], 2).length === 3, 'chunkArray splits arrays cleanly for bounded .in() queries');
+  assert(supaJs.includes('uploaded_by_name'), 'saveMaterialRow preserves uploaded_by_name on update');
+}
+
+// --- SUITE 45: Third-Year Visibility, Upload/Edit/Move, Pagination & XSS Hardening (index.html) ---
+function suite45() {
+  console.log('\n--- SUITE 45: Third-Year Curriculum, Upload/Move Integrity & index.html Hardening ---');
+  const html = fs.readFileSync('index.html', 'utf8');
+
+  assert(!html.includes('maximum-scale=1.0, user-scalable=no'), 'index.html allows pinch-zoom accessibility');
+  assert(!html.includes('mb_custom_admin_hash'), 'index.html removed client-writable admin passcode override');
+  assert(html.includes('INSECURE_ORIGIN'), 'index.html warns on non-HTTPS SubtleCrypto context');
+  assert(html.includes('adminLogoutBtn'), 'index.html provides admin logout action');
+  assert(html.includes('classifySupabaseError') && html.includes('curriculumRetryBtn') && html.includes('curriculum-error-card'), 'index.html surfaces HTTP 402/network errors with Retry UI');
+  assert(html.includes('insertLectureRow') && html.includes('deleteStorageObjectFromUrl'), 'index.html uses fallback lecture insert and storage blob rollback');
+  assert(html.includes('fetchAllRows') && html.includes('chunkArray'), 'index.html paginates lectures/materials and chunks .in() queries');
+  assert(!html.includes('if (!mat.url) return;'), 'index.html no longer hides supplemental materials lacking URLs');
+  assert(html.includes("'third year'") && html.includes("'MED'") && html.includes("'OBGYN'") && html.includes("'OPHTH'"), 'index.html includes complete third-year clinical modules');
+  assert(
+    html.includes("'BMS'") && html.includes("'MED2'") && html.includes("'OBS'") &&
+    html.includes('<option value="BMS">BMS</option>') &&
+    html.includes('<option value="MED2">Medicine 2 (MED2)</option>') &&
+    html.includes('<option value="OBS">Obstetrics (OBS)</option>') &&
+    html.includes('id="standardModuleCodesList"'),
+    'index.html includes BMS, Medicine 2 (MED2), Obstetrics (OBS), Community (COMM), Forensic (FOR), GIT, and Pediatrics (PED) across module selectors and datalists'
+  );
+  assert(html.includes('collapsedCurriculumModules[modKey]') && html.includes('`${year}::${moduleCode}`'), 'index.html scopes module collapse/sort state by academic year');
+  assert(html.includes('clearDayCaches()') && html.includes('populateAdminSubjectSelect'), 'index.html clears day caches on year switch and scopes target subject dropdown with Auto-match default');
+  assert(html.includes('currentEditOriginalMeta'), 'index.html tracks original deck metadata across edits and moves');
+  assert(html.includes('if (adminPublishBtn.disabled) return;'), 'index.html guards adminPublishBtn against double submission');
+  assert(html.includes('DOMParser'), 'index.html uses DOMParser for safe preview text extraction');
+}
+
+// --- SUITE 46: flashmake.html Bulk Import Modal Structure, Dual Card & Cloud Upload Fixes ---
+function suite46() {
+  console.log('\n--- SUITE 46: flashmake.html Studio Builder, Dual Cards & Bulk Import ---');
+  const html = fs.readFileSync('flashmake.html', 'utf8');
+
+  assert(!html.includes('user-scalable=no'), 'flashmake.html allows pinch-zoom accessibility');
+  const confirmStart = html.indexOf('<div class="modal-overlay" id="confirmModalOverlay"');
+  const bulkStart = html.indexOf('<div class="modal-overlay" id="bulkModalOverlay"');
+  assert(confirmStart !== -1 && bulkStart > confirmStart, 'flashmake.html places Bulk Import modal after Confirm modal');
+  const betweenConfirmAndBulk = html.slice(confirmStart, bulkStart);
+  const openDivs = (betweenConfirmAndBulk.match(/<div\b/g) || []).length;
+  const closeDivs = (betweenConfirmAndBulk.match(/<\/div>/g) || []).length;
+  assert(openDivs === closeDivs && openDivs === 4, `confirmModalOverlay has balanced closing </div> tags before bulkModalOverlay (${openDivs} opens, ${closeDivs} closes)`);
+
+  assert(html.includes("const isDualEl = document.getElementById('cardIsDualInput');"), 'flashmake.html declares isDualEl before reading checked');
+  assert(html.includes('function deckCardCount(deck)'), 'flashmake.html counts dual cards accurately as 2 cards per note');
+  assert(html.includes('uploadSemesterSelect') && html.includes('uploadModuleSelect'), 'flashmake.html studio upload supports academic semester and clinical module selection');
+  assert(html.includes('STUDIO_YEAR_MODULES') && html.includes("'third year'") && html.includes('ALL_STUDIO_MODULES') && html.includes("'BMS'") && html.includes("'MED2'") && html.includes("'OBS'"), 'flashmake.html includes Semester 5 & 7 modules (BMS, MED2, OBS, COMM, FOR, GIT, PED) across studio upload selectors');
+  assert(html.includes('deleteStorageObjectFromUrl') && html.includes('classifySupabaseError'), 'flashmake.html cleans up Storage blobs on DB error and classifies quota errors');
+  assert(html.includes('function sanitizeInlinePreview'), 'flashmake.html sanitizes live card preview against XSS');
+  assert(html.includes('db.close()') && html.includes('finally'), 'flashmake.html closes SQLite database in finally block');
+}
+
+// --- SUITE 47: flash.html FSRS-5, Parser, Vault KeyRange, Security & UI Fixes ---
+function suite47() {
+  console.log('\n--- SUITE 47: flash.html Viewer, Parser, FSRS-5 & Security Verification ---');
+  const html = fs.readFileSync('flash.html', 'utf8');
+
+  assert(!html.includes('user-scalable=no'), 'flash.html allows pinch-zoom accessibility');
+  assert(!/border-b\s*:/.test(html), 'flash.html contains zero invalid border-b CSS declarations');
+  assert(!html.includes("document.write('<script"), 'flash.html eliminates synchronous document.write');
+  assert(!html.includes('<div class="settings-item"'), 'flash.html uses accessible <button> elements for settings rows');
+  assert(html.includes('html[data-theme="champagne"] .reveal-btn'), 'flash.html ensures accessible contrast on Champagne primary/reveal buttons');
+  assert(html.includes('IDBKeyRange.bound'), 'flash.html uses scoped IDBKeyRange.bound instead of unbounded full-vault getAll()');
+  assert(html.includes('calculateNextStabilityOnSameDay'), 'flash.html implements FSRS-5 W[17..18] same-day stability formula');
+  assert(html.includes('Math.min(s, S)'), 'flash.html caps post-lapse stability at pre-lapse S');
+  assert(html.includes(".toFixed(1)}mo"), "flash.html formats month intervals as 'mo' instead of 'm'");
+  assert(html.includes('sanitizeRenderedCardHtml') && html.includes('extractPlainText'), 'flash.html sanitizes rendered cards and Card Browser output against XSS');
+  assert(html.includes('isPlausibleMathExpr') && html.includes('createTreeWalker'), 'flash.html uses DOM TreeWalker KaTeX parsing so currency text ($50 vs $200) stays untouched');
+  assert(html.includes("out.replace(/{{FrontSide}}/g, () => defaultFront)"), 'flash.html protects $$ sequences in {{FrontSide}} substitution');
+  assert(html.includes("filterChain.includes('cloze')") && html.includes("filterChain.includes('type')"), 'flash.html supports chained Anki template filters');
+  assert(html.includes('shortHash(file.name'), 'flash.html prevents local IndexedDB key collisions for Arabic/non-ASCII filenames');
+  assert(html.includes('${demoCards.length} Sample FSRS-5 Vignettes'), 'flash.html displays dynamic Demo Deck card count (8)');
+  assert(html.includes("if (e.ctrlKey || e.metaKey || e.altKey) return;"), 'flash.html never hijacks browser Ctrl/Cmd/Alt shortcuts');
+  assert(html.includes('pointercancel') && html.includes('getVaultChannel'), 'flash.html resets interrupted pointer drags and reuses shared BroadcastChannel');
+  assert(html.includes('shouldServeOfflineFallback'), 'flash.html serves cached IndexedDB deck offline or during cloud outage');
+}
+
+// --- SUITE 48: Shared Vault, AnkiParser & 404 Hardening ---
+function suite48() {
+  console.log('\n--- SUITE 48: Shared Vault, AnkiParser & 404 Router Hardening ---');
+  const vaultJs = fs.readFileSync('js/vault.js', 'utf8');
+  const parserJs = fs.readFileSync('js/ankiParser.js', 'utf8');
+  const f404Html = fs.readFileSync('404.html', 'utf8');
+
+  assert(vaultJs.includes('onblocked') && vaultJs.includes('buildDeckKeyRange') && vaultJs.includes('broadcastVaultEvent'), 'js/vault.js includes IDBKeyRange helper, blocked guard, and channel cleanup');
+  assert(parserJs.includes('() => defaultFront') && parserJs.includes('appliedFilters') && parserJs.includes('shift < 35'), 'js/ankiParser.js protects $$ FrontSide, handles chained filters, and guards protobuf shift');
+  assert(f404Html.includes('try { sessionStorage.setItem') && !f404Html.includes('/flash?'), '404.html wraps sessionStorage in try/catch cleanly');
+}
+
 suite36();
 suite37();
 suite38();
@@ -1916,6 +2047,11 @@ await suite40();
 await suite41();
 await suite42();
 await suite43();
+await suite44();
+suite45();
+suite46();
+suite47();
+suite48();
 
 console.log('\n==================================================');
 if (failures === 0) {

@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Clinical Flashcards — MedicineBank</title>
 <link rel="icon" type="image/png" href="favicon.png" />
 <link rel="icon" type="image/x-icon" href="favicon.ico" />
@@ -37,7 +37,10 @@
 <script src="fzstd.min.js"></script>
 <script>
   if (typeof fzstd === 'undefined') {
-    document.write('<script src="https://cdn.jsdelivr.net/npm/fzstd@0.1.1/umd/index.js"><\/script>');
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/fzstd@0.1.1/umd/index.js';
+    s.async = false;
+    document.head.appendChild(s);
   }
 </script>
 <script src="js/supabaseClient.js"></script>
@@ -442,15 +445,6 @@
       font-size:0.75rem;
       padding:0 8px;
     }
-    .settings-panel{
-      top:46px;
-      right:8px;
-      max-width:calc(100vw - 16px);
-    }
-    html[dir="rtl"] .settings-panel{
-      right:auto;
-      left:8px;
-    }
   }
 
   @media(max-width:390px){
@@ -471,6 +465,8 @@
     top:54px; right:20px;
     min-width:230px;
     max-width:calc(100vw - 24px);
+    max-height:calc(100dvh - 76px);
+    overflow-y:auto;
     background:var(--panel);
     border:1px solid var(--line);
     border-radius:14px;
@@ -482,12 +478,43 @@
     box-shadow:0 14px 35px rgba(0,0,0,0.5);
   }
   html[dir="rtl"] .settings-panel{right:auto; left:20px;}
+  @media(max-width:639px){
+    .settings-panel{
+      top:46px;
+      right:8px;
+      max-width:calc(100vw - 16px);
+    }
+    html[dir="rtl"] .settings-panel{
+      right:auto;
+      left:8px;
+    }
+  }
   .settings-panel.open{display:flex;}
   .settings-item{
     display:flex; align-items:center; justify-content:space-between; gap:10px;
+    width:100%; border:none; background:transparent; font-family:inherit; text-align:inherit;
     padding:9px 12px; border-radius:9px;
     font-size:0.78rem; font-weight:700; color:var(--text-dim);
     cursor:pointer; transition:background .15s, color .15s;
+  }
+  .sr-only{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+  .anki-hint-details{
+    margin:10px auto; max-width:560px; border-radius:10px;
+    border:1px solid var(--line-soft); background:var(--panel-hi); padding:8px 12px; text-align:start;
+  }
+  .anki-hint-btn{
+    cursor:pointer; font-size:0.82rem; font-weight:700; color:var(--accent); list-style:none;
+  }
+  .anki-hint-content{
+    margin-top:8px; padding-top:8px; border-top:1px solid var(--line-soft); font-size:0.9rem;
+  }
+  html[data-theme="champagne"] .reveal-btn,
+  html[data-theme="champagne"] .primary-btn{
+    background:var(--accent);
+    color:#fbf7ec;
   }
   .settings-item:hover{background:var(--panel-hi); color:var(--text);}
   .settings-item.active-row{color:var(--accent);}
@@ -644,7 +671,7 @@
   .flip-face-header{
     display:flex; align-items:center; justify-content:space-between;
     padding-bottom:10px; margin-bottom:12px;
-    border-b:1px solid var(--line-soft);
+    border-bottom:1px solid var(--line-soft);
     flex-shrink:0; user-select:none;
   }
   .card-type-tag{
@@ -659,7 +686,7 @@
 
   .flip-face-content{
     font-size:1.02rem; line-height:1.68; color:var(--text);
-    word-break:break-word; flex:1;
+    word-break:break-word; flex:1; min-width:0;
   }
   @media(min-width:640px){
     .flip-face-content{font-size:1.1rem; line-height:1.75;}
@@ -671,7 +698,7 @@
     transition:transform .15s ease;
   }
   .flip-face-content img:hover{transform:scale(1.015);}
-  .flip-face-content audio{width:100%; margin:10px 0; height:36px;}
+  .flip-face-content audio{width:100%; margin:10px 0; min-height:40px;}
   .flip-face-content b, .flip-face-content strong{color:var(--text); font-weight:700;}
   .flip-face-content hr{border:none; border-top:1px solid var(--line-soft); margin:14px 0;}
 
@@ -698,9 +725,9 @@
   #io-wrapper,
   .io-wrapper {
     position: relative !important;
-    display: block !important;
-    width: 100% !important;
-    max-width: 540px !important;
+    display: inline-block !important;
+    width: auto !important;
+    max-width: 100% !important;
     margin: 10px auto !important;
     line-height: 0 !important;
     text-align: center !important;
@@ -716,9 +743,11 @@
   #io-original {
     display: block !important;
     max-width: 100% !important;
+    max-height: 280px !important;
+    width: auto !important;
     height: auto !important;
     margin: 0 auto !important;
-    pointer-events: none !important;
+    pointer-events: auto !important;
   }
   /* Standalone SVG (no img sibling): stays in normal flow with responsive sizing */
   #image-occlusion-wrapper > svg,
@@ -747,6 +776,7 @@
   #image-occlusion-wrapper:has(> img) > svg,
   .image-occlusion-wrapper:has(> img) > svg,
   .image-occlusion-wrap:has(> img) > svg,
+  #io-overlay,
   #io-overlay svg {
     position: absolute !important;
     top: 0 !important;
@@ -756,7 +786,10 @@
     max-height: none !important;
     pointer-events: auto !important;
   }
-  .io-box:not(.io-revealed), .qshape:not(.io-revealed), rect[class*="qshape"]:not(.io-revealed), [data-cloze].active-mask:not(.io-revealed) {
+  .io-box:not(.io-revealed),
+  .qshape:not(.io-revealed),
+  [class*="qshape"]:not(.io-revealed),
+  [data-cloze].active-mask:not(.io-revealed) {
     fill: #ff3b30 !important;
     fill-opacity: 0.90 !important;
     stroke: #ff1744 !important;
@@ -764,7 +797,9 @@
     cursor: pointer !important;
     transition: fill-opacity .2s ease, stroke .2s ease, fill .2s ease !important;
   }
-  .ashape:not(.io-revealed), rect[class*="ashape"]:not(.io-revealed), .group-other {
+  .ashape:not(.io-revealed),
+  [class*="ashape"]:not(.io-revealed),
+  .group-other:not(.io-revealed) {
     fill: #f59e0b !important;
     fill-opacity: 0.85 !important;
     stroke: #d97706 !important;
@@ -774,13 +809,21 @@
   .io-revealed,
   .flip-face.face-back .io-box,
   .flip-face.face-back .qshape,
-  .flip-face.face-back rect[class*="qshape"] {
+  .flip-face.face-back [class*="qshape"] {
     fill: rgba(16, 185, 129, 0.12) !important;
     fill-opacity: 0.12 !important;
     stroke: #10b981 !important;
     stroke-width: 2px !important;
     stroke-dasharray: 4 2 !important;
     cursor: pointer !important;
+  }
+  .io-masks-hidden .io-box,
+  .io-masks-hidden .qshape,
+  .io-masks-hidden .ashape,
+  .io-masks-hidden [class*="qshape"],
+  .io-masks-hidden [class*="ashape"] {
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
   .io-box:hover, .qshape:hover {
     filter: brightness(1.15) !important;
@@ -974,7 +1017,7 @@
     flex:1; accent-color:var(--accent); cursor:pointer;
   }
   .anki-range-val{
-    font-family:'JetBrains Mono',monospace; font-size:0.76rem; font-weight:800; min-width:36px; text-align:right; color:var(--accent);
+    font-family:'JetBrains Mono',monospace; font-size:0.76rem; font-weight:800; min-width:36px; text-align:end; color:var(--accent);
   }
 
   /* Auxiliary Footer Utility Controls */
@@ -1005,7 +1048,7 @@
     overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.6);
   }
   .modal-head{
-    padding:16px 20px; border-b:1px solid var(--line-soft);
+    padding:16px 20px; border-bottom:1px solid var(--line-soft);
     display:flex; align-items:center; justify-content:space-between;
     flex-shrink:0;
   }
@@ -1060,7 +1103,7 @@
   .lightbox-btn:hover{color:var(--text); border-color:var(--text-dim); background:var(--panel);}
   .lightbox-btn svg{width:16px; height:16px;}
   .lightbox-btn.lightbox-close{
-    font-size:1.1rem; font-weight:700; margin-left:4px;
+    font-size:1.1rem; font-weight:700; margin-inline-start:4px;
     color:#f43f5e; border-color:rgba(244,63,94,0.3);
   }
   .lightbox-btn.lightbox-close:hover{background:rgba(244,63,94,0.15); border-color:#f43f5e;}
@@ -1439,18 +1482,18 @@
 
   <!-- ── Drag & Drop .apkg Overlay ── -->
   <div class="drop-zone-overlay" id="dropZoneOverlay">
-    <div class="drop-zone-icon">📥</div>
-    <div class="drop-zone-text" data-en="Drop .apkg Deck to Import" data-ar="أفلت ملف .apkg للاستيراد">Drop .apkg Deck to Import</div>
-    <div class="drop-zone-sub" data-en="SQLite collection and media diagrams will be extracted into Synaptic Vault" data-ar="سيتم استخراج البطاقات والصور الطبية وحفظها محلياً">SQLite collection and media diagrams will be extracted into Synaptic Vault</div>
+    <div class="drop-zone-icon">📂</div>
+    <div class="drop-zone-text" data-en="Drop .apkg Deck to Study Locally" data-ar="أفلت ملف .apkg للمذاكرة محلياً">Drop .apkg Deck to Study Locally</div>
+    <div class="drop-zone-sub" data-en="SQLite collection and media diagrams will be opened locally in Synaptic Vault" data-ar="سيتم استخراج البطاقات والصور الطبية وحفظها على جهازك فقط">SQLite collection and media diagrams will be opened locally in Synaptic Vault</div>
   </div>
 
-  <input type="file" id="localApkgInput" accept=".apkg,.zip" style="display:none;" />
+  <input type="file" id="localApkgInput" accept=".apkg,.zip" aria-label="Open local Anki .apkg deck file" style="display:none;" />
 
   <!-- ── Top Header Navigation ── -->
   <header class="site-header">
     <div class="header-left">
       <div class="logo-wrap">
-        <a href="/" class="logo-pill" title="MedicineBank Data">
+        <a href="index.html" class="logo-pill" title="MedicineBank Data">
           <span class="logo-dot"></span>
           <span>MedicineBank</span>
         </a>
@@ -1487,12 +1530,12 @@
 
         <!-- Anki Deck Options & FSRS Timings Modal Trigger -->
         <button type="button" class="icon-btn" id="ankiSettingsBtn" title="Anki Deck Study Options & FSRS Timings" aria-label="Deck study options">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
         </button>
 
-        <!-- Open Local .apkg Trigger -->
-        <button type="button" class="icon-btn" id="openApkgBtn" title="Open .apkg Deck from Disk (or Drag & Drop)" aria-label="Open deck file">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <!-- Open Local .apkg Trigger (Device Only) -->
+        <button type="button" class="icon-btn" id="openApkgBtn" title="Open Local .apkg File (This Device Only)" aria-label="Open local deck file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
         </button>
 
         <!-- Card Browser Modal Trigger -->
@@ -1507,95 +1550,96 @@
 
         <!-- Settings Dropdown Panel -->
         <div class="settings-panel" id="settingsPanel">
-        <div class="settings-item" id="ankiDeckOptionsRow">
-          <div class="row-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2"/></svg>
-            <span data-en="Anki Options & Timings" data-ar="خيارات أنكي وفواصل التكرار">Anki Options & Timings</span>
-          </div>
-          <span style="font-size:0.75rem;color:var(--accent);font-weight:800;">⚙️</span>
-        </div>
+          <button type="button" class="settings-item" id="ankiDeckOptionsRow">
+            <span class="row-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2"/></svg>
+              <span data-en="Anki Options & Timings" data-ar="خيارات أنكي وفواصل التكرار">Anki Options & Timings</span>
+            </span>
+            <span style="font-size:0.75rem;color:var(--accent);font-weight:800;">⚙️</span>
+          </button>
 
-        <div class="settings-item" id="stopSignMenuRow">
-          <div class="row-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><rect x="9" y="9" width="6" height="6"/></svg>
-            <span data-en="Stop Sign / Bookmark" data-ar="علامة توقف / حفظ التقدم">Stop Sign / Bookmark</span>
-          </div>
-          <span id="stopSignMenuStatus" style="font-size:0.7rem;color:var(--text-faint);font-family:'JetBrains Mono',monospace;">None</span>
-        </div>
+          <button type="button" class="settings-item" id="stopSignMenuRow">
+            <span class="row-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><rect x="9" y="9" width="6" height="6"/></svg>
+              <span data-en="Stop Sign / Bookmark" data-ar="علامة توقف / حفظ التقدم">Stop Sign / Bookmark</span>
+            </span>
+            <span id="stopSignMenuStatus" style="font-size:0.7rem;color:var(--text-faint);font-family:'JetBrains Mono',monospace;">None</span>
+          </button>
 
-        <div class="settings-divider"></div>
+          <div class="settings-divider"></div>
 
-        <div class="settings-item" id="langToggleRow">
-          <div class="row-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-            <span id="langToggleLabel">Language: English</span>
-          </div>
-        </div>
+          <button type="button" class="settings-item" id="langToggleRow">
+            <span class="row-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+              <span id="langToggleLabel">Language: English</span>
+            </span>
+          </button>
 
-        <div class="settings-item" id="themeMenuRow">
-          <div class="row-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-            <span id="themeMenuLabel">Theme: Dark</span>
-          </div>
-        </div>
-        <div class="theme-swatch-row" id="themeSwatchRow"></div>
+          <button type="button" class="settings-item" id="themeMenuRow">
+            <span class="row-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+              <span id="themeMenuLabel">Theme: Dark</span>
+            </span>
+          </button>
+          <div class="theme-swatch-row" id="themeSwatchRow"></div>
 
-        <div class="settings-divider"></div>
+          <div class="settings-divider"></div>
 
-        <div class="settings-item" id="gestureToggleRow">
-          <div class="row-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
-            <span data-en="Phone Swipe Motion" data-ar="حركة سحب الكروت بالهاتف">Phone Swipe Motion</span>
-          </div>
-          <span id="gestureCheckmark"></span>
-        </div>
+          <button type="button" class="settings-item" id="gestureToggleRow">
+            <span class="row-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+              <span data-en="Phone Swipe Motion" data-ar="حركة سحب الكروت بالهاتف">Phone Swipe Motion</span>
+            </span>
+            <span id="gestureCheckmark"></span>
+          </button>
 
-        <div class="settings-item" id="compassToggleRow">
-          <div class="row-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-            <span data-en="Swipe Direction Cues (HUD)" data-ar="إرشادات اتجاهات السحب (HUD)">Swipe Direction Cues (HUD)</span>
-          </div>
-          <span id="compassCheckmark"></span>
-        </div>
+          <button type="button" class="settings-item" id="compassToggleRow">
+            <span class="row-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              <span data-en="Swipe Direction Cues (HUD)" data-ar="إرشادات اتجاهات السحب (HUD)">Swipe Direction Cues (HUD)</span>
+            </span>
+            <span id="compassCheckmark"></span>
+          </button>
 
-        <div class="settings-divider"></div>
+          <div class="settings-divider"></div>
 
-        <div class="settings-item" id="dailyLimitRow">
-          <div class="row-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            <span id="dailyLimitLabel">Daily New Cards: 20</span>
-          </div>
-        </div>
+          <button type="button" class="settings-item" id="dailyLimitRow">
+            <span class="row-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span id="dailyLimitLabel">Daily New Cards: 20</span>
+            </span>
+          </button>
 
-        <div class="settings-item" id="burySiblingsRow">
-          <div class="row-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-            <span id="burySiblingsLabel">Bury Sibling Cards</span>
-          </div>
-          <span id="burySiblingsCheckmark">✓</span>
-        </div>
+          <button type="button" class="settings-item" id="burySiblingsRow">
+            <span class="row-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+              <span id="burySiblingsLabel">Bury Sibling Cards</span>
+            </span>
+            <span id="burySiblingsCheckmark">✓</span>
+          </button>
 
-        <div class="settings-divider"></div>
+          <div class="settings-divider"></div>
 
-        <div class="settings-item" id="openLocalApkgRow">
-          <div class="row-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5-5 5 5M12 5v12"/></svg>
-            <span data-en="Open Local .apkg File" data-ar="فتح ملف .apkg محلي">Open Local .apkg File</span>
-          </div>
-        </div>
+          <button type="button" class="settings-item" id="openLocalApkgRow">
+            <span class="row-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+              <span data-en="Open Local .apkg (This Device Only)" data-ar="فتح ملف .apkg محلي (على هذا الجهاز فقط)">Open Local .apkg (This Device Only)</span>
+            </span>
+          </button>
 
-        <div class="settings-item" id="summaryModalRow">
-          <div class="row-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            <span data-en="Session Analytics" data-ar="إحصائيات الجلسة">Session Analytics</span>
-          </div>
-        </div>
+          <button type="button" class="settings-item" id="summaryModalRow">
+            <span class="row-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <span data-en="Session Analytics" data-ar="إحصائيات الجلسة">Session Analytics</span>
+            </span>
+          </button>
 
-        <div class="settings-item" id="downloadRow">
-          <div class="row-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            <span data-en="Export .apkg Deck" data-ar="تصدير كملف .apkg">Export .apkg Deck</span>
-          </div>
+          <button type="button" class="settings-item" id="downloadRow">
+            <span class="row-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              <span data-en="Export .apkg Deck" data-ar="تصدير كملف .apkg">Export .apkg Deck</span>
+            </span>
+          </button>
         </div>
       </div>
     </div>
@@ -1724,7 +1768,7 @@
                 <span class="card-type-tag" id="frontCardType">CLINICAL VIGNETTE</span>
                 <span class="card-srs-info" id="frontSrsInfo">FSRS-5 · Due</span>
               </div>
-              <div class="flip-face-content" id="frontContent"></div>
+              <div class="flip-face-content" id="frontContent" dir="auto"></div>
             </div>
 
             <!-- Back Face (Answer & Rationale) -->
@@ -1733,7 +1777,7 @@
                 <span class="card-type-tag" id="backCardType" style="color:#10b981; border-color:rgba(16,185,129,0.3); background:rgba(16,185,129,0.12);">ACTIVE RECALL</span>
                 <span class="card-srs-info" id="backSrsInfo">Target Retention 90%</span>
               </div>
-              <div class="flip-face-content" id="backContent"></div>
+              <div class="flip-face-content" id="backContent" dir="auto"></div>
             </div>
           </div>
         </div>
@@ -1747,9 +1791,12 @@
               const fc = document.getElementById('flipCard');
               const bTitle = document.getElementById('loaderDeckBadgeTitle');
               const dt = p.get('deckTitle');
-              if (ldr) ldr.style.display = 'flex';
+              if (ldr) {
+                ldr.style.display = 'flex';
+                ldr.setAttribute('aria-busy', 'true');
+              }
               if (fc) fc.style.visibility = 'hidden';
-              if (bTitle && dt) bTitle.textContent = decodeURIComponent(dt).slice(0, 32);
+              if (bTitle && dt) bTitle.textContent = dt.slice(0, 32);
             }
           } catch(e){}
         })();
@@ -1770,7 +1817,7 @@
           <div class="rating-grid">
             <button type="button" class="rate-btn rate-btn-again" id="rateAgainBtn" title="Again (1 or Swipe Left)">
               <div class="rate-label"><span>Again</span> <small>(1)</small></div>
-              <div class="rate-ivl" id="ivlAgain">< 10m</div>
+              <div class="rate-ivl" id="ivlAgain">&lt; 10m</div>
             </button>
             <button type="button" class="rate-btn rate-btn-hard" id="rateHardBtn" title="Hard (2 or Swipe Down)">
               <div class="rate-label"><span>Hard</span> <small>(2)</small></div>
@@ -1809,32 +1856,33 @@
       <div class="lightbox-title" id="lightboxTitle">Clinical Reference Diagram</div>
       <div class="lightbox-actions">
         <span class="lightbox-zoom-badge" id="lightboxZoomLevel">100%</span>
-        <button type="button" class="lightbox-btn" id="lightboxZoomOutBtn" title="Zoom Out (-)">
+        <button type="button" class="lightbox-btn" id="lightboxZoomOutBtn" title="Zoom Out (-)" aria-label="Zoom out">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
         </button>
-        <button type="button" class="lightbox-btn" id="lightboxZoomInBtn" title="Zoom In (+)">
+        <button type="button" class="lightbox-btn" id="lightboxZoomInBtn" title="Zoom In (+)" aria-label="Zoom in">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
         </button>
-        <button type="button" class="lightbox-btn" id="lightboxZoomResetBtn" title="Reset Zoom (0)">
+        <button type="button" class="lightbox-btn" id="lightboxZoomResetBtn" title="Reset Zoom (0)" aria-label="Reset zoom">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         </button>
-        <button type="button" class="lightbox-btn lightbox-close" id="lightboxCloseBtn" title="Close Lightbox (Esc)">✕</button>
+        <button type="button" class="lightbox-btn lightbox-close" id="lightboxCloseBtn" title="Close Lightbox (Esc)" aria-label="Close lightbox">✕</button>
       </div>
     </div>
     <div class="lightbox-viewport" id="lightboxViewport">
-      <img class="lightbox-img" id="lightboxImg" alt="Clinical Diagram High-Resolution Zoom" draggable="false" />
+      <img class="lightbox-img" id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Clinical Diagram High-Resolution Zoom" draggable="false" />
       <div class="lightbox-hint">Scroll to zoom · Drag to pan · Double-click to toggle 2.5x</div>
     </div>
   </div>
 
   <!-- ── Card Browser Modal ── -->
-  <div class="modal-overlay" id="browserModal" role="dialog" aria-modal="true">
+  <div class="modal-overlay" id="browserModal" role="dialog" aria-modal="true" aria-label="Deck Browser">
     <div class="modal-box">
       <div class="modal-head">
         <div class="modal-title" data-en="Deck Browser" data-ar="متصفح البطاقات">Deck Browser</div>
-        <button type="button" class="modal-close-btn" id="closeBrowserBtn">✕</button>
+        <button type="button" class="modal-close-btn" id="closeBrowserBtn" aria-label="Close deck browser">✕</button>
       </div>
       <div class="modal-body">
+        <label for="browserSearchInput" class="sr-only" data-en="Search cards" data-ar="بحث في البطاقات">Search cards</label>
         <input type="text" class="browser-search" id="browserSearchInput" placeholder="Search cards by question or answer keyword…" />
         <div id="browserListContainer"></div>
       </div>
@@ -1842,11 +1890,11 @@
   </div>
 
   <!-- ── Session Summary & Analytics Modal ── -->
-  <div class="modal-overlay" id="summaryModal" role="dialog" aria-modal="true">
+  <div class="modal-overlay" id="summaryModal" role="dialog" aria-modal="true" aria-label="Session Analytics">
     <div class="modal-box">
       <div class="modal-head">
         <div class="modal-title" data-en="Session Analytics & Mastery" data-ar="تقرير الجلسة">Session Analytics & Mastery</div>
-        <button type="button" class="modal-close-btn" id="closeSummaryBtn">✕</button>
+        <button type="button" class="modal-close-btn" id="closeSummaryBtn" aria-label="Close session summary">✕</button>
       </div>
       <div class="modal-body" style="text-align:center;">
         <div style="font-size:2.8rem; font-weight:800; font-family:'JetBrains Mono',monospace; color:var(--accent); margin:12px 0 4px;" id="summaryRetention">
@@ -1892,14 +1940,14 @@
   </div>
 
   <!-- ── Anki FSRS Deck Options & Timings Modal ── -->
-  <div class="modal-overlay" id="ankiSettingsModal" role="dialog" aria-modal="true">
+  <div class="modal-overlay" id="ankiSettingsModal" role="dialog" aria-modal="true" aria-label="Anki Options">
     <div class="modal-box">
       <div class="modal-head">
         <div class="modal-title" style="display:flex;align-items:center;gap:8px;">
           <span>🧠</span>
           <span data-en="Anki FSRS Deck Options & Timings" data-ar="خيارات أنكي وفواصل التكرار">Anki FSRS Deck Options & Timings</span>
         </div>
-        <button type="button" class="modal-close-btn" id="closeAnkiSettingsBtn" title="Close">✕</button>
+        <button type="button" class="modal-close-btn" id="closeAnkiSettingsBtn" title="Close" aria-label="Close Anki options">✕</button>
       </div>
       <div class="modal-body">
         <!-- Section 1: Learning Steps & Interval Timings -->
@@ -2086,6 +2134,9 @@
     }
 
     function escapeHtml(str){
+      if (typeof MBI_SUPABASE !== 'undefined' && typeof MBI_SUPABASE.escapeHtml === 'function'){
+        return MBI_SUPABASE.escapeHtml(str);
+      }
       if (!str) return '';
       return String(str)
         .replace(/&/g, '&amp;')
@@ -2093,6 +2144,12 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function safeDecodeUriComp(val){
+      if (val == null) return '';
+      const str = String(val);
+      try { return decodeURIComponent(str); } catch(e){ return str; }
     }
 
     function applyTheme(theme){
@@ -2115,7 +2172,7 @@
       row.innerHTML = VALID_THEMES.map(key => {
         const meta = THEMES[key];
         const selected = key === currentTheme;
-        return `<button type="button" class="theme-swatch-btn ${selected?'selected':''}" data-theme-pick="${key}" style="background:${meta.swatch};" title="${meta.nameEn}"></button>`;
+        return `<button type="button" class="theme-swatch-btn ${selected?'selected':''}" data-theme-pick="${key}" style="background:${meta.swatch};" title="${escapeHtml(meta.nameEn)}" aria-label="${escapeHtml(meta.nameEn)} theme"></button>`;
       }).join('');
       row.querySelectorAll('[data-theme-pick]').forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -2142,6 +2199,7 @@
       if (typeof updateCramToggleUI === 'function') updateCramToggleUI();
       if (typeof updateDailyLimitUI === 'function') updateDailyLimitUI();
       if (typeof updateBurySiblingsUI === 'function') updateBurySiblingsUI();
+      if (typeof updateStopSignUI === 'function') updateStopSignUI();
     }
 
     /* =========================================================================
@@ -2192,8 +2250,11 @@
           const parsed = JSON.parse(raw);
           ankiSettings = { ...ankiSettings, ...parsed };
         }
-        const sLimit = localStorage.getItem('mb_daily_new_limit') || localStorage.getItem('mb_daily_limit');
-        if (sLimit) ankiSettings.dailyNewLimit = parseInt(sLimit, 10) || ankiSettings.dailyNewLimit;
+        const sLimit = localStorage.getItem('mb_daily_new_limit') ?? localStorage.getItem('mb_daily_limit');
+        if (sLimit !== null) {
+          const parsedLimit = parseInt(sLimit, 10);
+          if (!Number.isNaN(parsedLimit)) ankiSettings.dailyNewLimit = Math.max(0, parsedLimit);
+        }
         const sCram = localStorage.getItem('mb_cram_mode');
         if (sCram !== null) ankiSettings.cramActive = sCram === 'true';
 
@@ -2220,6 +2281,9 @@
       const meanReversion = FSRS_W[7] * calculateInitialDifficulty(4) + (1 - FSRS_W[7]) * newD;
       return Math.min(Math.max(meanReversion, 1.0), 10.0);
     }
+    function calculateNextStabilityOnSameDay(S, rating){
+      return Math.max(0.1, S * Math.exp(FSRS_W[17] * (rating - 3 + FSRS_W[18])));
+    }
     function calculateNextStabilityOnRecall(D, S, R, rating){
       const hardPenalty = rating === 2 ? FSRS_W[15] : 1.0;
       const easyBonus = rating === 4 ? FSRS_W[16] : 1.0;
@@ -2228,7 +2292,7 @@
     }
     function calculateNextStabilityOnForget(D, S, R){
       const s = FSRS_W[11] * Math.pow(D, -FSRS_W[12]) * (Math.pow(S + 1, FSRS_W[13]) - 1) * Math.exp((1 - R) * FSRS_W[14]);
-      return Math.max(s, 0.1);
+      return Math.max(0.1, Math.min(s, S));
     }
     function calculateInterval(stability, desiredRetention = TARGET_RETENTION){
       if (stability <= 0) return 1;
@@ -2247,7 +2311,7 @@
         return hours <= 1 ? '1h' : `${hours}h`;
       }
       if (days < 30) return `${Math.round(days)}d`;
-      if (days < 365) return `${(days / 30.4375).toFixed(1)}m`;
+      if (days < 365) return `${(days / 30.4375).toFixed(1)}mo`;
       return `${(days / 365.25).toFixed(1)}y`;
     }
 
@@ -2255,55 +2319,89 @@
       const now = Date.now();
       const lastReview = card.lastReview || now;
       const elapsedDays = Math.max(0, (now - lastReview) / 86400000);
-      let s = card.stability || 0;
-      let d = card.difficulty || 0;
+      const prevS = card.stability || 0;
+      const prevD = card.difficulty || 0;
 
       const steps = parseLearningSteps(ankiSettings.learningSteps);
       const isNew = !card.reps || card.reps === 0;
+      const inLearning = !!card.inLearning;
+      let s = prevS;
+      let d = prevD;
+      let nextLearningStep = 0;
+      let nextInLearning = false;
 
-      if (s === 0 || d === 0 || isNew){
+      if (prevS === 0 || prevD === 0 || isNew){
         // New Card Learning
         s = calculateInitialStability(rating);
         d = calculateInitialDifficulty(rating);
       } else {
-        // Review Card Recall / Forget
-        const r = calculateRetrievability(elapsedDays, s);
-        d = calculateNextDifficulty(d, rating);
-        if (rating === 1){
-          s = calculateNextStabilityOnForget(d, s, r);
+        // Review / Same-Day Card Recall or Forget (compute S before updating D)
+        const r = calculateRetrievability(elapsedDays, prevS);
+        if (elapsedDays < 1 && card.lastReview){
+          const sameDayS = calculateNextStabilityOnSameDay(prevS, rating);
+          s = rating === 1 ? Math.min(prevS, sameDayS) : sameDayS;
+        } else if (rating === 1){
+          s = calculateNextStabilityOnForget(prevD, prevS, r);
         } else {
-          s = calculateNextStabilityOnRecall(d, s, r, rating);
+          s = calculateNextStabilityOnRecall(prevD, prevS, r, rating);
         }
+        d = calculateNextDifficulty(prevD, rating);
       }
 
       let intervalDays = 1;
       if (rating === 1){
         // Again: Reset to first learning step
         intervalDays = steps[0] || (10 / 1440);
+        nextLearningStep = 0;
+        nextInLearning = true;
       } else if (rating === 2){
-        // Hard: Intermediate step or penalty
-        if (isNew){
-          intervalDays = steps.length > 1 ? steps[Math.min(1, steps.length - 1)] : Math.max(steps[0] * 1.5, 0.01);
+        if (isNew || inLearning){
+          const curStep = card.learningStep || 0;
+          intervalDays = steps.length > 1
+            ? steps[Math.min(curStep, steps.length - 1)]
+            : Math.max(steps[0] * 1.5, 0.01);
+          nextLearningStep = curStep;
+          nextInLearning = true;
         } else {
-          intervalDays = Math.max(1, Math.round(calculateInterval(s, TARGET_RETENTION) * 0.8));
+          const goodS = (elapsedDays < 1 && card.lastReview)
+            ? calculateNextStabilityOnSameDay(prevS, 3)
+            : calculateNextStabilityOnRecall(prevD, prevS, calculateRetrievability(elapsedDays, prevS), 3);
+          const goodIvl = calculateInterval(goodS, TARGET_RETENTION);
+          intervalDays = Math.max(1, Math.min(goodIvl, calculateInterval(s, TARGET_RETENTION)));
         }
       } else if (rating === 3){
-        // Good: Graduating interval or standard FSRS calculation
-        if (isNew){
-          intervalDays = ankiSettings.graduatingInterval || 1;
+        if (isNew || inLearning){
+          const curStep = isNew ? -1 : (card.learningStep || 0);
+          if (steps.length > 1 && curStep + 1 < steps.length){
+            intervalDays = steps[curStep + 1];
+            nextLearningStep = curStep + 1;
+            nextInLearning = true;
+          } else {
+            intervalDays = ankiSettings.graduatingInterval || 1;
+          }
         } else {
           intervalDays = calculateInterval(s, TARGET_RETENTION);
         }
       } else if (rating === 4){
-        // Easy: Easy interval or bonus FSRS calculation
-        if (isNew){
+        if (isNew || inLearning){
           intervalDays = ankiSettings.easyInterval || 4;
         } else {
-          intervalDays = Math.max(ankiSettings.easyInterval || 4, Math.round(calculateInterval(s, TARGET_RETENTION) * 1.3));
+          const goodS = (elapsedDays < 1 && card.lastReview)
+            ? calculateNextStabilityOnSameDay(prevS, 3)
+            : calculateNextStabilityOnRecall(prevD, prevS, calculateRetrievability(elapsedDays, prevS), 3);
+          const goodIvl = calculateInterval(goodS, TARGET_RETENTION);
+          intervalDays = Math.max(ankiSettings.easyInterval || 4, goodIvl + 1, calculateInterval(s, TARGET_RETENTION));
         }
       }
 
-      return { stability: s, difficulty: d, intervalDays, formatted: formatInterval(intervalDays) };
+      return {
+        stability: s,
+        difficulty: d,
+        intervalDays,
+        inLearning: nextInLearning,
+        learningStep: nextLearningStep,
+        formatted: formatInterval(intervalDays)
+      };
     }
 
     /* =========================================================================
@@ -2362,8 +2460,10 @@
     }
 
     function revokeAndClearMediaCache(){
-      for (const [key, url] of inMemoryMediaCache.entries()){
-        if (typeof url === 'string' && url.startsWith('blob:')){
+      const seen = new Set();
+      for (const [, url] of inMemoryMediaCache.entries()){
+        if (typeof url === 'string' && url.startsWith('blob:') && !seen.has(url)){
+          seen.add(url);
           try { URL.revokeObjectURL(url); } catch(e){}
         }
       }
@@ -2372,12 +2472,22 @@
 
     function resetDeckState(){
       revokeAndClearMediaCache();
+      try {
+        document.querySelectorAll('.flip-face-content audio').forEach(a => {
+          try { a.pause(); a.removeAttribute('src'); } catch(_){}
+        });
+      } catch(_){}
       allDeckCards = [];
       deckCards = [];
       currentIndex = 0;
       reviewHistory = [];
+      sessionCompleted = false;
+      deckFileBuffer = null;
+      deckFileName = 'flashcards.apkg';
       sessionStats = { again: 0, hard: 0, good: 0, easy: 0, startTime: Date.now() };
       isFlipped = false;
+      if (typeof resumeSessionBanner !== 'undefined' && resumeSessionBanner) resumeSessionBanner.style.display = 'none';
+      if (typeof offlineBadge !== 'undefined' && offlineBadge) offlineBadge.style.display = 'none';
       if (typeof flipCard !== 'undefined' && flipCard) flipCard.classList.remove('is-flipped');
       if (typeof frontContent !== 'undefined' && frontContent) frontContent.innerHTML = '';
       if (typeof backContent !== 'undefined' && backContent) backContent.innerHTML = '';
@@ -2391,13 +2501,14 @@
       try {
         const tx = db.transaction(['media'], 'readwrite');
         const mediaStore = tx.objectStore('media');
-        const req = mediaStore.getAll();
-        const all = await new Promise(r => { req.onsuccess = () => r(req.result || []); req.onerror = () => r([]); });
+        const req = typeof mediaStore.getAllKeys === 'function' ? mediaStore.getAllKeys() : mediaStore.getAll();
+        const allKeysOrItems = await new Promise(r => { req.onsuccess = () => r(req.result || []); req.onerror = () => r([]); });
         let purgedCount = 0;
-        for (const item of all){
+        for (const item of allKeysOrItems){
+          const keyName = typeof item === 'string' ? item : (item && item.name ? item.name : '');
           // Zero-Tolerance Isolation: Purge any un-scoped legacy media keys that lack deckId prefix delimiter ':::'
-          if (!item.name || !item.name.includes(':::')){
-            mediaStore.delete(item.name);
+          if (!keyName || !keyName.includes(':::')){
+            if (keyName) mediaStore.delete(keyName);
             purgedCount++;
           }
         }
@@ -2421,12 +2532,20 @@
           if (!db.objectStoreNames.contains('cards')) db.createObjectStore('cards', { keyPath: 'id' });
           if (!db.objectStoreNames.contains('media')) db.createObjectStore('media', { keyPath: 'name' });
         };
+        req.onblocked = () => {
+          idbPromise = null;
+          reject(new Error('IndexedDB upgrade blocked by another open tab'));
+        };
         req.onsuccess = async () => {
           const db = req.result;
+          db.onversionchange = () => { try { db.close(); } catch(_){} idbPromise = null; };
           await sanitizeVault(db);
           resolve(db);
         };
-        req.onerror = () => reject(req.error);
+        req.onerror = () => {
+          idbPromise = null;
+          reject(req.error);
+        };
       });
       return idbPromise;
     }
@@ -2457,7 +2576,7 @@
       try {
         const parts = src.split('/');
         const last = parts[parts.length - 1].split('?')[0].split('#')[0];
-        return decodeURIComponent(last);
+        return safeDecodeUriComp(last);
       } catch(e){
         return src;
       }
@@ -2465,9 +2584,7 @@
 
     async function getMediaBlobUrl(filename, deckId){
       if (!filename) return null;
-      let clean = filename;
-      try { clean = decodeURIComponent(filename); } catch(e){}
-      clean = clean.trim().replace(/^.*[\\\/]/, '');
+      const clean = safeDecodeUriComp(filename).trim().replace(/^.*[\\\/]/, '');
       const targetDeckId = deckId || currentActiveDeckId;
       if (!targetDeckId) return null;
 
@@ -2516,26 +2633,34 @@
     function prepareCardMediaHtml(html, deckId){
       if (!html) return '';
       const targetDeckId = deckId || currentActiveDeckId;
-      return html.replace(/(<img\b[^>]*?)\bsrc=(["'])([^"']+)\2([^>]*>)/gi, (full, before, q, srcVal, after) => {
+      const cleanMediaAttrs = (tag) => tag
+        .replace(/\s+data-filename=(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+        .replace(/\s+data-deck-id=(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+
+      const rewriteTagSrc = (full, before, q, srcVal, after) => {
         let fn = '';
-        const fnMatch = full.match(/data-filename=(["'])([^"']+)\1/i);
-        if (fnMatch) fn = fnMatch[2];
-        else if (!srcVal.startsWith('data:')){
+        const fnMatch = full.match(/data-filename=(?:(["'])([^"']+)\1|([^\s>]+))/i);
+        if (fnMatch) fn = fnMatch[2] || fnMatch[3] || '';
+        else if (srcVal && !srcVal.startsWith('data:')){
           fn = extractCleanFilename(srcVal);
         }
         if (fn && targetDeckId){
-          let clean = fn;
-          try { clean = decodeURIComponent(fn); } catch(e){}
-          clean = clean.trim().replace(/^.*[\\\/]/, '');
+          const clean = safeDecodeUriComp(fn).trim().replace(/^.*[\\\/]/, '');
           const scopedKey = `${targetDeckId}:::${clean}`;
           const scopedKeyLower = `${targetDeckId}:::${clean.toLowerCase()}`;
           const activeUrl = inMemoryMediaCache.get(scopedKey) || inMemoryMediaCache.get(scopedKeyLower);
           if (activeUrl){
-            return `${before}src=${q}${activeUrl}${q} data-filename=${q}${clean}${q} data-deck-id=${q}${targetDeckId}${q}${after}`;
+            const cleanBefore = cleanMediaAttrs(before);
+            const cleanAfter = cleanMediaAttrs(after);
+            return `${cleanBefore}src="${escapeHtml(activeUrl)}" data-filename="${escapeHtml(clean)}" data-deck-id="${escapeHtml(targetDeckId)}"${cleanAfter}`;
           }
         }
         return full;
-      });
+      };
+
+      return String(html)
+        .replace(/(<img\b[^>]*?)\bsrc=(["']?)([^"'\s>]+)\2([^>]*>)/gi, rewriteTagSrc)
+        .replace(/(<audio\b[^>]*?)\bsrc=(["']?)([^"'\s>]+)\2([^>]*>)/gi, rewriteTagSrc);
     }
 
     async function resolveCardMedia(container){
@@ -2614,21 +2739,35 @@
         currentActiveDeckId = deckId;
         const db = await openVault();
         const tx = db.transaction(['decks', 'cards', 'media'], 'readwrite');
-        tx.objectStore('decks').put({ id: deckId, ...meta, timestamp: Date.now(), version: 5, mediaCount: Object.keys(mediaMap || {}).length });
+        const deckStore = tx.objectStore('decks');
         const cardStore = tx.objectStore('cards');
+        const mediaStore = tx.objectStore('media');
+        const prefix = `${deckId}:::`;
+        const range = typeof IDBKeyRange !== 'undefined' ? IDBKeyRange.bound(prefix, prefix + '\uffff') : null;
+
+        // Purge obsolete cards & media belonging strictly to this deck before saving updated bundle
+        if (range && typeof cardStore.getAllKeys === 'function' && typeof mediaStore.getAllKeys === 'function') {
+          const oldCardKeys = await new Promise(r => { const q = cardStore.getAllKeys(range); q.onsuccess = () => r(q.result || []); q.onerror = () => r([]); });
+          oldCardKeys.forEach(k => cardStore.delete(k));
+          const oldMediaKeys = await new Promise(r => { const q = mediaStore.getAllKeys(range); q.onsuccess = () => r(q.result || []); q.onerror = () => r([]); });
+          oldMediaKeys.forEach(k => mediaStore.delete(k));
+        }
+
+        deckStore.put({ id: deckId, ...meta, timestamp: Date.now(), version: 5, mediaCount: Object.keys(mediaMap || {}).length });
         cards.forEach(c => {
           const origId = c.originalId || c.id;
           const scopedCardId = `${deckId}:::${origId}`;
           cardStore.put({ ...c, id: scopedCardId, originalId: origId, deckId });
         });
-        const mediaStore = tx.objectStore('media');
         for (const [name, blob] of Object.entries(mediaMap || {})){
-          const cleanName = decodeURIComponent(name).trim().replace(/^.*[\\\/]/, '');
+          const cleanName = safeDecodeUriComp(name).trim().replace(/^.*[\\\/]/, '');
           const scopedMediaKey = `${deckId}:::${cleanName}`;
+          const scopedMediaKeyLower = `${deckId}:::${cleanName.toLowerCase()}`;
           mediaStore.put({ name: scopedMediaKey, blob, deckId, fileName: cleanName });
-          const url = URL.createObjectURL(blob);
+          const existingUrl = inMemoryMediaCache.get(scopedMediaKey) || inMemoryMediaCache.get(scopedMediaKeyLower);
+          const url = existingUrl || URL.createObjectURL(blob);
           inMemoryMediaCache.set(scopedMediaKey, url);
-          inMemoryMediaCache.set(`${deckId}:::${cleanName.toLowerCase()}`, url);
+          inMemoryMediaCache.set(scopedMediaKeyLower, url);
         }
         await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = rej; });
       } catch(e){ console.warn('IndexedDB save skipped:', e); }
@@ -2639,9 +2778,11 @@
         currentActiveDeckId = deckId;
         const db = await openVault();
         const tx = db.transaction(['decks', 'cards', 'media'], 'readonly');
+        const prefix = `${deckId}:::`;
+        const range = typeof IDBKeyRange !== 'undefined' ? IDBKeyRange.bound(prefix, prefix + '\uffff') : null;
         const deckReq = tx.objectStore('decks').get(deckId);
-        const cardReq = tx.objectStore('cards').getAll();
-        const mediaReq = tx.objectStore('media').getAll();
+        const cardReq = range ? tx.objectStore('cards').getAll(range) : tx.objectStore('cards').getAll();
+        const mediaReq = range ? tx.objectStore('media').getAll(range) : tx.objectStore('media').getAll();
 
         const deckMeta = await new Promise(res => { deckReq.onsuccess = () => res(deckReq.result); deckReq.onerror = () => res(null); });
         const allCards = await new Promise(res => { cardReq.onsuccess = () => res(cardReq.result || []); cardReq.onerror = () => res([]); });
@@ -2653,13 +2794,12 @@
         revokeAndClearMediaCache();
 
         // Rehydrate in-memory media cache strictly for this deck
-        const prefix = `${deckId}:::`;
         for (const item of allMedia){
           const isThisDeck = (item.deckId && item.deckId === deckId) || (item.name && item.name.startsWith(prefix));
           if (isThisDeck && item.blob){
             try {
               const pureName = item.fileName || (item.name.startsWith(prefix) ? item.name.slice(prefix.length) : item.name);
-              const cleanPure = decodeURIComponent(pureName).trim().replace(/^.*[\\\/]/, '');
+              const cleanPure = safeDecodeUriComp(pureName).trim().replace(/^.*[\\\/]/, '');
               const decompBlob = await ensureDecompressedBlob(item.blob, cleanPure);
               const url = URL.createObjectURL(decompBlob);
               inMemoryMediaCache.set(`${deckId}:::${cleanPure}`, url);
@@ -2669,7 +2809,7 @@
         }
 
         const deckCards = allCards
-          .filter(c => c.deckId === deckId)
+          .filter(c => c.deckId === deckId || (c.id && c.id.startsWith(prefix)))
           .map(c => ({ ...c, id: c.originalId || c.id }));
         return { meta: deckMeta, cards: deckCards };
       } catch(e){
@@ -2944,14 +3084,63 @@
     let burySiblingsEnabled = true;
     try {
       const savedLimit = localStorage.getItem('mb_daily_new_limit');
-      if (savedLimit !== null) dailyNewLimit = parseInt(savedLimit, 10) || 20;
+      if (savedLimit !== null && !Number.isNaN(parseInt(savedLimit, 10))) {
+        dailyNewLimit = Math.max(0, parseInt(savedLimit, 10));
+      }
       const savedBury = localStorage.getItem('mb_bury_siblings');
       if (savedBury !== null) burySiblingsEnabled = savedBury !== 'false';
       const savedCram = localStorage.getItem('mb_cram_mode');
       if (savedCram !== null) isCramMode = savedCram === 'true';
+      ankiSettings.cramActive = isCramMode;
     } catch(e){}
 
-    function buildStudyQueue(cards, { isCramMode: cram = true, dailyNewLimit: limit = 20, now = Date.now() } = {}){
+    function getLocalDateKey(nowTs = Date.now()){
+      const d = new Date(nowTs);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getTodayStudyStats(deckId, nowTs = Date.now()){
+      if (!deckId) return { newDone: 0, revDone: 0 };
+      try {
+        const raw = localStorage.getItem(`mb_daily_studied_${deckId}_${getLocalDateKey(nowTs)}`);
+        if (!raw) return { newDone: 0, revDone: 0 };
+        const parsed = JSON.parse(raw);
+        return {
+          newDone: Math.max(0, parseInt(parsed.newDone, 10) || 0),
+          revDone: Math.max(0, parseInt(parsed.revDone, 10) || 0)
+        };
+      } catch(e){ return { newDone: 0, revDone: 0 }; }
+    }
+
+    function adjustTodayStudyStats(deckId, { newDelta = 0, revDelta = 0 } = {}, nowTs = Date.now()){
+      if (!deckId) return;
+      try {
+        const key = `mb_daily_studied_${deckId}_${getLocalDateKey(nowTs)}`;
+        const cur = getTodayStudyStats(deckId, nowTs);
+        const next = {
+          newDone: Math.max(0, cur.newDone + newDelta),
+          revDone: Math.max(0, cur.revDone + revDelta)
+        };
+        localStorage.setItem(key, JSON.stringify(next));
+      } catch(e){}
+    }
+
+    let sharedVaultChannel = null;
+    function getVaultChannel(){
+      if (typeof BroadcastChannel === 'undefined') return null;
+      if (!sharedVaultChannel){
+        try { sharedVaultChannel = new BroadcastChannel('mb_vault_channel'); } catch(e){ return null; }
+      }
+      return sharedVaultChannel;
+    }
+    window.addEventListener('pagehide', () => {
+      if (sharedVaultChannel){
+        try { sharedVaultChannel.close(); } catch(e){}
+        sharedVaultChannel = null;
+      }
+    });
+
+    function buildStudyQueue(cards, { isCramMode: cram = true, dailyNewLimit: limit = 20, dailyReviewLimit: revLimit = (ankiSettings ? ankiSettings.dailyReviewLimit : 200), now = Date.now(), respectDailyDone = true } = {}){
       if (!cards || !Array.isArray(cards)){
         const empty = [];
         empty.queue = empty;
@@ -2973,16 +3162,23 @@
         return queue;
       }
 
+      const todayStats = (respectDailyDone && currentActiveDeckId) ? getTodayStudyStats(currentActiveDeckId, now) : { newDone: 0, revDone: 0 };
+      const effectiveNewLimit = Math.max(0, (Number.isFinite(limit) ? limit : 20) - todayStats.newDone);
+      const effectiveRevLimit = (Number.isFinite(revLimit) && revLimit < 99999)
+        ? Math.max(0, revLimit - todayStats.revDone)
+        : Infinity;
+
       // Filter out buried cards
       const unburiedCards = cards.filter(c => !c.buriedUntil || c.buriedUntil <= now);
 
-      // Separate Due cards (reps > 0 and due <= now or due today)
+      // Separate Due cards (reps > 0 and due <= today end)
       const todayEnd = new Date(now).setHours(23, 59, 59, 999);
-      const dueCards = unburiedCards.filter(c => c.reps > 0 && (c.due || 0) <= todayEnd);
+      const allDueCards = unburiedCards.filter(c => c.reps > 0 && (c.due || 0) <= todayEnd);
+      const dueCards = effectiveRevLimit === Infinity ? allDueCards : allDueCards.slice(0, effectiveRevLimit);
 
       // Separate New cards (reps === 0)
       const newCards = unburiedCards.filter(c => !c.reps);
-      const admittedNew = newCards.slice(0, Math.max(0, limit));
+      const admittedNew = newCards.slice(0, effectiveNewLimit);
 
       const queue = [...dueCards, ...admittedNew];
       queue.queue = queue;
@@ -2996,6 +3192,7 @@
     let timerMode = 'stopwatch'; // 'stopwatch' | 'usmle_60s'
     let timerSeconds = 0;
     let timerInterval = null;
+    let sessionCompleted = false;
 
     // Original buffer for download
     let deckFileBuffer = null;
@@ -3008,6 +3205,7 @@
     let currentDragY = 0;
     let isDragging = false;
     let dragThresholdTriggered = false;
+    let activePointerId = null;
 
     /* =========================================================================
        6. DOM ELEMENTS
@@ -3069,38 +3267,67 @@
     const summaryModal = document.getElementById('summaryModal');
 
     /* =========================================================================
-       7. MATHEMATICAL RENDERING (KaTeX Fallback Protected)
+       7. MATHEMATICAL RENDERING (DOM-Safe KaTeX Engine)
        ========================================================================= */
+    function isPlausibleMathExpr(expr, isDisplay){
+      if (!expr || !expr.trim()) return false;
+      if (isDisplay) return true;
+      if (/^\s|\s$/.test(expr)) return false;
+      if (/^\d+(?:[.,]\d+)?(?:\s*(?:k|m|b))?$/i.test(expr) && expr.length <= 6) return false;
+      return true;
+    }
+
     function renderMathInHtml(html){
       if (!html) return '';
-      // Protect KaTeX execution from malformed LaTeX
-      return html
-        // Display math: $$...$$ or \[...\]
-        .replace(/\$\$([\s\S]*?)\$\$/g, (match, formula) => {
-          try {
-            if (window.katex) return window.katex.renderToString(formula, { displayMode: true, throwOnError: false });
-          } catch(e){}
-          return match;
-        })
-        .replace(/\\\[([\s\S]*?)\\\]/g, (match, formula) => {
-          try {
-            if (window.katex) return window.katex.renderToString(formula, { displayMode: true, throwOnError: false });
-          } catch(e){}
-          return match;
-        })
-        // Inline math: $...$ or \(...\)
-        .replace(/\$([^\$\n\r]+?)\$/g, (match, formula) => {
-          try {
-            if (window.katex) return window.katex.renderToString(formula, { displayMode: false, throwOnError: false });
-          } catch(e){}
-          return match;
-        })
-        .replace(/\\\(([\s\S]*?)\\\)/g, (match, formula) => {
-          try {
-            if (window.katex) return window.katex.renderToString(formula, { displayMode: false, throwOnError: false });
-          } catch(e){}
-          return match;
-        });
+      if (!window.katex || typeof DOMParser === 'undefined') return String(html);
+      try {
+        const doc = new DOMParser().parseFromString(String(html), 'text/html');
+        const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())){
+          const parentEl = node.parentElement;
+          if (!parentEl) continue;
+          if (parentEl.closest('script, style, code, pre, svg, .katex, .katex-display')) continue;
+          if (node.nodeValue && (node.nodeValue.includes('$') || node.nodeValue.includes('\\(') || node.nodeValue.includes('\\['))){
+            textNodes.push(node);
+          }
+        }
+        const mathRegex = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^\$\n\r]+?)\$/g;
+        for (const tn of textNodes){
+          const val = tn.nodeValue;
+          mathRegex.lastIndex = 0;
+          let lastIdx = 0;
+          let changed = false;
+          const frag = doc.createDocumentFragment();
+          let m;
+          while ((m = mathRegex.exec(val)) !== null){
+            const isDisplay = m[1] !== undefined || m[2] !== undefined;
+            const formula = m[1] !== undefined ? m[1] : (m[2] !== undefined ? m[2] : (m[3] !== undefined ? m[3] : m[4]));
+            if (!isPlausibleMathExpr(formula, isDisplay)) continue;
+            if (m.index > lastIdx){
+              frag.appendChild(doc.createTextNode(val.slice(lastIdx, m.index)));
+            }
+            try {
+              const rendered = window.katex.renderToString(formula, { displayMode: isDisplay, throwOnError: false });
+              const wrap = doc.createElement('span');
+              wrap.innerHTML = rendered;
+              frag.appendChild(wrap);
+              changed = true;
+            } catch(err){
+              frag.appendChild(doc.createTextNode(m[0]));
+            }
+            lastIdx = mathRegex.lastIndex;
+          }
+          if (changed){
+            if (lastIdx < val.length) frag.appendChild(doc.createTextNode(val.slice(lastIdx)));
+            tn.parentNode.replaceChild(frag, tn);
+          }
+        }
+        return doc.body.innerHTML;
+      } catch(e){
+        return String(html);
+      }
     }
 
     /* =========================================================================
@@ -3112,14 +3339,17 @@
     const loaderStatusMsg = document.getElementById('loaderStatusMsg');
     const loaderByteCounter = document.getElementById('loaderByteCounter');
     const loaderDeckBadgeTitle = document.getElementById('loaderDeckBadgeTitle');
+    let loaderHideTimer = null;
 
     function showClinicalDeckLoader(title){
+      if (loaderHideTimer){ clearTimeout(loaderHideTimer); loaderHideTimer = null; }
       if (loaderDeckBadgeTitle && title) {
         loaderDeckBadgeTitle.textContent = title.replace(/\.(apkg|zip)$/i, '').toUpperCase().slice(0, 32);
       }
       if (clinicalDeckLoader){
         clinicalDeckLoader.classList.remove('fade-out');
         clinicalDeckLoader.style.display = 'flex';
+        clinicalDeckLoader.setAttribute('aria-busy', 'true');
       }
       if (flipCard){
         flipCard.style.visibility = 'hidden';
@@ -3158,16 +3388,19 @@
     }
 
     function hideClinicalDeckLoader(){
+      if (loaderHideTimer){ clearTimeout(loaderHideTimer); loaderHideTimer = null; }
       if (revealBtn){
         revealBtn.disabled = false;
         revealBtn.style.opacity = '';
         revealBtn.style.pointerEvents = '';
       }
       if (clinicalDeckLoader){
+        clinicalDeckLoader.setAttribute('aria-busy', 'false');
         clinicalDeckLoader.classList.add('fade-out');
-        setTimeout(() => {
+        loaderHideTimer = setTimeout(() => {
           clinicalDeckLoader.style.display = 'none';
           clinicalDeckLoader.classList.remove('fade-out');
+          loaderHideTimer = null;
         }, 280);
       }
       if (flipCard){
@@ -3186,7 +3419,22 @@
     /* =========================================================================
        8. CARD PRESENTATION & RENDERING
        ========================================================================= */
+    function sanitizeRenderedCardHtml(raw){
+      if (!raw) return '';
+      if (typeof MBI_SUPABASE !== 'undefined' && typeof MBI_SUPABASE.sanitizeCardHtml === 'function'){
+        return MBI_SUPABASE.sanitizeCardHtml(raw);
+      }
+      return String(raw).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    }
+
     function renderCard(){
+      sessionCompleted = false;
+      try {
+        document.querySelectorAll('.flip-face-content audio').forEach(a => {
+          try { a.pause(); a.currentTime = 0; } catch(_){}
+        });
+      } catch(_){}
+
       if (!deckCards.length){
         if (allDeckCards.length > 0){
           frontContent.innerHTML = `
@@ -3203,7 +3451,10 @@
           if (fBtn){
             fBtn.onclick = () => {
               isCramMode = true;
+              ankiSettings.cramActive = true;
+              try { localStorage.setItem('mb_cram_mode', 'true'); } catch(e){}
               updateCramToggleUI();
+              reviewHistory = [];
               deckCards = buildStudyQueue(allDeckCards, { isCramMode, dailyNewLimit });
               currentIndex = 0;
               renderCard();
@@ -3216,13 +3467,15 @@
               <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:8px;">No Cards in Current Deck</h3>
               <p style="font-size:0.85rem; color:var(--text-dim); margin-bottom:20px;">Open a local .apkg file from disk or explore the high-yield clinical demo deck.</p>
               <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-                <button type="button" class="primary-btn" onclick="document.getElementById('localApkgInput').click()">Open .apkg File</button>
+                <button type="button" class="primary-btn" onclick="document.getElementById('localApkgInput').click()">Open Local .apkg File</button>
                 <button type="button" class="secondary-btn" onclick="window.location.search='?deck=demo'">Load Demo Deck</button>
               </div>
             </div>
           `;
         }
         backContent.innerHTML = '';
+        if (faceFront) { faceFront.inert = false; faceFront.setAttribute('aria-hidden', 'false'); }
+        if (faceBack) { faceBack.inert = true; faceBack.setAttribute('aria-hidden', 'true'); }
         unflippedActions.style.display = 'none';
         flippedActions.style.display = 'none';
         progressFill.style.width = '100%';
@@ -3234,6 +3487,8 @@
 
       isFlipped = false;
       flipCard.classList.remove('is-flipped');
+      if (faceFront) { faceFront.inert = false; faceFront.setAttribute('aria-hidden', 'false'); }
+      if (faceBack) { faceBack.inert = true; faceBack.setAttribute('aria-hidden', 'true'); }
       unflippedActions.style.display = 'block';
       flippedActions.style.display = 'none';
 
@@ -3247,8 +3502,8 @@
       }
       backSrsInfo.textContent = `Target Retention: ${Math.round(TARGET_RETENTION * 100)}%`;
 
-      frontContent.innerHTML = renderMathInHtml(prepareCardMediaHtml(card.front, currentActiveDeckId));
-      backContent.innerHTML = renderMathInHtml(prepareCardMediaHtml(card.back, currentActiveDeckId));
+      frontContent.innerHTML = renderMathInHtml(sanitizeRenderedCardHtml(prepareCardMediaHtml(card.front, currentActiveDeckId)));
+      backContent.innerHTML = renderMathInHtml(sanitizeRenderedCardHtml(prepareCardMediaHtml(card.back, currentActiveDeckId)));
 
       // Dynamically resolve card media images and SVGs (asynchronous assurance & lightbox wiring)
       resolveCardMedia(frontContent);
@@ -3276,13 +3531,19 @@
       updateStopSignUI();
 
       // Reset timer if in USMLE 60-second pace mode
-      if (timerMode === 'usmle_60s') timerSeconds = 60;
+      if (timerMode === 'usmle_60s') {
+        timerSeconds = 60;
+        if (timerDisplay) timerDisplay.textContent = '60s';
+      }
     }
 
     function revealAnswer(){
-      if (isFlipped) return;
+      if (isFlipped || !deckCards.length) return;
+      if (clinicalDeckLoader && clinicalDeckLoader.style.display !== 'none' && !clinicalDeckLoader.classList.contains('fade-out')) return;
       isFlipped = true;
       flipCard.classList.add('is-flipped');
+      if (faceFront) { faceFront.inert = true; faceFront.setAttribute('aria-hidden', 'true'); }
+      if (faceBack) { faceBack.inert = false; faceBack.setAttribute('aria-hidden', 'false'); }
       unflippedActions.style.display = 'none';
       flippedActions.style.display = 'block';
       triggerHaptic(15);
@@ -3298,14 +3559,14 @@
 
       // Reveal Image Occlusion target masks
       try {
-        flipCard.querySelectorAll('.qshape, .io-box, rect[class*="qshape"], [data-cloze].active-mask').forEach(box => {
+        flipCard.querySelectorAll('.qshape, .io-box, [class*="qshape"], [data-cloze].active-mask').forEach(box => {
           box.classList.add('io-revealed');
         });
       } catch(e){}
     }
 
     function handleRate(rating){
-      if (!isFlipped) return;
+      if (!isFlipped || sessionCompleted) return;
       const card = deckCards[currentIndex];
       if (!card) return;
 
@@ -3313,10 +3574,13 @@
       // Compute schedule
       const sched = computeFsrsSchedule(card, rating);
       const prevCardState = { ...card };
+      const wasNew = !prevCardState.reps || prevCardState.reps === 0;
 
       // Update card
       card.stability = sched.stability;
       card.difficulty = sched.difficulty;
+      card.inLearning = !!sched.inLearning;
+      card.learningStep = sched.learningStep || 0;
       card.reps = (card.reps || 0) + 1;
       card.lastReview = now;
       card.due = now + Math.round(sched.intervalDays * 86400000);
@@ -3324,6 +3588,9 @@
 
       // Persist updated metrics to IndexedDB vault
       persistCardReview(card);
+      if (!isCramMode) {
+        adjustTodayStudyStats(currentActiveDeckId, { newDelta: wasNew ? 1 : 0, revDelta: wasNew ? 0 : 1 }, now);
+      }
 
       // Sync back to allDeckCards
       const allIdx = allDeckCards.findIndex(c => (c.originalId || c.id) === (card.originalId || card.id));
@@ -3331,29 +3598,30 @@
 
       // Cross-tab live sync notification to curriculum explorer
       try {
-        if (typeof BroadcastChannel !== 'undefined'){
-          const bc = new BroadcastChannel('mb_vault_channel');
-          bc.postMessage({ type: 'CARD_RATED', deckId: currentActiveDeckId, cardId: card.id, reps: card.reps, due: card.due });
-        }
+        const bc = getVaultChannel();
+        if (bc) bc.postMessage({ type: 'CARD_RATED', deckId: currentActiveDeckId, cardId: card.id, reps: card.reps, due: card.due });
         localStorage.setItem('mb_vault_last_update', Date.now().toString());
       } catch(e){}
 
-      // Automatically advance session bookmark position
-      saveStopSignBookmark(currentActiveDeckId, currentIndex + 1 < deckCards.length ? currentIndex + 1 : currentIndex, card, false);
+      // Only advance automatic resume bookmark if user hasn't pinned an explicit Stop Sign
+      const curBm = getDeckBookmark(currentActiveDeckId);
+      if (!curBm || !curBm.explicit){
+        saveStopSignBookmark(currentActiveDeckId, currentIndex + 1 < deckCards.length ? currentIndex + 1 : currentIndex, card, false);
+      }
 
       // Sibling Burying: bury reversed and cloze siblings until tomorrow
+      const buriedSiblings = [];
       if (card.noteId && burySiblingsEnabled && !isCramMode){
         const tomorrowMidnight = new Date(now).setHours(24, 0, 0, 0);
 
-        // Bury in allDeckCards and persist
         allDeckCards.forEach(s => {
           if (s.noteId === card.noteId && (s.originalId || s.id) !== (card.originalId || card.id)){
+            buriedSiblings.push({ origId: s.originalId || s.id, prevBuriedUntil: s.buriedUntil || 0 });
             s.buriedUntil = tomorrowMidnight;
             persistCardReview(s);
           }
         });
 
-        // Mark remaining cards in session queue
         for (let i = currentIndex + 1; i < deckCards.length; i++){
           const s = deckCards[i];
           if (s.noteId === card.noteId && (s.originalId || s.id) !== (card.originalId || card.id)){
@@ -3361,15 +3629,30 @@
           }
         }
 
-        // Filter out buried siblings from upcoming cards in this queue
-        deckCards = deckCards.filter((c, idx) => idx <= currentIndex || !c.buriedUntil || c.buriedUntil <= now);
+        for (let i = deckCards.length - 1; i > currentIndex; i--){
+          const s = deckCards[i];
+          if (s.buriedUntil && s.buriedUntil > now){
+            const entry = buriedSiblings.find(b => b.origId === (s.originalId || s.id));
+            if (entry) entry.removedFromQueue = { idx: i, card: { ...s, buriedUntil: entry.prevBuriedUntil } };
+            deckCards.splice(i, 1);
+          }
+        }
+      }
+
+      const shouldRequeue = rating === 1 || (rating === 2 && (card.reps || 0) <= 1);
+      if (shouldRequeue){
+        deckCards.push({ ...card });
       }
 
       // Save to undo stack
       reviewHistory.push({
         index: currentIndex,
         previousState: prevCardState,
-        rating
+        rating,
+        wasRequeued: shouldRequeue,
+        wasNew: !isCramMode && wasNew,
+        wasRev: !isCramMode && !wasNew,
+        buriedSiblings
       });
 
       // Update session statistics
@@ -3380,18 +3663,13 @@
 
       triggerHaptic(30);
 
-      // Intra-session recycling:
-      // If "Again" (1), re-queue at the end of the session.
-      // If "Hard" (2) and in initial learning, also re-queue so card is practiced again in this session!
-      if (rating === 1 || (rating === 2 && (card.reps || 0) <= 1)){
-        deckCards.push({ ...card });
-      }
-
       // Next card or complete session
       if (currentIndex < deckCards.length - 1){
         currentIndex++;
         renderCard();
       } else {
+        sessionCompleted = true;
+        undoBtn.disabled = reviewHistory.length === 0;
         openSummaryModal();
       }
     }
@@ -3399,7 +3677,33 @@
     function handleUndo(){
       if (!reviewHistory.length) return;
       const last = reviewHistory.pop();
-      currentIndex = last.index;
+      sessionCompleted = false;
+
+      if (last.wasRequeued && deckCards.length > last.index + 1){
+        deckCards.pop();
+      }
+
+      // Unbury any siblings buried by this review in allDeckCards and active queue
+      if (Array.isArray(last.buriedSiblings) && last.buriedSiblings.length){
+        const restores = [];
+        last.buriedSiblings.forEach(b => {
+          const allItem = allDeckCards.find(c => (c.originalId || c.id) === b.origId);
+          if (allItem){
+            allItem.buriedUntil = b.prevBuriedUntil || 0;
+            persistCardReview(allItem);
+          }
+          if (b.removedFromQueue) restores.push(b.removedFromQueue);
+        });
+        restores.sort((a, b) => a.idx - b.idx).forEach(r => {
+          deckCards.splice(Math.min(r.idx, deckCards.length), 0, r.card);
+        });
+      }
+
+      if (last.wasNew || last.wasRev){
+        adjustTodayStudyStats(currentActiveDeckId, { newDelta: last.wasNew ? -1 : 0, revDelta: last.wasRev ? -1 : 0 });
+      }
+
+      currentIndex = Math.max(0, Math.min(last.index, Math.max(0, deckCards.length - 1)));
       deckCards[currentIndex] = last.previousState;
 
       // Persist undone card state back to IndexedDB
@@ -3408,26 +3712,10 @@
       const allIdx = allDeckCards.findIndex(c => (c.originalId || c.id) === (deckCards[currentIndex].originalId || deckCards[currentIndex].id));
       if (allIdx !== -1) allDeckCards[allIdx] = { ...deckCards[currentIndex] };
 
-      // Unbury any siblings in allDeckCards and persist them
-      const undoneCard = deckCards[currentIndex];
-      if (undoneCard && undoneCard.noteId){
-        allDeckCards.forEach(s => {
-          if (s.noteId === undoneCard.noteId && (s.originalId || s.id) !== (undoneCard.originalId || undoneCard.id)){
-            s.buriedUntil = 0;
-            persistCardReview(s);
-          }
-        });
-      }
-
-      if (last.rating === 1){
-        sessionStats.again--;
-        // Remove recycled duplicate at the end if present
-        if (deckCards.length > currentIndex + 1){
-          deckCards.pop();
-        }
-      } else if (last.rating === 2) sessionStats.hard--;
-      else if (last.rating === 3) sessionStats.good--;
-      else if (last.rating === 4) sessionStats.easy--;
+      if (last.rating === 1) sessionStats.again = Math.max(0, sessionStats.again - 1);
+      else if (last.rating === 2) sessionStats.hard = Math.max(0, sessionStats.hard - 1);
+      else if (last.rating === 3) sessionStats.good = Math.max(0, sessionStats.good - 1);
+      else if (last.rating === 4) sessionStats.easy = Math.max(0, sessionStats.easy - 1);
 
       renderCard();
       triggerHaptic(20);
@@ -3446,11 +3734,25 @@
       const stage = document.getElementById('cardStage');
       if (!stage) return;
 
+      function resetDragVisuals(){
+        isDragging = false;
+        activePointerId = null;
+        flipCard.classList.remove('grabbing');
+        flipCard.style.transform = '';
+        cueAgain.style.opacity = 0;
+        cueGood.style.opacity = 0;
+        cueEasy.style.opacity = 0;
+        cueHard.style.opacity = 0;
+        cueReveal.style.opacity = 0;
+      }
+
       stage.addEventListener('pointerdown', (e) => {
         // Strictly prevent any card motion if swipe gestures/HUD are disabled
         if (!enableTouchGestures || !showGestureCompass) return;
-        // Don't drag if clicking buttons, audio, links, inputs, hints, or diagrams
-        if (e.target.closest('button, audio, a, input, select, summary, .anki-hint-details, .clinical-diagram-img')) return;
+        // Don't drag if clicking buttons, audio, links, inputs, hints, IO masks, or diagrams
+        if (e.target.closest('button, audio, a, input, select, summary, details, .anki-hint-details, .clinical-diagram-img, .qshape, .io-box, .ashape')) return;
+        if (activePointerId !== null) return;
+        activePointerId = e.pointerId;
         dragStartX = e.clientX;
         dragStartY = e.clientY;
         currentDragX = 0;
@@ -3461,7 +3763,7 @@
       });
 
       window.addEventListener('pointermove', (e) => {
-        if (!isDragging || !enableTouchGestures || !showGestureCompass) return;
+        if (!isDragging || e.pointerId !== activePointerId || !enableTouchGestures || !showGestureCompass) return;
         currentDragX = e.clientX - dragStartX;
         currentDragY = e.clientY - dragStartY;
 
@@ -3505,17 +3807,9 @@
         }
       });
 
-      window.addEventListener('pointerup', () => {
-        if (!isDragging) return;
-        isDragging = false;
-        flipCard.classList.remove('grabbing');
-        flipCard.style.transform = '';
-
-        cueAgain.style.opacity = 0;
-        cueGood.style.opacity = 0;
-        cueEasy.style.opacity = 0;
-        cueHard.style.opacity = 0;
-        cueReveal.style.opacity = 0;
+      window.addEventListener('pointerup', (e) => {
+        if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+        resetDragVisuals();
 
         if (!enableTouchGestures || !showGestureCompass) return;
 
@@ -3539,27 +3833,35 @@
         }
       });
 
-      // Tap-to-flip support on front face when gestures are not dragging
+      window.addEventListener('pointercancel', (e) => {
+        if (isDragging && (activePointerId === null || e.pointerId === activePointerId)){
+          resetDragVisuals();
+        }
+      });
+
+      // Tap-to-flip support on front face when gestures are not dragging and text isn't selected
       flipCard.addEventListener('click', (e) => {
         // Toggle Masks Button Click
         const toggleBtn = e.target.closest('#toggle, .io-toggle-masks-btn');
         if (toggleBtn){
           e.stopPropagation();
-          flipCard.querySelectorAll('#image-occlusion-wrapper, .image-occlusion-wrap, #image-occlusion-container').forEach(w => {
+          flipCard.querySelectorAll('#image-occlusion-wrapper, .image-occlusion-wrapper, .image-occlusion-wrap, #image-occlusion-container, .io-wrapper').forEach(w => {
             w.classList.toggle('io-masks-hidden');
           });
           return;
         }
 
         // Image Occlusion Interactive Tap-to-Peek: tapping a mask toggles it
-        const ioBox = e.target.closest('.qshape, .io-box, .ashape, rect[class*="shape"], rect[class*="io"]');
+        const ioBox = e.target.closest('.qshape, .io-box, .ashape, [class*="qshape"], [class*="ashape"], [data-cloze].active-mask');
         if (ioBox){
           e.stopPropagation();
           ioBox.classList.toggle('io-revealed');
           return;
         }
         if (isDragging) return;
-        if (e.target.closest('button, audio, a, input, select, summary, .anki-hint-details, .clinical-diagram-img')) return;
+        const selText = window.getSelection ? String(window.getSelection()).trim() : '';
+        if (selText) return;
+        if (e.target.closest('button, audio, a, input, select, summary, details, .anki-hint-details, .clinical-diagram-img')) return;
         if (!isFlipped){
           revealAnswer();
         }
@@ -3573,25 +3875,47 @@
     const timerModeIcon = document.getElementById('timerModeIcon');
     const sessionTimerBtn = document.getElementById('sessionTimerBtn');
 
+    function renderTimerUI(){
+      if (!timerDisplay || !sessionTimerBtn) return;
+      if (timerMode === 'stopwatch'){
+        const m = Math.floor(timerSeconds / 60);
+        const s = timerSeconds % 60;
+        timerDisplay.textContent = `${m}:${s < 10 ? '0' : ''}${s}`;
+        sessionTimerBtn.className = 'timer-chip';
+      } else {
+        const s = Math.max(0, timerSeconds);
+        timerDisplay.textContent = `${s}s`;
+        if (s <= 15) sessionTimerBtn.className = 'timer-chip alert-red';
+        else if (s <= 30) sessionTimerBtn.className = 'timer-chip alert-amber';
+        else sessionTimerBtn.className = 'timer-chip';
+      }
+    }
+
+    function isAnyModalOpen(){
+      return Boolean(
+        (lightboxModal && lightboxModal.classList.contains('open')) ||
+        (browserModal && browserModal.classList.contains('open')) ||
+        (summaryModal && summaryModal.classList.contains('open')) ||
+        (ankiSettingsModal && ankiSettingsModal.classList.contains('open'))
+      );
+    }
+
     function startTimer(){
       if (timerInterval) clearInterval(timerInterval);
+      renderTimerUI();
       timerInterval = setInterval(() => {
+        if (document.hidden || isAnyModalOpen()) return;
         if (timerMode === 'stopwatch'){
           timerSeconds++;
-          const m = Math.floor(timerSeconds / 60);
-          const s = timerSeconds % 60;
-          timerDisplay.textContent = `${m}:${s < 10 ? '0' : ''}${s}`;
-          sessionTimerBtn.className = 'timer-chip';
-        } else {
+        } else if (timerSeconds > 0){
           timerSeconds--;
-          const s = Math.max(0, timerSeconds);
-          timerDisplay.textContent = `${s}s`;
-          if (s <= 15) sessionTimerBtn.className = 'timer-chip alert-red';
-          else if (s <= 30) sessionTimerBtn.className = 'timer-chip alert-amber';
-          else sessionTimerBtn.className = 'timer-chip';
         }
+        renderTimerUI();
       }, 1000);
     }
+    window.addEventListener('pagehide', () => {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    });
 
     sessionTimerBtn.addEventListener('click', () => {
       if (timerMode === 'stopwatch'){
@@ -3603,20 +3927,43 @@
         timerModeIcon.textContent = '⏱️';
         timerSeconds = 0;
       }
+      renderTimerUI();
     });
 
     /* =========================================================================
-       11. CLINICAL DIAGRAM LIGHTBOX (Pan, Zoom, SVG & High-Res Inspection)
+       11. CLINICAL DIAGRAM LIGHTBOX (Pan, Zoom, Pinch, SVG & High-Res)
        ========================================================================= */
+    const LIGHTBOX_BLANK_IMG = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+    let currentLightboxSvgUrl = null;
+    function closeLightboxModal(){
+      if (lightboxModal) lightboxModal.classList.remove('open');
+      if (currentLightboxSvgUrl){
+        try { URL.revokeObjectURL(currentLightboxSvgUrl); } catch(_){}
+        currentLightboxSvgUrl = null;
+      }
+      if (lightboxImg) lightboxImg.src = LIGHTBOX_BLANK_IMG;
+    }
+
     function initLightbox(){
       let currentZoom = 1;
       let panX = 0;
       let panY = 0;
       let isPanning = false;
+      let panPointerId = null;
       let startX = 0;
       let startY = 0;
+      const pinchPointers = new Map();
+      let pinchStartDist = 0;
+      let pinchStartZoom = 1;
+
+      function clampPan(){
+        const maxOffset = Math.max(160, (currentZoom - 1) * 460);
+        panX = Math.max(-maxOffset, Math.min(maxOffset, panX));
+        panY = Math.max(-maxOffset, Math.min(maxOffset, panY));
+      }
 
       function updateTransform(){
+        clampPan();
         lightboxImg.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${currentZoom})`;
         if (lightboxZoomLevel) lightboxZoomLevel.textContent = `${Math.round(currentZoom * 100)}%`;
       }
@@ -3637,10 +3984,15 @@
         updateTransform();
       }
 
-      // Open lightbox on image or SVG click
+      // Open lightbox on image or standalone SVG click (excluding IO occlusion masks)
       document.addEventListener('click', (e) => {
+        if (e.target.closest('.qshape, .io-box, .ashape, [class*="qshape"], [class*="ashape"], [data-cloze].active-mask, #toggle, .io-toggle-masks-btn')) return;
         const img = e.target.closest('.flip-face-content img');
         if (img){
+          if (currentLightboxSvgUrl){
+            try { URL.revokeObjectURL(currentLightboxSvgUrl); } catch(_){}
+            currentLightboxSvgUrl = null;
+          }
           lightboxImg.src = img.src;
           const title = img.dataset.filename || img.getAttribute('alt') || img.title || 'Clinical Reference Diagram';
           if (lightboxTitle) lightboxTitle.textContent = title;
@@ -3650,9 +4002,14 @@
         }
         const svg = e.target.closest('.flip-face-content svg');
         if (svg){
+          if (currentLightboxSvgUrl){
+            try { URL.revokeObjectURL(currentLightboxSvgUrl); } catch(_){}
+            currentLightboxSvgUrl = null;
+          }
           const svgXml = new XMLSerializer().serializeToString(svg);
           const blob = new Blob([svgXml], { type: 'image/svg+xml;charset=utf-8' });
           const url = URL.createObjectURL(blob);
+          currentLightboxSvgUrl = url;
           lightboxImg.src = url;
           const title = svg.getAttribute('aria-label') || 'Clinical Vector Figure';
           if (lightboxTitle) lightboxTitle.textContent = title;
@@ -3684,14 +4041,14 @@
       if (lightboxCloseBtn){
         lightboxCloseBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          lightboxModal.classList.remove('open');
+          closeLightboxModal();
         });
       }
 
       // Close when clicking directly on background
       lightboxModal.addEventListener('click', (e) => {
         if (e.target === lightboxModal || e.target === lightboxViewport){
-          lightboxModal.classList.remove('open');
+          closeLightboxModal();
         }
       });
 
@@ -3711,11 +4068,20 @@
           setZoom(currentZoom + delta);
         }, { passive: false });
 
-        // Pan & Drag when zoomed in
+        // Pan, Drag & Two-Finger Pinch
         lightboxViewport.addEventListener('pointerdown', (e) => {
           if (e.target.closest('.lightbox-toolbar')) return;
+          pinchPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pinchPointers.size === 2){
+            const pts = Array.from(pinchPointers.values());
+            pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+            pinchStartZoom = currentZoom;
+            isPanning = false;
+            return;
+          }
           if (currentZoom <= 1.05) return;
           isPanning = true;
+          panPointerId = e.pointerId;
           startX = e.clientX - panX;
           startY = e.clientY - panY;
           lightboxViewport.classList.add('panning');
@@ -3723,18 +4089,32 @@
         });
 
         window.addEventListener('pointermove', (e) => {
-          if (!isPanning) return;
+          if (pinchPointers.has(e.pointerId)){
+            pinchPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            if (pinchPointers.size === 2 && pinchStartDist > 0){
+              const pts = Array.from(pinchPointers.values());
+              const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+              setZoom(pinchStartZoom * (dist / pinchStartDist));
+              return;
+            }
+          }
+          if (!isPanning || (panPointerId !== null && e.pointerId !== panPointerId)) return;
           panX = e.clientX - startX;
           panY = e.clientY - startY;
           updateTransform();
         });
 
-        window.addEventListener('pointerup', () => {
-          if (isPanning){
+        const endPanOrPinch = (e) => {
+          pinchPointers.delete(e.pointerId);
+          if (pinchPointers.size < 2) pinchStartDist = 0;
+          if (isPanning && (panPointerId === null || e.pointerId === panPointerId)){
             isPanning = false;
+            panPointerId = null;
             lightboxViewport.classList.remove('panning');
           }
-        });
+        };
+        window.addEventListener('pointerup', endPanOrPinch);
+        window.addEventListener('pointercancel', endPanOrPinch);
       }
     }
 
@@ -3744,11 +4124,22 @@
     const openBrowserBtn = document.getElementById('openBrowserBtn');
     const closeBrowserBtn = document.getElementById('closeBrowserBtn');
 
+    function extractPlainText(html){
+      if (!html) return '';
+      try {
+        if (typeof DOMParser !== 'undefined'){
+          const doc = new DOMParser().parseFromString(String(html), 'text/html');
+          return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+        }
+      } catch(_){}
+      return String(html).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
     function renderBrowserItems(query = ''){
       const q = query.toLowerCase().trim();
       const filtered = deckCards.map((c, i) => ({ card: c, idx: i })).filter(({ card }) => {
         if (!q) return true;
-        const text = (card.front + ' ' + card.back).replace(/<[^>]*>/g, '').toLowerCase();
+        const text = (extractPlainText(card.front) + ' ' + extractPlainText(card.back)).toLowerCase();
         return text.includes(q);
       });
 
@@ -3758,10 +4149,10 @@
       }
 
       browserListContainer.innerHTML = filtered.map(({ card, idx }) => {
-        const cleanQ = card.front.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-        const cleanA = card.back.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        const cleanQ = escapeHtml(extractPlainText(card.front));
+        const cleanA = escapeHtml(extractPlainText(card.back));
         return `
-          <div class="browser-card-row" data-card-idx="${idx}">
+          <div class="browser-card-row" data-card-idx="${idx}" tabindex="0" role="button">
             <div class="browser-card-idx">#${idx + 1}</div>
             <div class="browser-card-content">
               <div class="browser-card-q">${cleanQ || '(Empty Question)'}</div>
@@ -3772,10 +4163,17 @@
       }).join('');
 
       browserListContainer.querySelectorAll('.browser-card-row').forEach(row => {
-        row.addEventListener('click', () => {
+        const pickRow = () => {
           currentIndex = parseInt(row.dataset.cardIdx, 10);
           browserModal.classList.remove('open');
           renderCard();
+        };
+        row.addEventListener('click', pickRow);
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' '){
+            e.preventDefault();
+            pickRow();
+          }
         });
       });
     }
@@ -3786,6 +4184,7 @@
       setTimeout(() => browserSearchInput.focus(), 50);
     });
     closeBrowserBtn.addEventListener('click', () => browserModal.classList.remove('open'));
+    browserModal.addEventListener('click', (e) => { if (e.target === browserModal) browserModal.classList.remove('open'); });
     browserSearchInput.addEventListener('input', (e) => renderBrowserItems(e.target.value));
 
     /* =========================================================================
@@ -3833,14 +4232,25 @@
     }
     if (closeSummaryBtn) closeSummaryBtn.addEventListener('click', () => summaryModal.classList.remove('open'));
     if (continueSessionBtn) continueSessionBtn.addEventListener('click', () => summaryModal.classList.remove('open'));
+    summaryModal.addEventListener('click', (e) => { if (e.target === summaryModal) summaryModal.classList.remove('open'); });
 
     if (cramLapsedBtn) {
       cramLapsedBtn.addEventListener('click', () => {
         summaryModal.classList.remove('open');
-        const lapsed = deckCards.filter(c => (c.lapses || 0) > 0);
+        const seen = new Set();
+        const lapsed = [];
+        deckCards.forEach(c => {
+          const cid = c.originalId || c.id;
+          if ((c.lapses || 0) > 0 && !seen.has(cid)){
+            seen.add(cid);
+            lapsed.push(c);
+          }
+        });
         if (lapsed.length){
           deckCards = lapsed;
           currentIndex = 0;
+          reviewHistory = [];
+          sessionCompleted = false;
           sessionStats = { again: 0, hard: 0, good: 0, easy: 0, startTime: Date.now() };
           renderCard();
         }
@@ -3851,13 +4261,14 @@
        14. KEYBOARD SHORTCUTS
        ========================================================================= */
     window.addEventListener('keydown', (e) => {
-      if (e.target?.closest?.('input, textarea, select')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
 
       // Handle Lightbox Zoom Keys
       if (lightboxModal && lightboxModal.classList.contains('open')){
         if (e.key === 'Escape'){
           e.preventDefault();
-          lightboxModal.classList.remove('open');
+          closeLightboxModal();
           return;
         }
         if (e.key === '+' || e.key === '='){
@@ -3875,6 +4286,23 @@
           lightboxZoomResetBtn?.click();
           return;
         }
+        return;
+      }
+
+      if (e.key === 'Escape'){
+        closeLightboxModal();
+        browserModal.classList.remove('open');
+        summaryModal.classList.remove('open');
+        closeAnkiSettingsModal();
+        closeSettings();
+        return;
+      }
+
+      // Do not capture study shortcuts when a modal overlay is open
+      if (isAnyModalOpen()) return;
+
+      // Respect native Space/Enter activation on focused buttons, links, summaries
+      if ((e.code === 'Space' || e.code === 'Enter') && e.target?.closest?.('button, a, summary, details, [role="button"]')){
         return;
       }
 
@@ -3913,25 +4341,23 @@
         } else {
           document.exitFullscreen?.().catch(()=>{});
         }
-      } else if (e.key === 'Escape'){
-        lightboxModal.classList.remove('open');
-        browserModal.classList.remove('open');
-        summaryModal.classList.remove('open');
-        closeSettings();
       }
     });
 
     function replayAudio(){
-      const audios = cardStage.querySelectorAll('audio');
-      if (audios.length > 0){
-        const a = audios[0];
-        a.currentTime = 0;
-        a.play().catch(()=>{});
+      const activeContainer = isFlipped ? backContent : frontContent;
+      const audios = (activeContainer ? activeContainer.querySelectorAll('audio') : []);
+      const targetAudio = (audios && audios.length > 0) ? audios[0] : document.querySelector('#cardStage audio');
+      if (targetAudio){
+        targetAudio.currentTime = 0;
+        targetAudio.play().catch(()=>{});
       }
     }
 
     function resetImageZoom(){
-      const activeImgs = cardStage.querySelectorAll('.clinical-diagram-img');
+      const cardStageEl = document.getElementById('cardStage');
+      if (!cardStageEl) return;
+      const activeImgs = cardStageEl.querySelectorAll('.clinical-diagram-img');
       activeImgs.forEach(img => {
         img.style.transform = 'scale(1)';
       });
@@ -4009,6 +4435,7 @@
         flipCard.style.transform = '';
       }
       isDragging = false;
+      activePointerId = null;
     }
 
     gestureToggleRow.addEventListener('click', () => {
@@ -4045,9 +4472,14 @@
     if (cramToggleBtn){
       cramToggleBtn.addEventListener('click', () => {
         isCramMode = !isCramMode;
-        try { localStorage.setItem('mb_cram_mode', isCramMode ? 'true' : 'false'); } catch(e){}
+        ankiSettings.cramActive = isCramMode;
+        try {
+          localStorage.setItem('mb_cram_mode', isCramMode ? 'true' : 'false');
+          localStorage.setItem(ANKI_SETTINGS_LS_KEY, JSON.stringify(ankiSettings));
+        } catch(e){}
         updateCramToggleUI();
         if (allDeckCards && allDeckCards.length > 0){
+          reviewHistory = [];
           deckCards = buildStudyQueue(allDeckCards, { isCramMode, dailyNewLimit });
           currentIndex = 0;
           renderCard();
@@ -4059,8 +4491,8 @@
     const dailyLimitLabel = document.getElementById('dailyLimitLabel');
     function updateDailyLimitUI(){
       if (dailyLimitLabel){
-        dailyLimitLabel.textContent = currentLang === 'ar' 
-          ? `الكروت الجديدة اليومية: ${dailyNewLimit}` 
+        dailyLimitLabel.textContent = currentLang === 'ar'
+          ? `الكروت الجديدة اليومية: ${dailyNewLimit}`
           : `Daily New Cards: ${dailyNewLimit}`;
       }
     }
@@ -4069,9 +4501,14 @@
         const limits = [10, 20, 50, 100];
         const nextIdx = (limits.indexOf(dailyNewLimit) + 1) % limits.length;
         dailyNewLimit = limits[nextIdx];
-        try { localStorage.setItem('mb_daily_new_limit', String(dailyNewLimit)); } catch(e){}
+        ankiSettings.dailyNewLimit = dailyNewLimit;
+        try {
+          localStorage.setItem('mb_daily_new_limit', String(dailyNewLimit));
+          localStorage.setItem(ANKI_SETTINGS_LS_KEY, JSON.stringify(ankiSettings));
+        } catch(e){}
         updateDailyLimitUI();
         if (!isCramMode && allDeckCards && allDeckCards.length > 0){
+          reviewHistory = [];
           deckCards = buildStudyQueue(allDeckCards, { isCramMode, dailyNewLimit });
           currentIndex = 0;
           renderCard();
@@ -4098,7 +4535,12 @@
     if (downloadRowEl) {
       downloadRowEl.addEventListener('click', () => {
         closeSettings();
-        if (!deckFileBuffer) return;
+        if (!deckFileBuffer){
+          showToastNotice(currentLang === 'ar'
+            ? 'الوضع التجريبي مدمج ولا يحتوي على ملف .apkg خارجي'
+            : 'Built-in sample deck has no external .apkg package to download');
+          return;
+        }
         const blob = new Blob([deckFileBuffer], { type: 'application/octet-stream' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -4131,40 +4573,70 @@
       } catch(e){ return null; }
     }
 
+    function resolveBookmarkCardIndex(bm){
+      if (!bm || !deckCards.length) return -1;
+      if (bm.cardId){
+        const byId = deckCards.findIndex(c => (c.originalId || c.id) === bm.cardId);
+        if (byId !== -1) return byId;
+      }
+      if (typeof bm.index === 'number' && bm.index >= 0 && bm.index < deckCards.length){
+        return bm.index;
+      }
+      return -1;
+    }
+
+    function broadcastBookmarkUpdate(deckId){
+      try {
+        const bc = getVaultChannel();
+        if (bc) bc.postMessage({ type: 'BOOKMARK_SAVED', deckId });
+        localStorage.setItem('mb_vault_last_update', Date.now().toString());
+      } catch(e){}
+    }
+
     function saveStopSignBookmark(deckId, idx, card, explicit = false){
       if (!deckId) return;
       try {
+        const safeTotal = Math.max(1, deckCards.length);
+        const safeIdx = Math.max(0, Math.min(idx, safeTotal - 1));
         const payload = {
           deckId: deckId,
-          index: Math.max(0, Math.min(idx, Math.max(0, (deckCards.length || 1) - 1))),
+          index: safeIdx,
           cardId: card ? (card.originalId || card.id) : '',
-          total: deckCards.length,
+          total: safeTotal,
           title: deckTitle ? deckTitle.textContent : '',
           timestamp: Date.now(),
           explicit: !!explicit
         };
         localStorage.setItem('mb_bookmark_' + deckId, JSON.stringify(payload));
-        localStorage.setItem('mb_vault_last_update', Date.now().toString());
+        broadcastBookmarkUpdate(deckId);
         updateStopSignUI();
         if (explicit){
-          showStopSignToast(payload.index + 1, deckCards.length);
+          showStopSignToast(payload.index + 1, safeTotal);
         }
       } catch(e){}
     }
 
-    function showStopSignToast(cardNum, total){
+    let noticeToastTimer = null;
+    function showToastNotice(message, bg = 'rgba(239,68,68,0.95)'){
       let toast = document.getElementById('stopSignToast');
       if (!toast){
         toast = document.createElement('div');
         toast.id = 'stopSignToast';
-        toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(239,68,68,0.95);color:#fff;font-weight:800;font-size:0.82rem;padding:9px 18px;border-radius:24px;box-shadow:0 10px 25px rgba(0,0,0,0.4);z-index:9999;transition:opacity 0.3s;pointer-events:none;display:flex;align-items:center;gap:8px;';
+        toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);color:#fff;font-weight:800;font-size:0.82rem;padding:9px 18px;border-radius:24px;box-shadow:0 10px 25px rgba(0,0,0,0.4);z-index:9999;transition:opacity 0.3s;pointer-events:none;display:flex;align-items:center;gap:8px;max-width:90vw;text-align:center;';
         document.body.appendChild(toast);
       }
-      toast.textContent = currentLang === 'ar'
+      toast.style.background = bg;
+      toast.textContent = message;
+      toast.style.opacity = '1';
+      if (noticeToastTimer) clearTimeout(noticeToastTimer);
+      noticeToastTimer = setTimeout(() => { if (toast) toast.style.opacity = '0'; }, 2600);
+    }
+
+    function showStopSignToast(cardNum, total){
+      const msg = currentLang === 'ar'
         ? `🛑 تم وضع علامة التوقف عند البطاقة ${cardNum} من ${total}! تم حفظ الجلسة.`
         : `🛑 Stop Sign placed at Card ${cardNum} of ${total}! Session saved.`;
-      toast.style.opacity = '1';
-      setTimeout(() => { if (toast) toast.style.opacity = '0'; }, 2600);
+      showToastNotice(msg, 'rgba(239,68,68,0.95)');
     }
 
     function updateStopSignUI(){
@@ -4174,15 +4646,17 @@
       const menuStatus = document.getElementById('stopSignMenuStatus');
 
       if (bm && typeof bm.index === 'number'){
-        const isCurrent = bm.index === currentIndex;
+        const resolvedIdx = resolveBookmarkCardIndex(bm);
+        const bmDisplayNum = (resolvedIdx !== -1 ? resolvedIdx : bm.index) + 1;
+        const isCurrent = (resolvedIdx !== -1 ? resolvedIdx : bm.index) === currentIndex;
         stopSignBtn.classList.toggle('active', isCurrent);
         if (label){
           label.textContent = isCurrent
             ? (currentLang === 'ar' ? `توقف هنا (${currentIndex + 1})` : `Stopped Here (${currentIndex + 1})`)
-            : (currentLang === 'ar' ? `علامة توقف (${bm.index + 1})` : `Stop Sign (${bm.index + 1})`);
+            : (currentLang === 'ar' ? `علامة توقف (${bmDisplayNum})` : `Stop Sign (${bmDisplayNum})`);
         }
         if (menuStatus){
-          menuStatus.textContent = `Card ${bm.index + 1}/${bm.total || deckCards.length}`;
+          menuStatus.textContent = `Card ${bmDisplayNum}/${Math.max(1, bm.total || deckCards.length)}`;
         }
       } else {
         stopSignBtn.classList.remove('active');
@@ -4195,20 +4669,22 @@
       if (!currentActiveDeckId) return;
       try {
         const bm = getDeckBookmark(currentActiveDeckId);
-        if (bm && typeof bm.index === 'number' && bm.index > 0 && bm.index < deckCards.length){
+        const targetIdx = resolveBookmarkCardIndex(bm);
+        if (bm && targetIdx > 0 && targetIdx < deckCards.length){
           const p = new URLSearchParams(window.location.search);
           if (p.get('resume') !== null){
-            currentIndex = bm.index;
+            currentIndex = targetIdx;
             renderCard();
             return;
           }
           if (resumeSessionBanner){
             const txt = document.getElementById('resumeBannerText');
             const sub = document.getElementById('resumeBannerSub');
+            const displayTotal = Math.max(deckCards.length, bm.total || 0);
             if (txt){
               txt.textContent = currentLang === 'ar'
-                ? `علامة توقف: توقفت عند البطاقة ${bm.index + 1} من ${bm.total || deckCards.length}`
-                : `Session Bookmark: You stopped at Card ${bm.index + 1} of ${bm.total || deckCards.length}`;
+                ? `علامة توقف: توقفت عند البطاقة ${targetIdx + 1} من ${displayTotal}`
+                : `Session Bookmark: You stopped at Card ${targetIdx + 1} of ${displayTotal}`;
             }
             if (sub){
               sub.textContent = currentLang === 'ar'
@@ -4239,8 +4715,9 @@
     if (resumeJumpBtn){
       resumeJumpBtn.addEventListener('click', () => {
         const bm = getDeckBookmark(currentActiveDeckId);
-        if (bm && typeof bm.index === 'number' && bm.index < deckCards.length){
-          currentIndex = bm.index;
+        const targetIdx = resolveBookmarkCardIndex(bm);
+        if (targetIdx !== -1){
+          currentIndex = targetIdx;
           renderCard();
         }
         if (resumeSessionBanner) resumeSessionBanner.style.display = 'none';
@@ -4291,7 +4768,7 @@
         rngRetention.value = Math.round((ankiSettings.targetRetention || 0.90) * 100);
         if (txtRetention) txtRetention.textContent = `${rngRetention.value}%`;
       }
-      if (selNew) selNew.value = String(ankiSettings.dailyNewLimit || 20);
+      if (selNew) selNew.value = String(ankiSettings.dailyNewLimit ?? 20);
       if (selRev) selRev.value = String(ankiSettings.dailyReviewLimit || 200);
       if (chkCram) chkCram.checked = !!isCramMode;
 
@@ -4309,11 +4786,13 @@
       }
 
       const bm = getDeckBookmark(currentActiveDeckId);
+      const targetIdx = resolveBookmarkCardIndex(bm);
       if (descBm){
-        if (bm && typeof bm.index === 'number'){
+        if (bm && targetIdx !== -1){
+          const dispTotal = Math.max(deckCards.length, bm.total || 0);
           descBm.innerHTML = currentLang === 'ar'
-            ? `🛑 توقف عند <strong>البطاقة ${bm.index + 1} من ${bm.total || deckCards.length}</strong> · حفظ: ${new Date(bm.timestamp).toLocaleTimeString()}`
-            : `🛑 Paused at <strong>Card ${bm.index + 1} of ${bm.total || deckCards.length}</strong> · Saved: ${new Date(bm.timestamp).toLocaleTimeString()}`;
+            ? `🛑 توقف عند <strong>البطاقة ${targetIdx + 1} من ${dispTotal}</strong> · حفظ: ${escapeHtml(new Date(bm.timestamp).toLocaleTimeString())}`
+            : `🛑 Paused at <strong>Card ${targetIdx + 1} of ${dispTotal}</strong> · Saved: ${escapeHtml(new Date(bm.timestamp).toLocaleTimeString())}`;
         } else {
           descBm.textContent = currentLang === 'ar' ? 'لا توجد علامة توقف محفوظة لهذه الحزمة بعد.' : 'No saved bookmark for this deck yet.';
         }
@@ -4334,6 +4813,7 @@
       });
     }
     if (closeAnkiSettingsBtn) closeAnkiSettingsBtn.addEventListener('click', closeAnkiSettingsModal);
+    if (ankiSettingsModal) ankiSettingsModal.addEventListener('click', (e) => { if (e.target === ankiSettingsModal) closeAnkiSettingsModal(); });
 
     const settingLearningStepsEl = document.getElementById('settingLearningSteps');
     if (settingLearningStepsEl){
@@ -4375,8 +4855,9 @@
     if (jumpToBookmarkBtn){
       jumpToBookmarkBtn.addEventListener('click', () => {
         const bm = getDeckBookmark(currentActiveDeckId);
-        if (bm && typeof bm.index === 'number' && bm.index < deckCards.length){
-          currentIndex = bm.index;
+        const targetIdx = resolveBookmarkCardIndex(bm);
+        if (targetIdx !== -1){
+          currentIndex = targetIdx;
           renderCard();
           closeAnkiSettingsModal();
         }
@@ -4387,7 +4868,7 @@
     if (clearBookmarkBtn){
       clearBookmarkBtn.addEventListener('click', () => {
         if (currentActiveDeckId) localStorage.removeItem('mb_bookmark_' + currentActiveDeckId);
-        localStorage.setItem('mb_vault_last_update', Date.now().toString());
+        broadcastBookmarkUpdate(currentActiveDeckId);
         updateStopSignUI();
         const descBm = document.getElementById('settingBookmarkDesc');
         if (descBm) descBm.textContent = currentLang === 'ar' ? 'تم حذف علامة التوقف.' : 'Bookmark cleared.';
@@ -4419,11 +4900,12 @@
           }
         }
 
+        const parsedNew = selNew ? parseInt(selNew.value, 10) : 20;
         ankiSettings.learningSteps = stepsVal;
         ankiSettings.graduatingInterval = selGrad ? (parseFloat(selGrad.value) || 1) : 1;
         ankiSettings.easyInterval = selEasy ? (parseFloat(selEasy.value) || 4) : 4;
         ankiSettings.targetRetention = rngRetention ? (parseInt(rngRetention.value, 10) / 100) : 0.90;
-        ankiSettings.dailyNewLimit = selNew ? (parseInt(selNew.value, 10) || 20) : 20;
+        ankiSettings.dailyNewLimit = !Number.isNaN(parsedNew) ? Math.max(0, parsedNew) : 20;
         ankiSettings.dailyReviewLimit = selRev ? (parseInt(selRev.value, 10) || 200) : 200;
         ankiSettings.cramActive = chkCram ? chkCram.checked : false;
         ankiSettings.cramBatchSize = quotaVal;
@@ -4443,6 +4925,7 @@
         updateDailyLimitUI();
 
         if (allDeckCards && allDeckCards.length > 0){
+          reviewHistory = [];
           deckCards = buildStudyQueue(allDeckCards, { isCramMode, dailyNewLimit });
           if (currentIndex >= deckCards.length) currentIndex = Math.max(0, deckCards.length - 1);
           renderCard();
@@ -4460,9 +4943,21 @@
       if (!sqlJsInstancePromise){
         sqlJsInstancePromise = initSqlJs({
           locateFile: file => `https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/${file}`
+        }).catch(err => {
+          sqlJsInstancePromise = null;
+          throw err;
         });
       }
       return sqlJsInstancePromise;
+    }
+
+    function shortHash(str){
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++){
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36);
     }
 
     async function parseApkg(arrayBuffer, onProgress, options = {}){
@@ -4510,38 +5005,43 @@
         // 2. Anki 2.1.50+ Protobuf binary MediaEntries message parser
         // Protobuf schema: message MediaEntries { repeated MediaEntry entries = 1; }
         // message MediaEntry { string name = 1; bytes checksum = 2; }
+        const readVarintSafe = (buf, pos, limit) => {
+          let val = 0, shift = 0, p = pos;
+          while (p < limit && shift < 49){
+            const b = buf[p++];
+            val += (b & 0x7f) * Math.pow(2, shift);
+            if (!(b & 0x80)) return { val, next: p };
+            shift += 7;
+          }
+          return { val: 0, next: limit };
+        };
+
         try {
           let offset = 0;
           let index = 0;
           while (offset < decompMedia.length){
-            const tag = decompMedia[offset++];
-            const fieldNum = tag >> 3;
+            const { val: tag, next: afterTag } = readVarintSafe(decompMedia, offset, decompMedia.length);
+            offset = afterTag;
+            if (!tag) break;
+            const fieldNum = Math.floor(tag / 8);
             const wireType = tag & 7;
 
             if (fieldNum === 1 && wireType === 2){ // Repeated MediaEntry
-              let len = 0, shift = 0;
-              while (offset < decompMedia.length){
-                const b = decompMedia[offset++];
-                len |= (b & 0x7f) << shift;
-                if (!(b & 0x80)) break;
-                shift += 7;
-              }
-              const entryEnd = offset + len;
+              const { val: len, next: entryStart } = readVarintSafe(decompMedia, offset, decompMedia.length);
+              const entryEnd = Math.min(decompMedia.length, entryStart + len);
+              offset = entryStart;
               let entryName = '';
               while (offset < entryEnd){
-                const subTag = decompMedia[offset++];
-                const subField = subTag >> 3;
+                const { val: subTag, next: afterSubTag } = readVarintSafe(decompMedia, offset, entryEnd);
+                offset = afterSubTag;
+                if (!subTag) break;
+                const subField = Math.floor(subTag / 8);
                 const subWire = subTag & 7;
                 if (subWire === 2){ // string or bytes
-                  let subLen = 0, subShift = 0;
-                  while (offset < entryEnd){
-                    const b = decompMedia[offset++];
-                    subLen |= (b & 0x7f) << subShift;
-                    if (!(b & 0x80)) break;
-                    subShift += 7;
-                  }
-                  const bytes = decompMedia.slice(offset, offset + subLen);
-                  offset += subLen;
+                  const { val: subLen, next: dataStart } = readVarintSafe(decompMedia, offset, entryEnd);
+                  const dataEnd = Math.min(entryEnd, dataStart + subLen);
+                  const bytes = decompMedia.slice(dataStart, dataEnd);
+                  offset = dataEnd;
                   if (subField === 1){
                     entryName = new TextDecoder().decode(bytes);
                   }
@@ -4551,27 +5051,26 @@
                   offset += 8;
                 } else if (subWire === 5){ // 32-bit
                   offset += 4;
+                } else {
+                  break;
                 }
               }
               offset = entryEnd;
+              const entryIdx = index++;
               if (entryName){
-                mediaMap[String(index++)] = entryName;
+                mediaMap[String(entryIdx)] = entryName.replace(/^.*[\\\/]/, '');
               }
             } else if (wireType === 0){
               while (offset < decompMedia.length && (decompMedia[offset++] & 0x80)){}
             } else if (wireType === 1){
               offset += 8;
             } else if (wireType === 2){
-              let skipLen = 0, skipShift = 0;
-              while (offset < decompMedia.length){
-                const b = decompMedia[offset++];
-                skipLen |= (b & 0x7f) << skipShift;
-                if (!(b & 0x80)) break;
-                skipShift += 7;
-              }
-              offset += skipLen;
+              const { val: skipLen, next: afterSkip } = readVarintSafe(decompMedia, offset, decompMedia.length);
+              offset = Math.min(decompMedia.length, afterSkip + skipLen);
             } else if (wireType === 5){
               offset += 4;
+            } else {
+              break;
             }
           }
         } catch(protoErr){
@@ -4598,23 +5097,26 @@
       const mediaEntries = Object.entries(mediaMap);
       await Promise.all(mediaEntries.map(async ([num, realName]) => {
         const f = zip.file(num);
-        if (!f) return;
+        if (!f || typeof realName !== 'string') return;
         try {
           let u8 = await f.async('uint8array');
           if (u8 && u8.length >= 4 && u8[0] === 0x28 && u8[1] === 0xb5 && u8[2] === 0x2f && u8[3] === 0xfd){
             u8 = decompressZstdIfNeeded(u8);
           }
-          const cleanName = decodeURIComponent(realName);
+          const cleanName = safeDecodeUriComp(realName).trim().replace(/^.*[\\\/]/, '');
+          if (!cleanName) return;
           const mime = getMimeTypeFromFilename(cleanName);
           const blob = new Blob([u8], { type: mime });
-          mediaBlobMap[realName] = blob;
+          mediaBlobMap[cleanName] = blob;
           const url = URL.createObjectURL(blob);
           mediaUrlMap[realName] = url;
           mediaUrlMap[cleanName] = url;
           mediaUrlMap[realName.toLowerCase()] = url;
           mediaUrlMap[cleanName.toLowerCase()] = url;
-          mediaUrlMap[encodeURI(realName)] = url;
-          mediaUrlMap[encodeURIComponent(realName)] = url;
+          try {
+            mediaUrlMap[encodeURI(cleanName)] = url;
+            mediaUrlMap[encodeURIComponent(cleanName)] = url;
+          } catch(_){}
           if (currentActiveDeckId){
             inMemoryMediaCache.set(`${currentActiveDeckId}:::${cleanName}`, url);
             inMemoryMediaCache.set(`${currentActiveDeckId}:::${cleanName.toLowerCase()}`, url);
@@ -4657,616 +5159,685 @@
       const SQL = await getSqlJs();
       const db = new SQL.Database(dbBytes);
 
-      // Support models from col.models (legacy) and notetypes + fields + templates tables (modern Anki 2.1 schemas)
-      let models = {};
+      const cards = [];
       try {
-        const colRes = db.exec("SELECT models FROM col LIMIT 1");
-        if (colRes && colRes.length && colRes[0].values.length && colRes[0].values[0][0]){
-          const raw = colRes[0].values[0][0];
-          if (typeof raw === 'string' && raw.trim().startsWith('{')){
-            models = JSON.parse(raw);
-          }
-        }
-      } catch(e){}
-
-      // Fallback 1: Modern Anki SQLite schema with separate fields and templates tables
-      if (!models || !Object.keys(models).length){
+        // Support models from col.models (legacy) and notetypes + fields + templates tables (modern Anki 2.1 schemas)
+        let models = {};
         try {
-          const ntRes = db.exec("SELECT id, name FROM notetypes");
-          const fldRes = db.exec("SELECT ntid, ord, name FROM fields ORDER BY ntid, ord ASC");
-          let tmplRes = [];
+          const colRes = db.exec("SELECT models FROM col LIMIT 1");
+          if (colRes && colRes.length && colRes[0].values.length && colRes[0].values[0][0]){
+            const raw = colRes[0].values[0][0];
+            if (typeof raw === 'string' && raw.trim().startsWith('{')){
+              models = JSON.parse(raw);
+            }
+          }
+        } catch(e){}
+
+        // Fallback 1: Modern Anki SQLite schema with separate fields and templates tables
+        if (!models || !Object.keys(models).length){
           try {
-            tmplRes = db.exec("SELECT ntid, ord, name, config FROM templates ORDER BY ntid, ord ASC");
-          } catch(te){
-            tmplRes = db.exec("SELECT ntid, ord, name FROM templates ORDER BY ntid, ord ASC");
-          }
-
-          const fldsByNtid = {};
-          if (fldRes && fldRes.length){
-            fldRes[0].values.forEach(([ntid, ord, name]) => {
-              const k = String(ntid);
-              if (!fldsByNtid[k]) fldsByNtid[k] = [];
-              fldsByNtid[k].push({ ord, name });
-            });
-          }
-
-          function parseTemplateConfig(cfgBytes){
-            if (!cfgBytes || !(cfgBytes instanceof Uint8Array || Array.isArray(cfgBytes))) return { qfmt: '', afmt: '' };
-            let qfmt = '';
-            let afmt = '';
-            let offset = 0;
-            while (offset < cfgBytes.length){
-              const tag = cfgBytes[offset++];
-              const fieldNum = tag >> 3;
-              const wireType = tag & 7;
-              if (wireType === 2){
-                let len = 0, shift = 0;
-                while (offset < cfgBytes.length){
-                  const b = cfgBytes[offset++];
-                  len |= (b & 0x7f) << shift;
-                  if (!(b & 0x80)) break;
-                  shift += 7;
-                }
-                const bytes = cfgBytes.slice(offset, offset + len);
-                offset += len;
-                const text = new TextDecoder().decode(bytes);
-                if (fieldNum === 1) qfmt = text;
-                else if (fieldNum === 2) afmt = text;
-              } else if (wireType === 0){
-                while (offset < cfgBytes.length && (cfgBytes[offset++] & 0x80)){}
-              } else if (wireType === 1){
-                offset += 8;
-              } else if (wireType === 5){
-                offset += 4;
-              }
+            let ntRes = [];
+            try {
+              ntRes = db.exec("SELECT id, name, config FROM notetypes");
+            } catch(_) {
+              ntRes = db.exec("SELECT id, name FROM notetypes");
             }
-            return { qfmt, afmt };
-          }
-
-          const tmplsByNtid = {};
-          if (tmplRes && tmplRes.length){
-            tmplRes[0].values.forEach(row => {
-              const ntid = row[0];
-              const ord = row[1];
-              const name = row[2];
-              const cfg = row[3];
-              const k = String(ntid);
-              if (!tmplsByNtid[k]) tmplsByNtid[k] = [];
-              let qfmt = '{{Front}}';
-              let afmt = '{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}';
-              if (cfg){
-                const parsedCfg = parseTemplateConfig(cfg);
-                if (parsedCfg.qfmt) qfmt = parsedCfg.qfmt;
-                if (parsedCfg.afmt) afmt = parsedCfg.afmt;
-              }
-              tmplsByNtid[k].push({ ord, name, qfmt, afmt });
-            });
-          }
-
-          if (ntRes && ntRes.length){
-            ntRes[0].values.forEach(([id, name]) => {
-              const k = String(id);
-              models[k] = {
-                id,
-                name,
-                flds: fldsByNtid[k] || [{ ord: 0, name: 'Front' }, { ord: 1, name: 'Back' }],
-                tmpls: tmplsByNtid[k] || [{ ord: 0, name: 'Card 1', qfmt: '{{Front}}', afmt: '{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}' }]
-              };
-            });
-          }
-        } catch(modernErr){
-          // Fallback 2: Intermediate schema where notetypes has flds and tmpls columns
-          try {
-            const ntRes = db.exec("SELECT id, name, flds, tmpls FROM notetypes");
-            if (ntRes && ntRes.length && ntRes[0].values.length){
-              for (const r of ntRes[0].values){
-                const mid = String(r[0]);
-                models[mid] = {
-                  id: r[0],
-                  name: r[1],
-                  flds: typeof r[2] === 'string' ? JSON.parse(r[2]) : r[2],
-                  tmpls: typeof r[3] === 'string' ? JSON.parse(r[3]) : r[3]
-                };
-              }
+            const fldRes = db.exec("SELECT ntid, ord, name FROM fields ORDER BY ntid, ord ASC");
+            let tmplRes = [];
+            try {
+              tmplRes = db.exec("SELECT ntid, ord, name, config FROM templates ORDER BY ntid, ord ASC");
+            } catch(te){
+              tmplRes = db.exec("SELECT ntid, ord, name FROM templates ORDER BY ntid, ord ASC");
             }
-          } catch(e){}
-        }
-      }
 
-      // Extract authentic Anki collection decks metadata
-      let decksMap = {};
-      try {
-        const colDecksRes = db.exec("SELECT decks FROM col LIMIT 1");
-        if (colDecksRes && colDecksRes.length && colDecksRes[0].values.length && colDecksRes[0].values[0][0]){
-          const raw = colDecksRes[0].values[0][0];
-          if (typeof raw === 'string' && raw.trim().startsWith('{')){
-            const parsed = JSON.parse(raw);
-            for (const [did, dObj] of Object.entries(parsed)){
-              if (dObj && dObj.name) decksMap[String(did)] = dObj.name;
-            }
-          }
-        }
-      } catch(e){}
-      try {
-        const dRes = db.exec("SELECT id, name FROM decks");
-        if (dRes && dRes.length && dRes[0].values.length){
-          dRes[0].values.forEach(([id, name]) => {
-            if (id && name) decksMap[String(id)] = name;
-          });
-        }
-      } catch(e){}
-
-      const nonDefaultNames = Object.values(decksMap).filter(n => n && n !== 'Default');
-      const fallbackDeckName = options.deckTitle || (typeof targetTitle !== 'undefined' ? targetTitle : '') || 'Clinical Deck';
-      const authenticCollectionDeckName = nonDefaultNames.length > 0 ? nonDefaultNames[0] : fallbackDeckName;
-
-      const notesRes = db.exec("SELECT id, mid, flds, tags FROM notes");
-      const notes = (notesRes.length ? notesRes[0].values : []).map(r => ({
-        id: r[0],
-        mid: String(r[1]),
-        flds: r[2],
-        tags: r[3] || ''
-      }));
-
-      let cardRows = [];
-      try {
-        const cardsRes = db.exec("SELECT id, nid, did, ord FROM cards ORDER BY id ASC");
-        cardRows = (cardsRes.length ? cardsRes[0].values : []).map(r => ({ id: r[0], nid: r[1], did: r[2], ord: r[3] }));
-      } catch(e){
-        const cardsRes = db.exec("SELECT id, nid, ord FROM cards ORDER BY id ASC");
-        cardRows = (cardsRes.length ? cardsRes[0].values : []).map(r => ({ id: r[0], nid: r[1], did: 1, ord: r[2] }));
-      }
-
-      if (typeof onProgress === 'function') {
-        onProgress('sqlite', 88, currentLang === 'ar' ? 'معالجة الكروت والقوالب الطبية…' : 'Compiling flashcard templates…');
-      }
-
-      const notesById = {};
-      notes.forEach(n => { notesById[n.id] = n; });
-
-      // Multi-cloze note sibling preservation: ensure every cloze ordinal has a card row
-      const existingCardKeys = new Set(cardRows.map(r => `${r.nid}:${r.ord}`));
-      const clozeRegex = /{{c(\d+)::/g;
-      for (const note of notes){
-        const clozes = new Set();
-        let m;
-        while ((m = clozeRegex.exec(note.flds)) !== null){
-          clozes.add(parseInt(m[1], 10));
-        }
-        if (clozes.size > 1){
-          for (const cNum of clozes){
-            const ord = cNum - 1;
-            const key = `${note.id}:${ord}`;
-            if (!existingCardKeys.has(key)){
-              cardRows.push({
-                id: `${note.id}-c${cNum}`,
-                nid: note.id,
-                did: cardRows.length > 0 ? (cardRows[0].did || 1) : 1,
-                ord: ord
+            const fldsByNtid = {};
+            if (fldRes && fldRes.length){
+              fldRes[0].values.forEach(([ntid, ord, name]) => {
+                const k = String(ntid);
+                if (!fldsByNtid[k]) fldsByNtid[k] = [];
+                fldsByNtid[k].push({ ord, name });
               });
-              existingCardKeys.add(key);
+            }
+
+            function parseTemplateConfig(cfgBytes){
+              if (!cfgBytes || !(cfgBytes instanceof Uint8Array || Array.isArray(cfgBytes))) return { qfmt: '', afmt: '' };
+              let qfmt = '';
+              let afmt = '';
+              let offset = 0;
+              while (offset < cfgBytes.length){
+                const tag = cfgBytes[offset++];
+                const fieldNum = tag >> 3;
+                const wireType = tag & 7;
+                if (wireType === 2){
+                  let len = 0, shift = 0;
+                  while (offset < cfgBytes.length && shift < 35){
+                    const b = cfgBytes[offset++];
+                    len |= (b & 0x7f) << shift;
+                    if (!(b & 0x80)) break;
+                    shift += 7;
+                  }
+                  const endOff = Math.min(cfgBytes.length, offset + len);
+                  const bytes = cfgBytes.slice(offset, endOff);
+                  offset = endOff;
+                  const text = new TextDecoder().decode(bytes);
+                  if (fieldNum === 1) qfmt = text;
+                  else if (fieldNum === 2) afmt = text;
+                } else if (wireType === 0){
+                  while (offset < cfgBytes.length && (decompCheck(cfgBytes, offset++))){}
+                } else if (wireType === 1){
+                  offset += 8;
+                } else if (wireType === 5){
+                  offset += 4;
+                } else {
+                  break;
+                }
+              }
+              return { qfmt, afmt };
+            }
+            function decompCheck(buf, idx){ return (buf[idx] & 0x80) !== 0; }
+
+            const tmplsByNtid = {};
+            if (tmplRes && tmplRes.length){
+              tmplRes[0].values.forEach(row => {
+                const ntid = row[0];
+                const ord = row[1];
+                const name = row[2];
+                const cfg = row[3];
+                const k = String(ntid);
+                if (!tmplsByNtid[k]) tmplsByNtid[k] = [];
+                let qfmt = '{{Front}}';
+                let afmt = '{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}';
+                if (cfg){
+                  const parsedCfg = parseTemplateConfig(cfg);
+                  if (parsedCfg.qfmt) qfmt = parsedCfg.qfmt;
+                  if (parsedCfg.afmt) afmt = parsedCfg.afmt;
+                }
+                tmplsByNtid[k].push({ ord, name, qfmt, afmt });
+              });
+            }
+
+            if (ntRes && ntRes.length){
+              ntRes[0].values.forEach(([id, name, ntCfg]) => {
+                const k = String(id);
+                let noteTypeKind = 0;
+                if (ntCfg && typeof ntCfg === 'string' && ntCfg.includes('"kind":1')) noteTypeKind = 1;
+                else if (ntCfg instanceof Uint8Array && ntCfg.length >= 2 && ntCfg[0] === 0x08 && ntCfg[1] === 0x01) noteTypeKind = 1;
+                models[k] = {
+                  id,
+                  name,
+                  type: noteTypeKind,
+                  flds: fldsByNtid[k] || [{ ord: 0, name: 'Front' }, { ord: 1, name: 'Back' }],
+                  tmpls: tmplsByNtid[k] || [{ ord: 0, name: 'Card 1', qfmt: '{{Front}}', afmt: '{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}' }]
+                };
+              });
+            }
+          } catch(modernErr){
+            // Fallback 2: Intermediate schema where notetypes has flds and tmpls columns
+            try {
+              const ntRes = db.exec("SELECT id, name, flds, tmpls FROM notetypes");
+              if (ntRes && ntRes.length && ntRes[0].values.length){
+                for (const r of ntRes[0].values){
+                  const mid = String(r[0]);
+                  models[mid] = {
+                    id: r[0],
+                    name: r[1],
+                    flds: typeof r[2] === 'string' ? JSON.parse(r[2]) : r[2],
+                    tmpls: typeof r[3] === 'string' ? JSON.parse(r[3]) : r[3]
+                  };
+                }
+              }
+            } catch(e){}
+          }
+        }
+
+        // Extract authentic Anki collection decks metadata
+        let decksMap = {};
+        try {
+          const colDecksRes = db.exec("SELECT decks FROM col LIMIT 1");
+          if (colDecksRes && colDecksRes.length && colDecksRes[0].values.length && colDecksRes[0].values[0][0]){
+            const raw = colDecksRes[0].values[0][0];
+            if (typeof raw === 'string' && raw.trim().startsWith('{')){
+              const parsed = JSON.parse(raw);
+              for (const [did, dObj] of Object.entries(parsed)){
+                if (dObj && dObj.name) decksMap[String(did)] = dObj.name;
+              }
+            }
+          }
+        } catch(e){}
+        try {
+          const dRes = db.exec("SELECT id, name FROM decks");
+          if (dRes && dRes.length && dRes[0].values.length){
+            dRes[0].values.forEach(([id, name]) => {
+              if (id && name) decksMap[String(id)] = name;
+            });
+          }
+        } catch(e){}
+
+        const nonDefaultNames = Object.values(decksMap).filter(n => n && n !== 'Default');
+        const fallbackDeckName = options.deckTitle || (typeof targetTitle !== 'undefined' ? targetTitle : '') || 'Clinical Deck';
+        const authenticCollectionDeckName = nonDefaultNames.length > 0 ? nonDefaultNames[0] : fallbackDeckName;
+
+        const notesRes = db.exec("SELECT id, mid, flds, tags FROM notes");
+        const notes = (notesRes.length ? notesRes[0].values : []).map(r => ({
+          id: r[0],
+          mid: String(r[1]),
+          flds: r[2],
+          tags: r[3] || ''
+        }));
+
+        let cardRows = [];
+        try {
+          const cardsRes = db.exec("SELECT id, nid, did, ord FROM cards ORDER BY id ASC");
+          cardRows = (cardsRes.length ? cardsRes[0].values : []).map(r => ({ id: r[0], nid: r[1], did: r[2], ord: r[3] }));
+        } catch(e){
+          const cardsRes = db.exec("SELECT id, nid, ord FROM cards ORDER BY id ASC");
+          cardRows = (cardsRes.length ? cardsRes[0].values : []).map(r => ({ id: r[0], nid: r[1], did: 1, ord: r[2] }));
+        }
+
+        if (typeof onProgress === 'function') {
+          onProgress('sqlite', 88, currentLang === 'ar' ? 'معالجة الكروت والقوالب الطبية…' : 'Compiling flashcard templates…');
+        }
+
+        const notesById = {};
+        notes.forEach(n => { notesById[n.id] = n; });
+
+        // Multi-cloze note sibling preservation: ensure every cloze ordinal has a card row
+        const existingCardKeys = new Set(cardRows.map(r => `${r.nid}:${r.ord}`));
+        const clozeRegex = /{{c(\d+)::/g;
+        for (const note of notes){
+          const clozes = new Set();
+          let m;
+          clozeRegex.lastIndex = 0;
+          while ((m = clozeRegex.exec(note.flds)) !== null){
+            clozes.add(parseInt(m[1], 10));
+          }
+          if (clozes.size > 1){
+            for (const cNum of clozes){
+              const ord = cNum - 1;
+              const key = `${note.id}:${ord}`;
+              if (!existingCardKeys.has(key)){
+                cardRows.push({
+                  id: `${note.id}-c${cNum}`,
+                  nid: note.id,
+                  did: cardRows.length > 0 ? (cardRows[0].did || 1) : 1,
+                  ord: ord
+                });
+                existingCardKeys.add(key);
+              }
             }
           }
         }
-      }
 
-      // Media resolver helper
-      function resolveMediaUrl(fn){
-        if (!fn) return '';
-        if (fn.startsWith('data:') || fn.startsWith('blob:') || fn.startsWith('http:') || fn.startsWith('https:')) {
+        // Media resolver helper
+        function resolveMediaUrl(fn){
+          if (!fn) return '';
+          if (fn.startsWith('data:') || fn.startsWith('blob:') || fn.startsWith('http:') || fn.startsWith('https:')) {
+            return fn;
+          }
+          const clean = safeDecodeUriComp(fn).trim().replace(/^.*[\\\/]/, '');
+          if (mediaUrlMap[clean]) return mediaUrlMap[clean];
+          if (mediaUrlMap[fn]) return mediaUrlMap[fn];
+          if (mediaUrlMap[clean.toLowerCase()]) return mediaUrlMap[clean.toLowerCase()];
+          try {
+            if (mediaUrlMap[encodeURI(clean)]) return mediaUrlMap[encodeURI(clean)];
+            if (mediaUrlMap[encodeURIComponent(clean)]) return mediaUrlMap[encodeURIComponent(clean)];
+          } catch(_){}
+          if (currentActiveDeckId){
+            const scopedK = `${currentActiveDeckId}:::${clean}`;
+            const scopedKLower = `${currentActiveDeckId}:::${clean.toLowerCase()}`;
+            if (inMemoryMediaCache.has(scopedK)) return inMemoryMediaCache.get(scopedK);
+            if (inMemoryMediaCache.has(scopedKLower)) return inMemoryMediaCache.get(scopedKLower);
+          }
+
+          // Normalized matching (spaces, %20, underscores)
+          const normTarget = clean.toLowerCase().replace(/%20/g, ' ').replace(/[\s_\-]+/g, '');
+          for (const [k, url] of Object.entries(mediaUrlMap)){
+            if (k.toLowerCase().replace(/%20/g, ' ').replace(/[\s_\-]+/g, '') === normTarget) return url;
+          }
+          if (currentActiveDeckId){
+            const pfx = `${currentActiveDeckId}:::`;
+            for (const [k, url] of inMemoryMediaCache.entries()){
+              if (k.startsWith(pfx)){
+                const subKey = k.slice(pfx.length).toLowerCase().replace(/%20/g, ' ').replace(/[\s_\-]+/g, '');
+                if (subKey === normTarget) return url;
+              }
+            }
+          }
           return fn;
         }
-        let clean = fn;
-        try { clean = decodeURIComponent(fn); } catch(e){}
-        clean = clean.trim().replace(/^.*[\\\/]/, '');
-        if (mediaUrlMap[clean]) return mediaUrlMap[clean];
-        if (mediaUrlMap[fn]) return mediaUrlMap[fn];
-        if (mediaUrlMap[clean.toLowerCase()]) return mediaUrlMap[clean.toLowerCase()];
-        if (mediaUrlMap[encodeURI(clean)]) return mediaUrlMap[encodeURI(clean)];
-        if (mediaUrlMap[encodeURIComponent(clean)]) return mediaUrlMap[encodeURIComponent(clean)];
-        if (currentActiveDeckId){
-          const scopedK = `${currentActiveDeckId}:::${clean}`;
-          const scopedKLower = `${currentActiveDeckId}:::${clean.toLowerCase()}`;
-          if (inMemoryMediaCache.has(scopedK)) return inMemoryMediaCache.get(scopedK);
-          if (inMemoryMediaCache.has(scopedKLower)) return inMemoryMediaCache.get(scopedKLower);
-        }
 
-        // Normalized matching (spaces, %20, underscores)
-        const normTarget = clean.toLowerCase().replace(/%20/g, ' ').replace(/[\s_\-]+/g, '');
-        for (const [k, url] of Object.entries(mediaUrlMap)){
-          if (k.toLowerCase().replace(/%20/g, ' ').replace(/[\s_\-]+/g, '') === normTarget) return url;
-        }
-        if (currentActiveDeckId){
-          const pfx = `${currentActiveDeckId}:::`;
-          for (const [k, url] of inMemoryMediaCache.entries()){
-            if (k.startsWith(pfx)){
-              const subKey = k.slice(pfx.length).toLowerCase().replace(/%20/g, ' ').replace(/[\s_\-]+/g, '');
-              if (subKey === normTarget) return url;
-            }
+        // Media rewriter: converts image tags and sound tags into resolved URLs
+        const rewriteMedia = (str) => {
+          if (!str) return '';
+          return str
+            .replace(/(<img\b[^>]*?)\bsrc=(["']?)([^"'\s>]+)\2([^>]*>)/gi, (full, before, q, fn, after) => {
+              const resolvedSrc = resolveMediaUrl(fn);
+              let cleanFn = fn;
+              if (!fn.startsWith('data:')){
+                cleanFn = safeDecodeUriComp(fn).replace(/^.*[\\\/]/, '');
+              }
+              return `${before}src="${escapeHtml(resolvedSrc)}" data-filename="${escapeHtml(cleanFn)}" data-deck-id="${escapeHtml(currentActiveDeckId || '')}" class="clinical-diagram-img" alt="Clinical Reference Diagram"${after}`;
+            })
+            .replace(/\[sound:([^\]]+)\]/gi, (match, soundFn) => {
+              const cleanFn = safeDecodeUriComp(soundFn).trim().replace(/^.*[\\\/]/, '');
+              const u = resolveMediaUrl(cleanFn);
+              return (u && u !== cleanFn)
+                ? `<audio controls src="${escapeHtml(u)}" data-filename="${escapeHtml(cleanFn)}" data-deck-id="${escapeHtml(currentActiveDeckId || '')}"></audio>`
+                : `<audio controls data-filename="${escapeHtml(cleanFn)}" data-deck-id="${escapeHtml(currentActiveDeckId || '')}"></audio>`;
+            });
+        };
+
+        // Helper to fetch field value case-insensitively and space-insensitively
+        function getFieldValue(fieldMap, key){
+          if (!key) return '';
+          if (fieldMap[key] !== undefined) return fieldMap[key];
+          const trimmed = key.trim();
+          if (fieldMap[trimmed] !== undefined) return fieldMap[trimmed];
+          const norm = trimmed.toLowerCase().replace(/[\s_\-]+/g, '');
+          for (const [k, v] of Object.entries(fieldMap)){
+            if (k.toLowerCase().replace(/[\s_\-]+/g, '') === norm) return v;
           }
+          return undefined;
         }
-        return fn;
-      }
 
-      // Media rewriter: converts image tags and sound tags into resolved URLs
-      const rewriteMedia = (str) => {
-        if (!str) return '';
-        return str
-          .replace(/(<img\b[^>]*?)\bsrc=(["'])([^"']+)\2([^>]*>)/gi, (full, before, q, fn, after) => {
-            const resolvedSrc = resolveMediaUrl(fn);
-            let cleanFn = fn;
-            if (!fn.startsWith('data:')){
-              try { cleanFn = decodeURIComponent(fn).replace(/^.*[\\\/]/, ''); } catch(e){}
+        // Dedicated Anki Cloze Processor per card ordinal (clozeNum = ord + 1), supporting nested {{...}} braces
+        function processClozeText(text, clozeNum, isBack){
+          if (!text) return '';
+          const str = String(text);
+          let out = '';
+          let i = 0;
+          while (i < str.length){
+            const openIdx = str.indexOf('{{c', i);
+            if (openIdx === -1){
+              out += str.slice(i);
+              break;
             }
-            return `${before}src=${q}${resolvedSrc}${q} data-filename=${q}${cleanFn}${q} data-deck-id=${q}${currentActiveDeckId || ''}${q} class="clinical-diagram-img" alt="Clinical Reference Diagram"${after}`;
-          })
-          .replace(/\[sound:([^\]]+)\]/gi, (match, soundFn) => {
-            const cleanFn = soundFn.trim().replace(/^.*[\\\/]/, '');
-            const u = resolveMediaUrl(cleanFn);
-            return u ? `<audio controls src="${u}" data-filename="${cleanFn}" data-deck-id="${currentActiveDeckId || ''}"></audio>` : `<audio controls data-filename="${cleanFn}" data-deck-id="${currentActiveDeckId || ''}"></audio>`;
-          });
-      };
+            out += str.slice(i, openIdx);
+            const rest = str.slice(openIdx);
+            const hdrMatch = /^\{\{c(\d+)::/.exec(rest);
+            if (!hdrMatch){
+              out += '{{c';
+              i = openIdx + 3;
+              continue;
+            }
+            const num = parseInt(hdrMatch[1], 10);
+            let pos = openIdx + hdrMatch[0].length;
+            let depth = 1;
+            while (pos < str.length && depth > 0){
+              if (str[pos] === '{' && str[pos + 1] === '{'){
+                depth++;
+                pos += 2;
+              } else if (str[pos] === '}' && str[pos + 1] === '}'){
+                depth--;
+                if (depth === 0) break;
+                pos += 2;
+              } else {
+                pos++;
+              }
+            }
+            if (depth !== 0){
+              out += hdrMatch[0];
+              i = openIdx + hdrMatch[0].length;
+              continue;
+            }
+            const content = str.slice(openIdx + hdrMatch[0].length, pos);
+            i = pos + 2;
 
-      // Helper to fetch field value case-insensitively and space-insensitively
-      function getFieldValue(fieldMap, key){
-        if (!key) return '';
-        if (fieldMap[key] !== undefined) return fieldMap[key];
-        const trimmed = key.trim();
-        if (fieldMap[trimmed] !== undefined) return fieldMap[trimmed];
-        const norm = trimmed.toLowerCase().replace(/[\s_\-]+/g, '');
-        for (const [k, v] of Object.entries(fieldMap)){
-          if (k.toLowerCase().replace(/[\s_\-]+/g, '') === norm) return v;
-        }
-        return undefined;
-      }
-
-      // Dedicated Anki Cloze Processor per card ordinal (clozeNum = ord + 1)
-      function processClozeText(text, clozeNum, isBack){
-        if (!text) return '';
-        return text.replace(/{{c(\d+)::([\s\S]*?)}}/g, (match, numStr, content) => {
-          const num = parseInt(numStr, 10);
-          let answer = content;
-          let hint = '';
-          const hintIdx = content.indexOf('::');
-          if (hintIdx !== -1){
-            answer = content.substring(0, hintIdx);
-            hint = content.substring(hintIdx + 2);
-          }
-          if (num === clozeNum){
-            if (isBack){
-              return `<span class="cloze-blank">${answer}</span>`;
+            let answer = content;
+            let hint = '';
+            const hintIdx = content.indexOf('::');
+            if (hintIdx !== -1){
+              answer = content.substring(0, hintIdx);
+              hint = content.substring(hintIdx + 2);
+            }
+            if (num === clozeNum){
+              if (isBack){
+                out += `<span class="cloze-blank">${answer}</span>`;
+              } else {
+                const hintLabel = hint ? `[${hint}]` : '[...]';
+                out += `<span class="cloze-blank">${hintLabel}</span>`;
+              }
             } else {
-              const hintLabel = hint ? `[${hint}]` : '[...]';
-              return `<span class="cloze-blank">${hintLabel}</span>`;
+              out += answer;
             }
-          } else {
-            return answer;
           }
-        });
-      }
+          return out;
+        }
 
-      // Universal Image Occlusion parser supporting:
-      // 1. Anki 23.10+ / 24+ Native Image Occlusion notes with {{c1::image-occlusion:rect:...}} and <canvas id="image-occlusion-canvas">
-      // 2. Anki 2.0 / AnKing SVG overlay notes (<svg><rect class="qshape">...</svg>)
-      function renderImageOcclusionOverlay(html, cardOrd, isBack, fieldMap = {}){
-        if (!html) return '';
-        let res = html;
+        // Universal Image Occlusion parser supporting native Anki IO and AnKing SVG overlays
+        function renderImageOcclusionOverlay(html, cardOrd, isBack, fieldMap = {}){
+          if (!html) return '';
+          let res = html;
 
-        // 1. Native Anki Image Occlusion (Anki 23.10+ / 24+)
-        const occlusionField = (fieldMap && typeof getFieldValue === 'function' ? getFieldValue(fieldMap, 'Occlusion') : (fieldMap ? fieldMap['Occlusion'] : '')) || '';
-        if (occlusionField && /image-occlusion:rect/i.test(occlusionField)){
-          const clozeRegex = /{{c(\d+)::(image-occlusion:[^}]+)}}/g;
-          let m;
-          const rects = [];
-          while ((m = clozeRegex.exec(occlusionField)) !== null){
-            rects.push({ cNum: parseInt(m[1], 10), spec: m[2] });
-          }
+          // 1. Native Anki Image Occlusion (Anki 23.10+ / 24+)
+          const occlusionField = (fieldMap && typeof getFieldValue === 'function' ? getFieldValue(fieldMap, 'Occlusion') : (fieldMap ? fieldMap['Occlusion'] : '')) || '';
+          if (occlusionField && /image-occlusion:(rect|ellipse)/i.test(occlusionField)){
+            const clozeRegex = /{{c(\d+)::(image-occlusion:[^}]+)}}/g;
+            let m;
+            const shapes = [];
+            while ((m = clozeRegex.exec(occlusionField)) !== null){
+              shapes.push({ cNum: parseInt(m[1], 10), spec: m[2] });
+            }
 
-          if (rects.length > 0){
-            const targetNum = cardOrd + 1;
-            const rectSvgElements = [];
+            if (shapes.length > 0){
+              const targetNum = cardOrd + 1;
+              const svgElements = [];
 
-            for (const { cNum, spec } of rects){
-              const parts = spec.split(':');
-              const props = {};
-              for (let i = 2; i < parts.length; i++){
-                const eqIdx = parts[i].indexOf('=');
-                if (eqIdx !== -1){
-                  const k = parts[i].substring(0, eqIdx);
-                  const v = parseFloat(parts[i].substring(eqIdx + 1));
-                  if (!isNaN(v)) props[k] = v;
+              for (const { cNum, spec } of shapes){
+                const parts = spec.split(':');
+                const shapeType = (parts[1] || 'rect').toLowerCase();
+                const props = {};
+                for (let i = 2; i < parts.length; i++){
+                  const eqIdx = parts[i].indexOf('=');
+                  if (eqIdx !== -1){
+                    const k = parts[i].substring(0, eqIdx);
+                    const v = parseFloat(parts[i].substring(eqIdx + 1));
+                    if (!isNaN(v)) props[k] = v;
+                  }
+                }
+
+                const x = (props.left !== undefined ? props.left : 0) * 1000;
+                const y = (props.top !== undefined ? props.top : 0) * 1000;
+                const w = (props.width !== undefined ? props.width : 0) * 1000;
+                const h = (props.height !== undefined ? props.height : 0) * 1000;
+
+                let transformAttr = '';
+                if (props.angle !== undefined){
+                  let deg = props.angle;
+                  if (deg > 360) deg = deg / 100;
+                  const cx = x + w / 2;
+                  const cy = y + h / 2;
+                  transformAttr = ` transform="rotate(${deg} ${cx.toFixed(1)} ${cy.toFixed(1)})"`;
+                }
+
+                const isTarget = cNum === targetNum;
+                let cls = 'ashape';
+                if (isTarget){
+                  cls = isBack ? 'qshape io-box io-revealed' : 'qshape io-box';
+                }
+                if (shapeType === 'ellipse'){
+                  const cx = x + w / 2;
+                  const cy = y + h / 2;
+                  svgElements.push(
+                    `<ellipse class="${cls}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(w / 2).toFixed(1)}" ry="${(h / 2).toFixed(1)}"${transformAttr} />`
+                  );
+                } else {
+                  svgElements.push(
+                    `<rect class="${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="6"${transformAttr} />`
+                  );
                 }
               }
 
-              const x = (props.left !== undefined ? props.left : 0) * 1000;
-              const y = (props.top !== undefined ? props.top : 0) * 1000;
-              const w = (props.width !== undefined ? props.width : 0) * 1000;
-              const h = (props.height !== undefined ? props.height : 0) * 1000;
+              const overlaySvg = `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" role="img" aria-label="Anatomical Image Occlusion Overlay">${svgElements.join('')}</svg>`;
 
-              let transformAttr = '';
-              if (props.angle !== undefined){
-                let deg = props.angle;
-                if (deg > 360) deg = deg / 100;
-                const cx = x + w / 2;
-                const cy = y + h / 2;
-                transformAttr = ` transform="rotate(${deg} ${cx.toFixed(1)} ${cy.toFixed(1)})"`;
+              if (res.includes('image-occlusion-wrapper') || res.includes('Anatomical Image Occlusion Overlay')){
+                if (isBack){
+                  res = res.replace(/class=["']([^"']*\b(?:qshape|io-box)\b[^"']*)["']/gi, 'class="$1 io-revealed"');
+                }
+              } else if (res.includes('image-occlusion-container')){
+                res = res.replace(/<div\b[^>]*\bid=["']image-occlusion-container["'][^>]*>/i, '<div class="image-occlusion-wrap image-occlusion-wrapper">');
+                res = res.replace(/<canvas\b[^>]*\bid=["']image-occlusion-canvas["'][^>]*><\/canvas>/i, overlaySvg);
+              } else if (res.includes('image-occlusion-canvas')){
+                res = res.replace(/<canvas\b[^>]*\bid=["']image-occlusion-canvas["'][^>]*><\/canvas>/i, overlaySvg);
+              } else if (/<img\b/i.test(res)){
+                res = res.replace(/(<img\b[^>]*>)/i, `<div class="image-occlusion-wrap image-occlusion-wrapper">$1${overlaySvg}</div>`);
               }
 
-              const isTarget = cNum === targetNum;
-              let cls = 'ashape';
-              if (isTarget){
-                cls = isBack ? 'qshape io-box io-revealed' : 'qshape io-box';
+              res = res.replace(/<div id="err"[^>]*>[\s\S]*?<\/div>/gi, '');
+              res = res.replace(/<canvas\b[^>]*>[\s\S]*?<\/canvas>/gi, '');
+
+              if (/id=["']toggle["']/i.test(res)){
+                res = res.replace(/<button\b[^>]*\bid=["']toggle["'][^>]*>([\s\S]*?)<\/button>/gi, '<button type="button" class="io-toggle-masks-btn">$1</button>');
               }
-              rectSvgElements.push(
-                `<rect class="${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="6"${transformAttr} />`
-              );
-            }
 
-            const overlaySvg = `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;" role="img" aria-label="Anatomical Image Occlusion Overlay">${rectSvgElements.join('')}</svg>`;
-
-            if (res.includes('image-occlusion-wrapper') || res.includes('Anatomical Image Occlusion Overlay')){
-              // Overlay already synthesized from {{FrontSide}}
-              if (isBack){
-                res = res.replace(/class=["']([^"']*\b(?:qshape|io-box)\b[^"']*)["']/gi, 'class="$1 io-revealed"');
-              }
-            } else if (res.includes('image-occlusion-container')){
-              res = res.replace(/<div\b[^>]*\bid=["']image-occlusion-container["'][^>]*>/i, '<div id="image-occlusion-wrapper" class="image-occlusion-wrap">');
-              res = res.replace(/<canvas\b[^>]*\bid=["']image-occlusion-canvas["'][^>]*><\/canvas>/i, overlaySvg);
-            } else if (res.includes('image-occlusion-canvas')){
-              res = res.replace(/<canvas\b[^>]*\bid=["']image-occlusion-canvas["'][^>]*><\/canvas>/i, overlaySvg);
-            } else if (/<img\b/i.test(res)){
-              res = res.replace(/(<img\b[^>]*>)/i, `<div id="image-occlusion-wrapper" class="image-occlusion-wrap">$1${overlaySvg}</div>`);
-            }
-
-            res = res.replace(/<div id="err"[^>]*>[\s\S]*?<\/div>/gi, '');
-            res = res.replace(/<canvas\b[^>]*>[\s\S]*?<\/canvas>/gi, '');
-
-            if (res.includes('id="toggle"') || res.includes('id=\'toggle\'')){
-              res = res.replace(/<button\b[^>]*\bid=["']toggle["'][^>]*>([\s\S]*?)<\/button>/gi, '<button type="button" id="toggle" class="io-toggle-masks-btn">$1</button>');
-            }
-
-            return res;
-          }
-        }
-
-        // 2. Legacy / AnKing SVG Overlay Image Occlusion
-        res = res.replace(/<svg\b([^>]*?)>/gi, (match, attrs) => {
-          if (!/viewBox=/i.test(attrs)){
-            const wMatch = attrs.match(/\bwidth=["']?(\d+(?:\.\d+)?)/i);
-            const hMatch = attrs.match(/\bheight=["']?(\d+(?:\.\d+)?)/i);
-            if (wMatch && hMatch){
-              return `<svg ${attrs} viewBox="0 0 ${wMatch[1]} ${hMatch[1]}" preserveAspectRatio="xMidYMid meet">`;
+              return res;
             }
           }
-          return match;
-        });
 
-        // If on back face, reveal target occlusion box
-        if (isBack){
-          res = res.replace(/class=["']([^"']*\b(?:qshape|io-box)\b[^"']*)["']/gi, 'class="$1 io-revealed"');
-        }
-        return res;
-      }
-
-      // Universal Anki Template Compiler supporting conditionals, spaces, filters & cleanups
-      function compileAnkiTemplate(templateStr, fieldMap, defaultFront = '', cardOrd = 0, isBack = false){
-        if (!templateStr) return '';
-        let out = templateStr;
-
-        // Strip embedded script tags and error blocks from Anki templates (e.g. image occlusion)
-        out = out.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
-        out = out.replace(/<div id="err"[^>]*>[\s\S]*?<\/div>/gi, '');
-
-        // 1. Replace {{FrontSide}}
-        out = out.replace(/{{FrontSide}}/g, defaultFront);
-
-        // Helper to check if a field is populated (supports text or embedded media/images)
-        function isFieldPopulated(val){
-          if (val === undefined || val === null) return false;
-          const str = String(val).trim();
-          if (!str) return false;
-          if (/<img\b|<video\b|<audio\b|<iframe\b|<object\b/i.test(str)) return true;
-          return str.replace(/<[^>]+>/g, '').trim().length > 0;
-        }
-
-        // 2. Handle conditional blocks: {{#FieldName}}...{{/FieldName}}
-        let passes = 10;
-        while (passes-- > 0 && /{{#([^}]+)}}([\s\S]*?){{\/\1}}/g.test(out)){
-          out = out.replace(/{{#([^}]+)}}([\s\S]*?){{\/\1}}/g, (_, fieldName, inner) => {
-            const val = getFieldValue(fieldMap, fieldName);
-            return isFieldPopulated(val) ? inner : '';
+          // 2. Legacy / AnKing SVG Overlay Image Occlusion (strip duplicate IDs across faces)
+          res = res.replace(/\bid=["']image-occlusion-wrapper["']/gi, 'class="image-occlusion-wrapper"');
+          res = res.replace(/<button\b([^>]*?)\bid=["']toggle["']([^>]*)>/gi, '<button type="button"$1class="io-toggle-masks-btn"$2>');
+          res = res.replace(/<svg\b([^>]*?)>/gi, (match, attrs) => {
+            if (!/viewBox=/i.test(attrs)){
+              const wMatch = attrs.match(/\bwidth=["']?(\d+(?:\.\d+)?)/i);
+              const hMatch = attrs.match(/\bheight=["']?(\d+(?:\.\d+)?)/i);
+              if (wMatch && hMatch){
+                return `<svg ${attrs} viewBox="0 0 ${wMatch[1]} ${hMatch[1]}" preserveAspectRatio="xMidYMid meet">`;
+              }
+            }
+            return match;
           });
+
+          if (isBack){
+            res = res.replace(/class=["']([^"']*\b(?:qshape|io-box)\b[^"']*)["']/gi, 'class="$1 io-revealed"');
+          }
+          return res;
         }
 
-        // 3. Handle inverted conditional blocks: {{^FieldName}}...{{/FieldName}}
-        passes = 10;
-        while (passes-- > 0 && /{{\^([^}]+)}}([\s\S]*?){{\/\1}}/g.test(out)){
-          out = out.replace(/{{\^([^}]+)}}([\s\S]*?){{\/\1}}/g, (_, fieldName, inner) => {
-            const val = getFieldValue(fieldMap, fieldName);
-            return isFieldPopulated(val) ? '' : inner;
-          });
-        }
+        // Universal Anki Template Compiler supporting conditionals, spaces, chained filters & cleanups
+        function compileAnkiTemplate(templateStr, fieldMap, defaultFront = '', cardOrd = 0, isBack = false){
+          if (!templateStr) return '';
+          let out = templateStr;
 
-        // 4. Handle field replacements: {{FieldName}} and filter prefixes {{prefix:FieldName}}
-        out = out.replace(/{{([^}]+)}}/g, (_, rawToken) => {
-          const token = rawToken.trim();
-          if (!token) return '';
+          out = out.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+          out = out.replace(/<div id="err"[^>]*>[\s\S]*?<\/div>/gi, '');
 
-          // Cloze token: {{c1::...}} should not be treated as a field replacement
-          if (/^c\d+::/i.test(token)){
-            return `{{${rawToken}}}`;
+          // 1. Replace {{FrontSide}} safely (function avoids $$ -> $ mangling)
+          out = out.replace(/{{FrontSide}}/g, () => defaultFront);
+
+          function isFieldPopulated(val){
+            if (val === undefined || val === null) return false;
+            const str = String(val).trim();
+            if (!str) return false;
+            if (/<img\b|<video\b|<audio\b|<iframe\b|<object\b/i.test(str)) return true;
+            return str.replace(/<[^>]+>/g, '').trim().length > 0;
           }
 
-          const colonIdx = token.indexOf(':');
-          let filter = '';
-          let fn = token;
-          if (colonIdx !== -1){
-            filter = token.substring(0, colonIdx).trim().toLowerCase();
-            fn = token.substring(colonIdx + 1).trim();
+          // 2. Conditional blocks: {{#FieldName}}...{{/FieldName}}
+          let passes = 10;
+          while (passes-- > 0 && /{{#([^}]+)}}([\s\S]*?){{\/\1}}/g.test(out)){
+            out = out.replace(/{{#([^}]+)}}([\s\S]*?){{\/\1}}/g, (_, fieldName, inner) => {
+              const val = getFieldValue(fieldMap, fieldName);
+              return isFieldPopulated(val) ? inner : '';
+            });
           }
 
-          let val = getFieldValue(fieldMap, fn);
-          if (val === undefined || val === null){
-            // Special Anki variables
-            const low = fn.toLowerCase();
-            if (low === 'deck') return fieldMap.__deckName || '';
-            if (low === 'subdeck') return fieldMap.__deckName || '';
-            if (low === 'card') return fieldMap.__cardName || '';
-            if (low === 'type') return fieldMap.__typeName || '';
-            if (low === 'tags') return fieldMap.__tags || '';
-            // Unknown or unmapped field token -> remove cleanly rather than leaving raw {{...}}
-            return '';
+          // 3. Inverted conditional blocks: {{^FieldName}}...{{/FieldName}}
+          passes = 10;
+          while (passes-- > 0 && /{{\^([^}]+)}}([\s\S]*?){{\/\1}}/g.test(out)){
+            out = out.replace(/{{\^([^}]+)}}([\s\S]*?){{\/\1}}/g, (_, fieldName, inner) => {
+              const val = getFieldValue(fieldMap, fieldName);
+              return isFieldPopulated(val) ? '' : inner;
+            });
           }
 
-          if (filter === 'cloze'){
-            return processClozeText(val, cardOrd + 1, isBack);
-          } else if (filter === 'text'){
-            return val.replace(/<[^>]+>/g, '');
-          } else if (filter === 'hint'){
-            return val.trim() ? `<details class="anki-hint-details"><summary class="anki-hint-btn">Show Hint (${escapeHtml(fn)})</summary><div class="anki-hint-content">${val}</div></details>` : '';
-          }
+          // 4. Field replacements & chained filter prefixes ({{edit:cloze:Text}}, {{hint:Extra}}, {{type:Answer}})
+          out = out.replace(/{{([^}]+)}}/g, (_, rawToken) => {
+            const token = rawToken.trim();
+            if (!token) return '';
 
-          return val;
-        });
-
-        // 5. If output still has cloze tokens {{cN::...}}, process them per card ord
-        if (out.includes('{{c') && out.includes('::')){
-          out = processClozeText(out, cardOrd + 1, isBack);
-        }
-
-        // 6. Final pass: remove any stray unparsed {{...}} tags that are not cloze markers
-        out = out.replace(/{{(?![c\d]+::)[^}]+}}/g, '');
-
-        // 7. Image Occlusion (IO) Enhanced & Native Overlays
-        if (out.includes('qshape') || out.includes('ashape') || out.includes('image-occlusion') || out.includes('io-wrapper') || (fieldMap && (fieldMap['Occlusion'] || fieldMap['occlusion']))) {
-          out = renderImageOcclusionOverlay(out, cardOrd, isBack, fieldMap);
-        }
-
-        return out;
-      }
-
-      if (typeof onProgress === 'function') {
-        onProgress('fsrs', 95, currentLang === 'ar' ? 'معايرة خوارزمية FSRS-5…' : 'Calibrating FSRS-5 stability…');
-      }
-
-      const cards = [];
-      for (const cr of cardRows){
-        const note = notesById[cr.nid];
-        if (!note) continue;
-        const model = models[note.mid];
-
-        const fieldValues = note.flds.split('\x1f');
-        const fieldNames = model && model.flds ? model.flds.map(f => f.name) : ['Front', 'Back'];
-        const fieldMap = {};
-        fieldNames.forEach((name, i) => {
-          let val = fieldValues[i] || '';
-          // If a field is a bare image filename without <img> tags, auto-wrap it into <img>
-          if (/^[^<>\n\r\t]+\.(png|jpe?g|gif|webp|svg|bmp)$/i.test(val.trim())){
-            val = `<img src="${val.trim()}" class="clinical-diagram-img" alt="${escapeHtml(name)}" />`;
-          }
-          fieldMap[name] = val;
-          fieldMap[name.trim()] = val;
-        });
-
-        // Also preserve any extra fields present in note
-        fieldValues.forEach((val, i) => {
-          const fn = fieldNames[i] || `Field_${i + 1}`;
-          if (fieldMap[fn] === undefined){
-            let cleanVal = val || '';
-            if (/^[^<>\n\r\t]+\.(png|jpe?g|gif|webp|svg|bmp)$/i.test(cleanVal.trim())){
-              cleanVal = `<img src="${cleanVal.trim()}" class="clinical-diagram-img" alt="${escapeHtml(fn)}" />`;
+            if (/^c\d+::/i.test(token)){
+              return `{{${rawToken}}}`;
             }
-            fieldMap[fn] = cleanVal;
+
+            const lastColonIdx = token.lastIndexOf(':');
+            let filterChain = [];
+            let fn = token;
+            if (lastColonIdx !== -1){
+              filterChain = token.substring(0, lastColonIdx).trim().toLowerCase().split(':').map(s => s.trim()).filter(Boolean);
+              fn = token.substring(lastColonIdx + 1).trim();
+            }
+
+            let val = getFieldValue(fieldMap, fn);
+            if (val === undefined || val === null){
+              const low = fn.toLowerCase();
+              if (low === 'deck') return fieldMap.__deckName || '';
+              if (low === 'subdeck') return fieldMap.__deckName || '';
+              if (low === 'card') return fieldMap.__cardName || '';
+              if (low === 'type') return fieldMap.__typeName || '';
+              if (low === 'tags') return fieldMap.__tags || '';
+              return '';
+            }
+
+            let result = String(val);
+            if (filterChain.includes('cloze') || filterChain.includes('cloze-only')){
+              result = processClozeText(result, cardOrd + 1, isBack);
+            }
+            if (filterChain.includes('type')){
+              const plain = result.replace(/<[^>]+>/g, '').trim();
+              result = isBack
+                ? `<div class="cloze-blank" style="display:inline-block;margin:6px 0;">${escapeHtml(plain)}</div>`
+                : `<div style="display:inline-block;padding:4px 12px;border:1px dashed var(--line);border-radius:8px;color:var(--text-faint);font-size:0.84rem;margin:6px 0;">[Type Answer]</div>`;
+            }
+            if (filterChain.includes('text')){
+              result = result.replace(/<[^>]+>/g, '');
+            }
+            if (filterChain.includes('hint')){
+              result = result.trim()
+                ? `<details class="anki-hint-details"><summary class="anki-hint-btn">Show Hint (${escapeHtml(fn)})</summary><div class="anki-hint-content">${result}</div></details>`
+                : '';
+            }
+            return result;
+          });
+
+          // 5. Process any remaining cloze tokens per card ord
+          if (out.includes('{{c') && out.includes('::')){
+            out = processClozeText(out, cardOrd + 1, isBack);
           }
-        });
 
-        // Ensure positional fallbacks
-        if (!fieldMap['Front']) fieldMap['Front'] = fieldValues[0] || '';
-        if (!fieldMap['Back']) fieldMap['Back'] = fieldValues[1] || '';
+          // 6. Clean stray unparsed {{...}} tags that are not cloze markers
+          out = out.replace(/{{(?!c\d+::)[^}]+}}/g, '');
 
-        // Inject authentic deck and card metadata (never transient DOM text)
-        const cardDeckName = (cr.did && decksMap[String(cr.did)] && decksMap[String(cr.did)] !== 'Default')
-          ? decksMap[String(cr.did)]
-          : authenticCollectionDeckName;
-        fieldMap.__deckName = cardDeckName;
-        fieldMap.__cardName = model && model.tmpls && model.tmpls[cr.ord] ? model.tmpls[cr.ord].name : `Card ${cr.ord + 1}`;
-        fieldMap.__typeName = model ? model.name : 'Clinical Note';
-        fieldMap.__tags = note.tags || '';
-
-        const tmpl = model && model.tmpls ? (model.tmpls[cr.ord] || (model.tmpls.length === 1 ? model.tmpls[0] : null)) : null;
-
-        let frontHtml = '';
-        let backHtml = '';
-
-        if (tmpl && tmpl.qfmt){
-          frontHtml = compileAnkiTemplate(tmpl.qfmt, fieldMap, '', cr.ord, false);
-        } else {
-          frontHtml = fieldMap['Front'] || fieldValues[0] || '';
-          if (frontHtml.includes('{{c') && frontHtml.includes('::')){
-            frontHtml = processClozeText(frontHtml, cr.ord + 1, false);
+          // 7. Image Occlusion (IO) Enhanced & Native Overlays
+          if (out.includes('qshape') || out.includes('ashape') || out.includes('image-occlusion') || out.includes('io-wrapper') || (fieldMap && (fieldMap['Occlusion'] || fieldMap['occlusion']))) {
+            out = renderImageOcclusionOverlay(out, cardOrd, isBack, fieldMap);
           }
+
+          return out;
         }
 
-        if (tmpl && tmpl.afmt){
-          backHtml = compileAnkiTemplate(tmpl.afmt, fieldMap, frontHtml, cr.ord, true);
-        } else {
-          let backFieldVal = fieldMap['Back'] || fieldValues[1] || '';
-          let clozeBackText = (fieldMap['Text'] || fieldValues[0] || '');
-          if (clozeBackText.includes('{{c') && clozeBackText.includes('::')){
-            backHtml = `${processClozeText(clozeBackText, cr.ord + 1, true)}<hr id=answer>${backFieldVal}`;
+        if (typeof onProgress === 'function') {
+          onProgress('fsrs', 95, currentLang === 'ar' ? 'معايرة خوارزمية FSRS-5…' : 'Calibrating FSRS-5 stability…');
+        }
+
+        const isBareImageFilename = (val) => {
+          const trimmed = String(val || '').trim();
+          return /^[a-zA-Z0-9._\-%\u0600-\u06FF ]+\.(png|jpe?g|gif|webp|svg|bmp)$/i.test(trimmed) && !/[<>]/.test(trimmed);
+        };
+
+        for (const cr of cardRows){
+          const note = notesById[cr.nid];
+          if (!note) continue;
+          const model = models[note.mid];
+
+          const fieldValues = note.flds.split('\x1f');
+          const fieldNames = model && model.flds ? model.flds.map(f => f.name) : ['Front', 'Back'];
+          const fieldMap = {};
+          fieldNames.forEach((name, i) => {
+            let val = fieldValues[i] || '';
+            if (isBareImageFilename(val)){
+              val = `<img src="${escapeHtml(val.trim())}" class="clinical-diagram-img" alt="${escapeHtml(name)}" />`;
+            }
+            fieldMap[name] = val;
+            fieldMap[name.trim()] = val;
+          });
+
+          fieldValues.forEach((val, i) => {
+            const fn = fieldNames[i] || `Field_${i + 1}`;
+            if (fieldMap[fn] === undefined){
+              let cleanVal = val || '';
+              if (isBareImageFilename(cleanVal)){
+                cleanVal = `<img src="${escapeHtml(cleanVal.trim())}" class="clinical-diagram-img" alt="${escapeHtml(fn)}" />`;
+              }
+              fieldMap[fn] = cleanVal;
+            }
+          });
+
+          if (!fieldMap['Front']) fieldMap['Front'] = fieldValues[0] || '';
+          if (!fieldMap['Back']) fieldMap['Back'] = fieldValues[1] || '';
+
+          // Inject authentic deck and card metadata (never transient DOM text)
+          const cardDeckName = (cr.did && decksMap[String(cr.did)] && decksMap[String(cr.did)] !== 'Default')
+            ? decksMap[String(cr.did)]
+            : authenticCollectionDeckName;
+          fieldMap.__deckName = cardDeckName;
+          fieldMap.__cardName = model && model.tmpls && model.tmpls[cr.ord] ? model.tmpls[cr.ord].name : `Card ${cr.ord + 1}`;
+          fieldMap.__typeName = model ? model.name : 'Clinical Note';
+          fieldMap.__tags = note.tags || '';
+
+          const tmpl = model && model.tmpls ? (model.tmpls[cr.ord] || (model.tmpls.length === 1 ? model.tmpls[0] : null)) : null;
+
+          let frontHtml = '';
+          let backHtml = '';
+
+          if (tmpl && tmpl.qfmt){
+            frontHtml = compileAnkiTemplate(tmpl.qfmt, fieldMap, '', cr.ord, false);
           } else {
-            backHtml = `${frontHtml}<hr id=answer>${backFieldVal}`;
+            frontHtml = fieldMap['Front'] || fieldValues[0] || '';
+            if (frontHtml.includes('{{c') && frontHtml.includes('::')){
+              frontHtml = processClozeText(frontHtml, cr.ord + 1, false);
+            }
           }
-        }
 
-        // Comprehensive reference image assurance:
-        // Check for dedicated reference/diagram fields that may contain rich images
-        const refFieldKeys = ['PDF Reference', 'PDF_Reference', 'PDFReference', 'Reference', 'Reference Image', 'Lecture Reference', 'Slide Reference', 'Diagram', 'Image'];
-        let refContent = '';
-        let matchedRefKey = '';
-        for (const rk of refFieldKeys){
-          const foundVal = getFieldValue(fieldMap, rk);
-          if (foundVal && foundVal.trim().length > 0){
-            refContent = foundVal.trim();
-            matchedRefKey = rk;
-            break;
+          if (tmpl && tmpl.afmt){
+            backHtml = compileAnkiTemplate(tmpl.afmt, fieldMap, frontHtml, cr.ord, true);
+          } else {
+            let backFieldVal = fieldMap['Back'] || fieldValues[1] || '';
+            let clozeBackText = (fieldMap['Text'] || fieldValues[0] || '');
+            if (clozeBackText.includes('{{c') && clozeBackText.includes('::')){
+              backHtml = `${processClozeText(clozeBackText, cr.ord + 1, true)}<hr id=answer>${backFieldVal}`;
+            } else {
+              backHtml = `${frontHtml}<hr id=answer>${backFieldVal}`;
+            }
           }
+
+          // Comprehensive reference image assurance:
+          const refFieldKeys = ['PDF Reference', 'PDF_Reference', 'PDFReference', 'Reference', 'Reference Image', 'Lecture Reference', 'Slide Reference', 'Diagram', 'Image'];
+          let refContent = '';
+          let matchedRefKey = '';
+          for (const rk of refFieldKeys){
+            const foundVal = getFieldValue(fieldMap, rk);
+            if (foundVal && foundVal.trim().length > 0){
+              refContent = foundVal.trim();
+              matchedRefKey = rk;
+              break;
+            }
+          }
+
+          // Avoid duplicating reference attachment if card template already renders this field
+          const templateMentionsRef = tmpl && tmpl.afmt && matchedRefKey && (
+            tmpl.afmt.includes(`{{${matchedRefKey}}}`) ||
+            tmpl.afmt.includes(`{{#${matchedRefKey}}}`) ||
+            tmpl.afmt.includes(`:${matchedRefKey}}}`)
+          );
+
+          if (refContent && !templateMentionsRef && !backHtml.includes(refContent) && !frontHtml.includes(refContent)){
+            backHtml += `<div class="anki-reference-attachment" style="margin-top:16px; padding-top:12px; border-top:1px dashed var(--line-soft); text-align:center;">${refContent}</div>`;
+          }
+
+          const resolvedFront = rewriteMedia(frontHtml);
+          const resolvedBack = rewriteMedia(backHtml);
+
+          cards.push({
+            id: `card-${cr.id}`,
+            originalId: `card-${cr.id}`,
+            noteId: String(cr.nid),
+            ord: Number(cr.ord),
+            cardType: tmpl && tmpl.name ? tmpl.name : (cr.ord === 0 ? 'Card 1 (Forward)' : `Card ${cr.ord + 1}`),
+            front: resolvedFront,
+            back: resolvedBack,
+            stability: 0,
+            difficulty: 0,
+            reps: 0,
+            lapses: 0,
+            due: 0,
+            lastReview: 0
+          });
         }
-
-        // Avoid duplicating reference attachment if card template already renders this field
-        const templateMentionsRef = tmpl && tmpl.afmt && matchedRefKey && (
-          tmpl.afmt.includes(`{{${matchedRefKey}}}`) ||
-          tmpl.afmt.includes(`{{#${matchedRefKey}}}`) ||
-          tmpl.afmt.includes(`:${matchedRefKey}}}`)
-        );
-
-        // If card back does not already include the reference content and template doesn't explicitly render it
-        if (refContent && !templateMentionsRef && !backHtml.includes(refContent) && !frontHtml.includes(refContent)){
-          backHtml += `<div class="anki-reference-attachment" style="margin-top:16px; padding-top:12px; border-top:1px dashed var(--line-soft); text-align:center;">${refContent}</div>`;
-        }
-
-        // Apply media rewriting
-        const resolvedFront = rewriteMedia(frontHtml);
-        const resolvedBack = rewriteMedia(backHtml);
-
-        cards.push({
-          id: `card-${cr.id}`,
-          originalId: `card-${cr.id}`,
-          noteId: String(cr.nid),
-          ord: Number(cr.ord),
-          cardType: tmpl && tmpl.name ? tmpl.name : (cr.ord === 0 ? 'Card 1 (Forward)' : `Card ${cr.ord + 1}`),
-          front: resolvedFront,
-          back: resolvedBack,
-          stability: 0,
-          difficulty: 0,
-          reps: 0,
-          lapses: 0,
-          due: 0,
-          lastReview: 0
-        });
+      } finally {
+        try { db.close(); } catch(_){}
       }
 
-      db.close();
       if (!cards.length) throw new Error('NO_CARDS');
       return { cards, mediaBlobMap };
     }
@@ -5274,7 +5845,8 @@
     async function loadApkgFile(file){
       if (!file) return;
       const deckBaseName = file.name.replace(/\.(apkg|zip)$/i, '');
-      const vaultDeckId = 'local-' + deckBaseName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const slug = deckBaseName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'deck';
+      const vaultDeckId = `local-${slug}-${shortHash(file.name + ':' + file.size)}`;
       resetDeckState();
       currentActiveDeckId = vaultDeckId;
       showClinicalDeckLoader(deckBaseName);
@@ -5296,9 +5868,8 @@
         sessionStats = { again: 0, hard: 0, good: 0, easy: 0, startTime: Date.now() };
 
         deckTitle.textContent = deckBaseName;
-        deckSub.textContent = `${cards.length} cards · ${Object.keys(mediaBlobMap).length} media diagrams extracted`;
+        deckSub.textContent = `${cards.length} cards · ${Object.keys(mediaBlobMap).length} media diagrams extracted · Local Device Only`;
 
-        // Save to IndexedDB vault
         await saveDeckToVault(vaultDeckId, { title: deckBaseName, fileName: file.name }, cards, mediaBlobMap);
         offlineBadge.style.display = 'inline-flex';
 
@@ -5310,9 +5881,13 @@
       } catch(err){
         hideClinicalDeckLoader();
         console.error('Failed to parse local .apkg:', err);
-        alert('Failed to parse .apkg file: ' + (err.message || 'Invalid format'));
+        showToastNotice(currentLang === 'ar'
+          ? `فشل قراءة الملف المحلي: ${err.message || 'تنسيق غير مدعوم'}`
+          : `Failed to parse .apkg file: ${err.message || 'Invalid format'}`);
+        resetDeckState();
+        currentActiveDeckId = 'demo';
         deckTitle.textContent = 'High-Yield Clinical Physiology & Pharmacology';
-        deckSub.textContent = 'Loaded Clinical Demo Deck';
+        deckSub.textContent = `${HIGH_YIELD_DEMO_DECK.length} Sample FSRS-5 Vignettes · Loaded Fallback Deck`;
         allDeckCards = HIGH_YIELD_DEMO_DECK.map(c => ({ ...c }));
         deckCards = buildStudyQueue(allDeckCards, { isCramMode, dailyNewLimit });
         renderCard();
@@ -5322,9 +5897,11 @@
     /* =========================================================================
        17. INITIALIZATION & DATA INGESTION
        ========================================================================= */
-    const SUPABASE_URL = 'https://vnkrrolvmcdvdmyphfxo.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlnZm9vZXR6b3J6aGh2cGFrZ3FhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg5ODg2NTksImV4cCI6MjEwNDU2NDY1OX0.1XLeeRi4KFJptk73JKx_vs0FlO5EXM17KIyFSaKWLCA';
-    const supabase = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    const SUPABASE_URL = (typeof MBI_SUPABASE !== 'undefined' && MBI_SUPABASE.SUPABASE_URL) ? MBI_SUPABASE.SUPABASE_URL : 'https://vnkrrolvmcdvdmyphfxo.supabase.co';
+    const SUPABASE_ANON_KEY = (typeof MBI_SUPABASE !== 'undefined' && MBI_SUPABASE.SUPABASE_ANON_KEY) ? MBI_SUPABASE.SUPABASE_ANON_KEY : 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZua3Jyb2x2bWNkdmRteXBoZnhvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NzI5MDMsImV4cCI6MjExMTQ0ODkwM30.gq77Z-OIJOqGdNT4ncwmfJudnH3bCMjjlUGi8NslKrk';
+    const supabase = (typeof MBI_SUPABASE !== 'undefined' && typeof MBI_SUPABASE.getSupabaseClient === 'function')
+      ? MBI_SUPABASE.getSupabaseClient()
+      : (window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null);
 
     function getParam(name){
       return new URLSearchParams(window.location.search).get(name);
@@ -5399,6 +5976,10 @@
             const file = files[0];
             if (file.name.match(/\.(apkg|zip)$/i)){
               loadApkgFile(file);
+            } else {
+              showToastNotice(currentLang === 'ar'
+                ? 'نوع ملف غير مدعوم — يُرجى استخدام ملفات .apkg أو .zip'
+                : 'Unsupported file type — please drop an .apkg or .zip deck file');
             }
           }
         });
@@ -5414,14 +5995,15 @@
         resetDeckState();
         currentActiveDeckId = 'demo';
         hideClinicalDeckLoader();
-        deckTitle.textContent = 'High-Yield Clinical Physiology & Pharmacology';
-        deckSub.textContent = '5 Sample FSRS-5 Vignettes · High-Yield Clinical Benchmark';
         let demoCards = HIGH_YIELD_DEMO_DECK.map(c => ({ ...c }));
+        deckTitle.textContent = 'High-Yield Clinical Physiology & Pharmacology';
+        deckSub.textContent = `${demoCards.length} Sample FSRS-5 Vignettes · High-Yield Clinical Benchmark`;
         try {
           const db = await openVault();
           const tx = db.transaction('cards', 'readonly');
+          const range = typeof IDBKeyRange !== 'undefined' ? IDBKeyRange.bound('demo:::', 'demo:::\uffff') : null;
           const allStored = await new Promise(res => {
-            const req = tx.objectStore('cards').getAll();
+            const req = range ? tx.objectStore('cards').getAll(range) : tx.objectStore('cards').getAll();
             req.onsuccess = () => res(req.result || []);
             req.onerror = () => res([]);
           });
@@ -5445,6 +6027,7 @@
       let targetUrl = deckUrl;
       let targetTitle = deckTitleParam || 'Clinical Deck';
       let targetFileName = (deckTitleParam ? deckTitleParam.replace(/\.(apkg|zip)$/i, '') : 'deck') + '.apkg';
+      let cloudFetchError = null;
 
       if (!targetUrl && materialId && supabase){
         try {
@@ -5453,12 +6036,17 @@
             .select('id, title, url, file_name, type')
             .eq('id', materialId)
             .single();
-          if (!error && material && material.url){
+          if (error){
+            cloudFetchError = error;
+          } else if (material && material.type && material.type !== 'flashcards'){
+            cloudFetchError = new Error('Requested material is not an Anki flashcard deck.');
+          } else if (material && material.url){
             targetUrl = material.url;
             if (material.title) targetTitle = material.title;
             if (material.file_name) targetFileName = material.file_name;
           }
         } catch(e){
+          cloudFetchError = e;
           console.warn('Supabase material query skipped:', e);
         }
       }
@@ -5469,26 +6057,39 @@
       // Check Offline IndexedDB Cache First (instant 0ms load)
       const cached = await loadDeckFromVault(vaultKey);
       const hasCorruptedTags = cached && cached.cards && cached.cards.some(c => (c.front && c.front.includes('{{')) || (c.back && c.back.includes('{{')));
-      const isDummyWarning = cached && cached.cards && cached.cards.some(c => 
-        (c.front && c.front.includes('Please update to the latest Anki version')) || 
+      const isDummyWarning = cached && cached.cards && cached.cards.some(c =>
+        (c.front && c.front.includes('Please update to the latest Anki version')) ||
         (c.back && c.back.includes('Please update to the latest Anki version'))
       );
-      // Check for unresolved local image references from legacy buggy parses (e.g. src="Screenshot_...jpg")
       const hasUnresolvedImages = cached && cached.cards && cached.cards.some(c => {
         const full = (c.front || '') + (c.back || '');
         return /<img\b[^>]*?\bsrc=["'](?!data:|http|https|blob:)[^"']+["']/i.test(full);
       });
-      // Check if cache was generated by old schema parser where Memo+ lost PDF Reference
-      const hasStaleEmptyImages = cached && cached.cards && cached.cards.length > 50 && !cached.cards.some(c => ((c.front || '') + (c.back || '')).includes('<img'));
+      // Only flag empty media cache when the parsed deck actually had packaged media assets
+      const hasStaleEmptyImages = Boolean(
+        cached && cached.meta && (cached.meta.mediaCount || 0) > 0 && cached.cards && cached.cards.length > 0 &&
+        !cached.cards.some(c => ((c.front || '') + (c.back || '')).includes('<img') || ((c.front || '') + (c.back || '')).includes('<audio'))
+      );
       const deckExpectsImages = cached && cached.cards && cached.cards.some(c => ((c.front || '') + (c.back || '')).includes('<img'));
       const hasMissingMediaBlobs = deckExpectsImages && inMemoryMediaCache.size === 0 && Boolean(targetUrl);
       const isLegacyUnscopedVersion = cached && cached.meta && (!cached.meta.version || cached.meta.version < 5) && Boolean(targetUrl);
-      const hasUnrenderedIoCanvas = cached && cached.cards && cached.cards.some(c => 
-        (c.front && c.front.includes('image-occlusion-canvas')) || 
+      const hasUnrenderedIoCanvas = cached && cached.cards && cached.cards.some(c =>
+        (c.front && c.front.includes('image-occlusion-canvas')) ||
         (c.back && c.back.includes('image-occlusion-canvas'))
       );
+      const hasChangedUrl = Boolean(targetUrl && cached && cached.meta && cached.meta.url && cached.meta.url !== targetUrl);
+      const isOnline = typeof navigator === 'undefined' || navigator.onLine !== false;
+      const isCloudCacheValid = Boolean(
+        cached && cached.cards && cached.cards.length &&
+        !hasCorruptedTags && !isDummyWarning && !hasUnresolvedImages &&
+        !hasStaleEmptyImages && !hasMissingMediaBlobs && !isLegacyUnscopedVersion &&
+        !hasUnrenderedIoCanvas && !hasChangedUrl
+      );
+      const shouldServeOfflineFallback = Boolean(
+        cached && cached.cards && cached.cards.length && (!isOnline || cloudFetchError || !targetUrl)
+      );
 
-      if (cached && cached.cards && cached.cards.length && !hasCorruptedTags && !isDummyWarning && !hasUnresolvedImages && !hasStaleEmptyImages && !hasMissingMediaBlobs && !isLegacyUnscopedVersion && !hasUnrenderedIoCanvas){
+      if (isCloudCacheValid || shouldServeOfflineFallback){
         hideClinicalDeckLoader();
         deckTitle.textContent = deckTitleParam || cached.meta.title || targetTitle || 'Clinical Flashcards';
         deckSub.textContent = `${cached.cards.length} cards · Offline Synaptic Vault`;
@@ -5511,7 +6112,11 @@
 
           let arrayBuffer;
           const resp = await fetch(targetUrl);
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}: Could not download deck file from cloud storage.`);
+          if (!resp.ok) {
+            const httpErr = new Error(`HTTP ${resp.status}: Could not download deck file from cloud storage.`);
+            httpErr.status = resp.status;
+            throw httpErr;
+          }
 
           const contentLength = resp.headers.get('content-length');
           const totalBytes = contentLength ? parseInt(contentLength, 10) : 0;
@@ -5580,7 +6185,10 @@
                 difficulty: c.difficulty || 0,
                 due: c.due || 0,
                 lapses: c.lapses || 0,
-                lastReview: c.lastReview || 0
+                lastReview: c.lastReview || 0,
+                buriedUntil: c.buriedUntil || 0,
+                inLearning: !!c.inLearning,
+                learningStep: c.learningStep || 0
               });
             });
             cards.forEach(c => {
@@ -5609,24 +6217,64 @@
         } catch(err){
           hideClinicalDeckLoader();
           console.error('Error loading cloud deck:', err);
+          if (cached && cached.cards && cached.cards.length > 0){
+            deckTitle.textContent = deckTitleParam || cached.meta.title || targetTitle;
+            deckSub.textContent = `${cached.cards.length} cards · Offline Vault Fallback`;
+            offlineBadge.style.display = 'inline-flex';
+            allDeckCards = cached.cards;
+            deckCards = buildStudyQueue(allDeckCards, { isCramMode, dailyNewLimit });
+            renderCard();
+            checkResumeBookmark();
+            return;
+          }
+          const cls = (typeof MBI_SUPABASE !== 'undefined' && typeof MBI_SUPABASE.classifySupabaseError === 'function')
+            ? MBI_SUPABASE.classifySupabaseError(err, currentLang)
+            : null;
+          const displayErr = (cls && cls.message) || err.message || 'The flashcard package could not be downloaded or parsed.';
           frontContent.innerHTML = `
             <div style="text-align:center; padding:32px 16px;">
               <div style="font-size:2.8rem; margin-bottom:12px;">⚠️</div>
-              <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:8px; color:var(--text);">Unable to Download Cloud Deck</h3>
+              <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:8px; color:var(--text);">${currentLang === 'ar' ? 'تعذر تحميل الحزمة السحابية' : 'Unable to Download Cloud Deck'}</h3>
               <p style="font-size:0.84rem; color:var(--text-dim); max-width:440px; margin:0 auto 20px; line-height:1.45;">
-                ${escapeHtml(err.message || 'The flashcard package could not be downloaded or parsed.')}
+                ${escapeHtml(displayErr)}
               </p>
               <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-                <button type="button" class="primary-btn" onclick="window.location.reload()">Retry Download</button>
-                <button type="button" class="secondary-btn" onclick="document.getElementById('localApkgInput').click()">Open Local .apkg File</button>
-                <button type="button" class="secondary-btn" onclick="window.location.search='?deck=demo'">Load Demo Deck</button>
+                <button type="button" class="primary-btn" onclick="window.location.reload()">${currentLang === 'ar' ? 'إعادة المحاولة' : 'Retry Download'}</button>
+                <button type="button" class="secondary-btn" onclick="document.getElementById('localApkgInput').click()">${currentLang === 'ar' ? 'فتح ملف .apkg محلي' : 'Open Local .apkg File'}</button>
+                <button type="button" class="secondary-btn" onclick="window.location.search='?deck=demo'">${currentLang === 'ar' ? 'تجربة الكروت التجريبية' : 'Load Demo Deck'}</button>
               </div>
             </div>
           `;
           backContent.innerHTML = '';
           deckTitle.textContent = targetTitle;
-          deckSub.textContent = 'Network or parsing error';
+          deckSub.textContent = cls && cls.kind === 'quota_exceeded' ? 'Cloud storage quota exceeded (HTTP 402)' : 'Network or parsing error';
         }
+      } else if (cloudFetchError){
+        hideClinicalDeckLoader();
+        const cls = (typeof MBI_SUPABASE !== 'undefined' && typeof MBI_SUPABASE.classifySupabaseError === 'function')
+          ? MBI_SUPABASE.classifySupabaseError(cloudFetchError, currentLang)
+          : null;
+        deckTitle.textContent = targetTitle || deckTitleParam || 'Flashcard Deck';
+        deckSub.textContent = cls && cls.kind === 'quota_exceeded'
+          ? (currentLang === 'ar' ? 'توقف مؤقت بسبب حد التخزين (402)' : 'Cloud service quota exceeded (HTTP 402)')
+          : (currentLang === 'ar' ? 'تعذر الاتصال بقاعدة البيانات' : 'Database connection error');
+        frontContent.innerHTML = `
+          <div style="text-align:center; padding:36px 18px;">
+            <div style="font-size:2.8rem; margin-bottom:12px;">⚠️</div>
+            <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:8px; color:var(--text);">
+              ${escapeHtml(targetTitle || deckTitleParam || 'Cloud Service Unavailable')}
+            </h3>
+            <p style="font-size:0.86rem; color:var(--text-dim); max-width:460px; margin:0 auto 20px; line-height:1.5;">
+              ${escapeHtml((cls && cls.message) || cloudFetchError.message || 'Could not reach cloud repository.')}
+            </p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="primary-btn" onclick="window.location.reload()">${currentLang === 'ar' ? 'إعادة المحاولة' : 'Retry'}</button>
+              <button type="button" class="secondary-btn" onclick="window.location.href='index.html'">${currentLang === 'ar' ? '← العودة للمنهج' : '← Back to Curriculum'}</button>
+              <button type="button" class="secondary-btn" onclick="window.location.href='flash.html?deck=demo'">${currentLang === 'ar' ? 'تجربة الكروت التجريبية' : 'Try Demo Deck'}</button>
+            </div>
+          </div>
+        `;
+        backContent.innerHTML = '';
       } else {
         // Explicit Error State when requested deck has no cloud file
         hideClinicalDeckLoader();
@@ -5639,18 +6287,18 @@
               ${escapeHtml(targetTitle || deckTitleParam || 'Deck Not Available')}
             </h3>
             <p style="font-size:0.86rem; color:var(--text-dim); max-width:460px; margin:0 auto 20px; line-height:1.5;">
-              ${currentLang === 'ar' 
-                ? 'لم يتم رفع حزمة الكروت (.apkg) لهذه المحاضرة إلى السحابة بعد. يمكنك فتح الملف يدويًا من جهازك إذا كان بحوزتك.' 
+              ${currentLang === 'ar'
+                ? 'لم يتم رفع حزمة الكروت (.apkg) لهذه المحاضرة إلى السحابة بعد. يمكنك فتح الملف يدويًا من جهازك إذا كان بحوزتك.'
                 : 'The Anki flashcard package (.apkg) for this lecture has not been uploaded to the cloud repository yet. You can open a local file or explore the sample clinical deck.'}
             </p>
             <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
               <button type="button" class="primary-btn" onclick="document.getElementById('localApkgInput').click()">
                 ${currentLang === 'ar' ? '📂 فتح ملف .apkg من الجهاز' : '📂 Open Local .apkg File'}
               </button>
-              <button type="button" class="secondary-btn" onclick="window.location.href='/'">
+              <button type="button" class="secondary-btn" onclick="window.location.href='index.html'">
                 ${currentLang === 'ar' ? '← العودة للمنهج' : '← Back to Curriculum'}
               </button>
-              <button type="button" class="secondary-btn" onclick="window.location.href='/flash.html?deck=demo'">
+              <button type="button" class="secondary-btn" onclick="window.location.href='flash.html?deck=demo'">
                 ${currentLang === 'ar' ? 'تجربة الكروت التجريبية' : 'Try Demo Deck'}
               </button>
             </div>
@@ -5667,7 +6315,7 @@
         if (document.referrer && document.referrer.includes(window.location.hostname)){
           window.history.back();
         } else {
-          window.location.href = '/';
+          window.location.href = 'index.html';
         }
       });
     }

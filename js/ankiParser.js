@@ -85,8 +85,8 @@
     out = out.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
     out = out.replace(/<div id="err"[^>]*>[\s\S]*?<\/div>/gi, '');
 
-    // 1. Replace {{FrontSide}}
-    out = out.replace(/{{FrontSide}}/g, defaultFront);
+    // 1. Replace {{FrontSide}} safely via function replacer so $$ math delimiters aren't collapsed
+    out = out.replace(/{{FrontSide}}/g, () => defaultFront);
 
     // 2. Resolve positive conditionals {{#Field}}...{{/Field}} (handles nested blocks)
     let passes = 10;
@@ -106,24 +106,39 @@
       });
     }
 
-    // 4. Resolve cloze filters and field tags: {{cloze:Field}} and {{Field}}
-    out = out.replace(/{{(?:cloze:)?([^}]+)}}/g, (match, fieldName) => {
-      let rawName = fieldName.trim();
-      let isClozeFilter = false;
-      if (rawName.startsWith('cloze:')) {
-        isClozeFilter = true;
-        rawName = rawName.substring(6).trim();
+    // 4. Resolve chained Anki filters (e.g., {{edit:cloze:Text}}, {{hint:Extra}}, {{type:Answer}})
+    out = out.replace(/{{([^}]+)}}/g, (match, rawToken) => {
+      const token = rawToken.trim();
+      if (!token || /^c\d+::/i.test(token)) return match;
+
+      const knownFilters = new Set(['cloze', 'cloze-only', 'edit', 'hint', 'type', 'text', 'kanji', 'kana', 'furigana', 'tts']);
+      const parts = token.split(':');
+      const appliedFilters = [];
+      while (parts.length > 1 && knownFilters.has(parts[0].trim().toLowerCase())) {
+        appliedFilters.push(parts.shift().trim().toLowerCase());
+      }
+      const fieldName = parts.join(':').trim();
+      if (fieldName === 'FrontSide') return defaultFront;
+
+      const val = getFieldValue(fieldMap, fieldName);
+      if (val === undefined || val === null) return '';
+
+      if (appliedFilters.includes('type') && !isBack) {
+        return '<div class="anki-type-prompt" style="margin:8px 0;padding:8px 12px;border:1px dashed var(--line);border-radius:8px;color:var(--text-faint);font-size:0.85em;">[Type Answer — Flip to Reveal]</div>';
       }
 
-      if (rawName === 'FrontSide') return defaultFront;
-
-      const val = getFieldValue(fieldMap, rawName);
-      if (val === undefined) return '';
-
-      if (isClozeFilter || /{{c\d+::/i.test(String(val))) {
-        return processClozeText(String(val), cardOrd + 1, isBack);
+      let rendered = String(val);
+      const isClozeFilter = appliedFilters.includes('cloze') || appliedFilters.includes('cloze-only');
+      if (isClozeFilter || /{{c\d+::/i.test(rendered)) {
+        rendered = processClozeText(rendered, cardOrd + 1, isBack);
       }
-      return String(val);
+      if (appliedFilters.includes('text')) {
+        rendered = rendered.replace(/<[^>]+>/g, '');
+      }
+      if (appliedFilters.includes('hint') && !isBack && rendered.trim()) {
+        return `<details class="anki-hint-details"><summary class="anki-hint-btn">Show ${escapeHtml(fieldName)}</summary><div class="anki-hint-content">${rendered}</div></details>`;
+      }
+      return rendered;
     });
 
     // 5. Image Occlusion (IO) Enhanced & Native Overlays
@@ -267,20 +282,46 @@
         let idx = 0;
         let entryNum = 0;
         while (idx < buf.length) {
-          // Look for length-delimited string fields
           const tag = buf[idx++];
-          if ((tag & 7) === 2) {
-            let len = buf[idx++];
-            if (len & 0x80) {
-              len = (len & 0x7F) | ((buf[idx++] & 0x7F) << 7);
+          const wireType = tag & 7;
+          if (wireType === 2) {
+            let len = 0;
+            let shift = 0;
+            while (idx < buf.length && shift < 35) {
+              const b = buf[idx++];
+              len += (b & 0x7F) * Math.pow(2, shift);
+              if ((b & 0x80) === 0) break;
+              shift += 7;
             }
-            if (idx + len <= buf.length) {
-              const str = new TextDecoder('utf-8').decode(buf.subarray(idx, idx + len));
-              if (str && /\.(?:png|jpg|jpeg|gif|svg|webp|mp3|ogg|wav|m4a)$/i.test(str)) {
-                mediaMap[String(entryNum++)] = str;
+            if (len < 0 || idx + len > buf.length) break;
+            const sub = buf.subarray(idx, idx + len);
+            idx += len;
+            // Extract nested filename string (field 1 wireType 2) or flat string
+            let str = '';
+            if (sub.length > 2 && (sub[0] & 7) === 2) {
+              let sLen = 0;
+              let sIdx = 1;
+              let sShift = 0;
+              while (sIdx < sub.length && sShift < 35) {
+                const sb = sub[sIdx++];
+                sLen += (sb & 0x7F) * Math.pow(2, sShift);
+                if ((sb & 0x80) === 0) break;
+                sShift += 7;
               }
-              idx += len;
+              if (sLen >= 0 && sIdx + sLen <= sub.length) {
+                str = new TextDecoder('utf-8').decode(sub.subarray(sIdx, sIdx + sLen));
+              }
+            } else {
+              str = new TextDecoder('utf-8').decode(sub);
             }
+            if (str) {
+              mediaMap[String(entryNum)] = str;
+            }
+            entryNum++;
+          } else if (wireType === 0) {
+            while (idx < buf.length && (buf[idx++] & 0x80) !== 0) {}
+          } else {
+            break;
           }
         }
       } catch (e) {}

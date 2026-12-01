@@ -3,7 +3,7 @@
    Strategy: Stale-While-Revalidate with Precache for 100% Offline Clinical Studying
    ============================================================================= */
 
-const CACHE_NAME = 'medicinebank-v3.3';
+const CACHE_NAME = 'medicinebank-v3.4';
 
 const PRECACHE_ASSETS = [
   './',
@@ -24,12 +24,26 @@ const PRECACHE_ASSETS = [
   './IMG_3083.png'
 ];
 
+const RUNTIME_VENDOR_URLS = [
+  'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.2/jszip.min.js',
+  'https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js',
+  'https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.wasm',
+  'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css',
+  'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js',
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'
+];
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(PRECACHE_ASSETS).catch((err) => {
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cache.addAll(PRECACHE_ASSETS).catch((err) => {
         console.warn('Precache partial fallback:', err);
       });
+      await Promise.allSettled(
+        RUNTIME_VENDOR_URLS.map((url) =>
+          fetch(url, { mode: 'cors' }).then((res) => (res && res.ok ? cache.put(url, res) : null)).catch(() => null)
+        )
+      );
     }).then(() => self.skipWaiting())
   );
 });
@@ -57,19 +71,43 @@ self.addEventListener('fetch', (event) => {
   // Bypass chrome-extension and non-http(s) requests
   if (!url.protocol.startsWith('http')) return;
 
-  // Stale-While-Revalidate for app assets and vendor CDNs
+  // NEVER cache Supabase REST API or Storage endpoints — cloud curriculum data must always be live
+  if (url.hostname.endsWith('.supabase.co') || url.hostname.endsWith('.supabase.in')) {
+    return;
+  }
+
+  // Network-first for HTML pages and navigations so deployments take effect immediately
+  const isHtmlNav = req.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html');
+  if (isHtmlNav) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        try {
+          const networkResponse = await fetch(req);
+          if (networkResponse && networkResponse.ok) {
+            cache.put(req, networkResponse.clone());
+          }
+          return networkResponse;
+        } catch (err) {
+          const cachedResponse = await cache.match(req);
+          if (cachedResponse) return cachedResponse;
+          throw err;
+        }
+      })
+    );
+    return;
+  }
+
+  // Stale-While-Revalidate for static app assets and vendor CDNs
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cachedResponse = await cache.match(req);
 
       const fetchPromise = fetch(req).then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
+        if (networkResponse && networkResponse.ok && (networkResponse.type === 'basic' || networkResponse.type === 'cors')) {
           cache.put(req, networkResponse.clone());
         }
         return networkResponse;
-      }).catch((err) => {
-        return cachedResponse;
-      });
+      }).catch(() => cachedResponse);
 
       return cachedResponse || fetchPromise;
     })
