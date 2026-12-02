@@ -3319,17 +3319,34 @@
           <div style="display:flex; align-items:center; gap:8px;">
             <label for="adminNewModIconSelect" style="font-size:0.75rem; font-weight:700; color:var(--text-dim);" data-en="Icon:" data-ar="الأيقونة:">Icon:</label>
             <select id="adminNewModIconSelect" class="admin-select">
-              <option value="🫀">🫀 Cardiovascular (CVS)</option>
-              <option value="🫁">🫁 Respiratory (RES)</option>
-              <option value="🧠">🧠 Central Nervous (CNS)</option>
-              <option value="🍽️">🍽️ Gastrointestinal (GIT)</option>
-              <option value="🩺">🩺 Renal &amp; Urinary (REN)</option>
-              <option value="🦴">🦴 Musculoskeletal (MSK)</option>
-              <option value="🩸">🩸 Hematology (HEM)</option>
+              <option value="🫀">🫀 Cardiovascular System (CVS)</option>
+              <option value="🫁">🫁 Respiratory System (RES)</option>
+              <option value="🧠">🧠 Central Nervous System (CNS)</option>
+              <option value="🍽️">🍽️ Gastrointestinal System (GIT)</option>
+              <option value="🫘">🫘 Renal &amp; Urinary System (REN)</option>
+              <option value="🦴">🦴 Musculoskeletal System (MSK)</option>
+              <option value="🦋">🦋 Endocrine &amp; Reproductive (END/REP)</option>
+              <option value="🩸">🩸 Hematology &amp; Immunology (HEM)</option>
               <option value="🧬">🧬 Genetics / Foundation (FND)</option>
-              <option value="💊">💊 Pharmacology / Endocrine</option>
-              <option value="🔬">🔬 Pathology / Lab</option>
-              <option value="📚">📚 General Clinical</option>
+              <option value="🧪">🧪 BMS</option>
+              <option value="🩺">🩺 Internal Medicine / Medicine 2 (MED / MED2)</option>
+              <option value="🏥">🏥 General Surgery (SURG)</option>
+              <option value="👶">👶 Pediatrics (PED)</option>
+              <option value="🤰">🤰 Obstetrics &amp; Gynecology (OBS / OBGYN)</option>
+              <option value="👁️">👁️ Ophthalmology (OPHTH)</option>
+              <option value="👂">👂 ENT / Otorhinolaryngology (ENT)</option>
+              <option value="⚖️">⚖️ Forensic &amp; Toxicology (FOR)</option>
+              <option value="🌍">🌍 Community Medicine (COMM)</option>
+              <option value="🧴">🧴 Dermatology &amp; Andrology (DERM)</option>
+              <option value="🧩">🧩 Psychiatry (PSYCH)</option>
+              <option value="🔬">🔬 Pathology / Clinical Lab (CPATH)</option>
+              <option value="🦿">🦿 Orthopedics (ORTHO)</option>
+              <option value="💧">💧 Urology (URO)</option>
+              <option value="☢️">☢️ Radiology (RAD)</option>
+              <option value="💊">💊 Pharmacology / Therapeutics</option>
+              <option value="🦠">🦠 Microbiology / Infectious Diseases</option>
+              <option value="🚑">🚑 Emergency &amp; Critical Care</option>
+              <option value="📚">📚 General Clinical (GENERAL)</option>
             </select>
           </div>
           <button type="button" class="modal-btn primary" id="adminCreateModuleSubmitBtn" style="padding:7px 18px;">
@@ -7775,7 +7792,16 @@
     'OBS': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/></svg>',
     'PED': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="M9 9h.01M15 9h.01M10 13a3 3 0 0 0 4 0M7 20l5-3 5 3"/></svg>',
     'FOR': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
-    'COMM': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 14h2a3 3 0 0 1 3 3v3"/></svg>'
+    'COMM': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 14h2a3 3 0 0 1 3 3v3"/></svg>',
+    'SURG': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 3.5l6 6-11 11H3.5v-6l11-11z"/><path d="M11 7l6 6"/></svg>',
+    'OPHTH': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>',
+    'ENT': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg>',
+    'DERM': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 10h8M8 14h8"/></svg>',
+    'PSYCH': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a7 7 0 0 0-7 7c0 3 2 5 3 7v4h8v-4c1-2 3-4 3-7a7 7 0 0 0-7-7z"/></svg>',
+    'CPATH': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18h12M10 4h4l-1 8h-2l-1-8z"/><circle cx="12" cy="15" r="2"/></svg>',
+    'ORTHO': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><path d="M12 8v8M9 12h6M8 20l4-4 4 4"/></svg>',
+    'URO': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+    'RAD': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2"/></svg>'
   };
   MODULE_ICON_MAP['MED2'] = MODULE_ICON_MAP['MED'];
   MODULE_ICON_MAP['OBGYN'] = MODULE_ICON_MAP['OBS'];
@@ -9487,6 +9513,37 @@
     }
 
     // Admin Dashboard: Module Manager Controls
+    const MODULE_CODE_DEFAULT_EMOJI = {
+      'CVS': '🫀', 'RES': '🫁', 'CNS': '🧠', 'GIT': '🍽️', 'REN': '🫘',
+      'MSK': '🦴', 'END/REP': '🦋', 'HEM': '🩸', 'FND': '🧬', 'BMS': '🧪',
+      'MED': '🩺', 'MED2': '🩺', 'SURG': '🏥', 'PED': '👶', 'OBGYN': '🤰',
+      'OBS': '🤰', 'OPHTH': '👁️', 'ENT': '👂', 'FOR': '⚖️', 'COMM': '🌍',
+      'DERM': '🧴', 'PSYCH': '🧩', 'CPATH': '🔬', 'ORTHO': '🦿', 'URO': '💧',
+      'RAD': '☢️', 'GENERAL': '📚'
+    };
+    const newModCodeInput = document.getElementById('adminNewModCodeInput');
+    const newModNameInput = document.getElementById('adminNewModNameInput');
+    const newModIconSel = document.getElementById('adminNewModIconSelect');
+    if (newModNameInput){
+      newModNameInput.addEventListener('input', (e) => {
+        if (e.isTrusted) newModNameInput.dataset.autoFilled = '0';
+      });
+    }
+    if (newModCodeInput){
+      newModCodeInput.addEventListener('input', () => {
+        const code = newModCodeInput.value.trim().toUpperCase();
+        if (newModIconSel && MODULE_CODE_DEFAULT_EMOJI[code]){
+          const emoji = MODULE_CODE_DEFAULT_EMOJI[code];
+          if (Array.from(newModIconSel.options).some(o => o.value === emoji)) newModIconSel.value = emoji;
+        }
+        if (newModNameInput && MODULE_DISPLAY_NAMES[code] && (!newModNameInput.value.trim() || newModNameInput.dataset.autoFilled === '1')){
+          const rawDisp = getModuleDisplayName(code, currentLang, '');
+          newModNameInput.value = rawDisp.replace(/\s*\([^)]+\)\s*$/, '').trim() || rawDisp;
+          newModNameInput.dataset.autoFilled = '1';
+        }
+      });
+    }
+
     const createModBtn = document.getElementById('adminCreateModuleSubmitBtn');
     if (createModBtn){
       createModBtn.addEventListener('click', () => {

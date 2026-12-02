@@ -1972,6 +1972,17 @@ function suite45() {
     html.includes('id="standardModuleCodesList"'),
     'index.html includes BMS, Medicine 2 (MED2), Obstetrics (OBS), Community (COMM), Forensic (FOR), GIT, and Pediatrics (PED) across module selectors and datalists'
   );
+  assert(
+    html.includes('<option value="🧪">🧪 BMS</option>') &&
+    html.includes('Obstetrics &amp; Gynecology (OBS / OBGYN)') &&
+    html.includes('Pediatrics (PED)</option>') &&
+    html.includes('Community Medicine (COMM)</option>') &&
+    html.includes('Forensic &amp; Toxicology (FOR)</option>') &&
+    html.includes('Radiology (RAD)</option>') &&
+    html.includes('MODULE_CODE_DEFAULT_EMOJI') &&
+    html.includes("'SURG': '<svg") && html.includes("'RAD': '<svg"),
+    'index.html includes complete module icons in #adminNewModIconSelect, SVG map, and auto-pairs icon/name on module code input'
+  );
   assert(html.includes('collapsedCurriculumModules[modKey]') && html.includes('`${year}::${moduleCode}`'), 'index.html scopes module collapse/sort state by academic year');
   assert(html.includes('clearDayCaches()') && html.includes('populateAdminSubjectSelect'), 'index.html clears day caches on year switch and scopes target subject dropdown with Auto-match default');
   assert(html.includes('currentEditOriginalMeta'), 'index.html tracks original deck metadata across edits and moves');
