@@ -1,0 +1,567 @@
+{
+  "schema": "mb-quiz-student/1",
+  "quiz_id": "neuro-l12-radiology",
+  "subject": "Neurology",
+  "lecture": {
+    "lecture_no": 12,
+    "title": "Radiology in Neurology - recording to 13 minutes, remainder from the lecturer's deck",
+    "recording": {
+      "provider": "spotify",
+      "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY"
+    }
+  },
+  "questions": [
+    {
+      "id": "neuro-l12-radiology-q01",
+      "origin": "lecture",
+      "stem": "Working up an axial CT from the skull base, which ventricle does the lecturer meet first?",
+      "options": [
+        "The lateral ventricle",
+        "The third ventricle",
+        "The fourth ventricle",
+        "The aqueduct of Sylvius",
+        "The cisterna magna, which the lecturer counts as the first ventricle"
+      ],
+      "answer": 2,
+      "explanation": "Ascending from the skull base the fourth ventricle comes first, then the aqueduct, then the third ventricle, and the lateral ventricles last before the parenchyma gives way to the vertex.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=135",
+        "start_s": 134,
+        "end_s": 144
+      },
+      "tags": [
+        "ct anatomy"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l12-radiology-q02",
+      "origin": "lecture",
+      "stem": "When parenchyma first appears at the skull base level, which lobe is it?",
+      "options": [
+        "The frontal lobe",
+        "The temporal lobe",
+        "The occipital lobe",
+        "The parietal lobe",
+        "The midbrain, which comes into view at the same level as the temporal lobe"
+      ],
+      "answer": 1,
+      "explanation": "The first parenchyma seen, sitting between bone, is the temporal lobe on both sides; below that level there is only bone and the cerebellum.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=189",
+        "start_s": 189,
+        "end_s": 196
+      },
+      "tags": [
+        "ct anatomy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q03",
+      "origin": "lecture",
+      "stem": "How does the lecturer say you know the slice has reached the midbrain?",
+      "options": [
+        "The lateral ventricles come into view",
+        "Bone disappears from between the parenchyma",
+        "The cerebellum appears for the first time",
+        "The third ventricle disappears completely",
+        "The temporal lobes disappear from the slice at that level"
+      ],
+      "answer": 1,
+      "explanation": "When no bone is left between the parenchyma and only the surrounding skull remains, the slice is at the midbrain. Bone between parenchyma is the skull base level.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=223",
+        "start_s": 222,
+        "end_s": 226
+      },
+      "tags": [
+        "ct anatomy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q04",
+      "origin": "lecture",
+      "stem": "What does widening of the slit-like third ventricle indicate?",
+      "options": [
+        "Hydrocephalus",
+        "A thalamic infarct",
+        "Normal ageing",
+        "A subdural haematoma",
+        "A colloid cyst obstructing the foramen of Monro"
+      ],
+      "answer": 0,
+      "explanation": "The third ventricle normally looks like a slit; once it balloons the lecturer reads hydrocephalus.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=262",
+        "start_s": 262,
+        "end_s": 265
+      },
+      "tags": [
+        "ct anatomy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q05",
+      "origin": "lecture",
+      "stem": "A haemorrhage in the site the lecturer points to beside the third ventricle is named what?",
+      "options": [
+        "A thalamic haematoma",
+        "A cerebellar haematoma",
+        "A subarachnoid haemorrhage",
+        "An epidural haematoma",
+        "A pontine haematoma at the same level"
+      ],
+      "answer": 0,
+      "explanation": "That site is the thalamus, and he calls the lesion a thalamic haematoma; slightly above it the same bleed would be a basal ganglia haematoma.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=348",
+        "start_s": 348,
+        "end_s": 351
+      },
+      "tags": [
+        "lesion naming"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q06",
+      "origin": "lecture",
+      "stem": "A whole hemisphere is infarcted apart from the occipital region. Which artery does the lecturer name?",
+      "options": [
+        "The posterior cerebral artery",
+        "The basilar artery",
+        "The posterior inferior cerebellar artery",
+        "The internal carotid artery",
+        "The middle cerebral artery, since it supplies the whole hemisphere"
+      ],
+      "answer": 3,
+      "explanation": "Frontal, parietal and temporal involvement with the occipital lobe spared is the anterior circulation, so the internal carotid artery. Occipital infarction alone would be the posterior cerebral artery.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=474",
+        "start_s": 474,
+        "end_s": 481
+      },
+      "tags": [
+        "vascular territory"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q07",
+      "origin": "lecture",
+      "stem": "On CT, how does the lecturer describe the density of ischaemia and haemorrhage?",
+      "options": [
+        "Ischaemia is hyperdense and haemorrhage is hypodense",
+        "Both are hyperdense in the acute phase",
+        "Ischaemia is hypodense and haemorrhage is hyperdense",
+        "Both stay hypodense until a week has passed",
+        "Ischaemia and haemorrhage are both isodense in the first hour"
+      ],
+      "answer": 2,
+      "explanation": "Blood is white on CT and infarcted tissue is darker, so haemorrhage is hyperdense and ischaemia hypodense. He uses that pair to sort the two before anything else.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=526",
+        "start_s": 526,
+        "end_s": 532
+      },
+      "tags": [
+        "density"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l12-radiology-q08",
+      "origin": "lecture",
+      "stem": "Besides describing the lesion itself, what does the lecturer insist must be reported on a scan like this?",
+      "options": [
+        "The size of the ventricles",
+        "The density of the skull vault",
+        "The position of the eyes",
+        "Midline shift between the hemispheres",
+        "The size of the frontal sinuses, which indicates chronic raised pressure"
+      ],
+      "answer": 3,
+      "explanation": "Midline shift is a structure he says must be commented on, because a large lesion pushes the hemispheres across and that changes how urgent the picture is.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=636",
+        "start_s": 636,
+        "end_s": 640
+      },
+      "tags": [
+        "reporting"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q09",
+      "origin": "lecture",
+      "stem": "A hyperdense area that runs into the ventricles is described how?",
+      "options": [
+        "A pure intraventricular haematoma",
+        "A subarachnoid haemorrhage",
+        "An intraventricular extension of the haematoma",
+        "A subdural collection over the cortex",
+        "A parenchymal haematoma with no connection to the ventricular system"
+      ],
+      "answer": 2,
+      "explanation": "He calls that intraventricular extension rather than a pure intraventricular haematoma, because the bleed started in the parenchyma and reached the ventricle.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=628",
+        "start_s": 628,
+        "end_s": 632
+      },
+      "tags": [
+        "lesion naming"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "neuro-l12-radiology-q10",
+      "origin": "lecture",
+      "stem": "Which four does the deck list as the types of acute brain insult?",
+      "options": [
+        "Tumour, abscess, contusion and diffuse axonal injury",
+        "Infection, demyelination, epilepsy and migraine",
+        "Trauma, infection, metabolic encephalopathy and seizure",
+        "Ischaemia, haemorrhage, hydrocephalus and atrophy",
+        "Trauma, cerebrovascular ischaemic or haemorrhagic, brain oedema, and a space-occupying lesion primary or metastatic"
+      ],
+      "answer": 4,
+      "explanation": "The deck opens its classification with these four, and the rest of the deck works through them on CT and then MRI.",
+      "evidence": {
+        "kind": "slide",
+        "page": 15,
+        "image": "slides/neuro-l12-radiology-p15.webp",
+        "note": "Types of acute brain insult: trauma, cerebrovascular (ischaemic and haemorrhagic), brain oedema, and brain space-occupying lesion primary or metastatic (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 15)"
+      },
+      "tags": [
+        "radiology"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l12-radiology-q11",
+      "origin": "lecture",
+      "stem": "How does the deck define brain oedema?",
+      "options": [
+        "An increase in brain volume from increased sodium and water content, which raises intracranial pressure because the brain sits in a rigid vault",
+        "An increase in cerebrospinal fluid volume within the ventricles",
+        "A loss of brain volume from neuronal death",
+        "Bleeding into the brain substance from a ruptured vessel",
+        "An increase in skull thickness with age"
+      ],
+      "answer": 0,
+      "explanation": "The deck ties the swelling to the fixed vault, which is why the same volume change that would be harmless elsewhere raises the pressure here.",
+      "evidence": {
+        "kind": "slide",
+        "page": 29,
+        "image": "slides/neuro-l12-radiology-p29.webp",
+        "note": "Brain oedema: increase in brain volume caused by increase in sodium and water content, and because the brain is encased in a rigid cranial vault, focal or generalised oedema results in intracranial hypertension (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 29)"
+      },
+      "tags": [
+        "radiology"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q12",
+      "origin": "lecture",
+      "stem": "On the deck's diffusion panels, how does an acute infarct appear on diffusion-weighted imaging and on the apparent diffusion coefficient map?",
+      "options": [
+        "Dark on diffusion-weighted imaging and bright on the apparent diffusion coefficient map",
+        "Bright on diffusion-weighted imaging and dark on the apparent diffusion coefficient map",
+        "Bright on both",
+        "Dark on both",
+        "Bright on diffusion-weighted imaging and bright on the apparent diffusion coefficient map"
+      ],
+      "answer": 1,
+      "explanation": "The pair is what makes the finding specific: bright alone can be shine-through, and it is the dark ADC map that confirms restricted diffusion.",
+      "evidence": {
+        "kind": "slide",
+        "page": 33,
+        "image": "slides/neuro-l12-radiology-p33.webp",
+        "note": "Diffusion imaging panels: the acute lesion is hyperintense on DWI and hypointense on the ADC map, which is what restricted diffusion looks like (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 33)"
+      },
+      "tags": [
+        "radiology"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "neuro-l12-radiology-q13",
+      "origin": "lecture",
+      "stem": "In the deck's table of haematoma evolution, how does an acute haematoma of one to two days appear?",
+      "options": [
+        "Isointense on T1 and bright on T2, with oxyhaemoglobin",
+        "Bright on T1 and bright on T2, with intracellular methaemoglobin",
+        "Dark on T1 and dark on T2, with haemosiderin",
+        "Bright on T1 and dark on T2, with extracellular methaemoglobin",
+        "Isointense on T1-weighted imaging and markedly dark on T2-weighted imaging, with intracellular deoxyhaemoglobin"
+      ],
+      "answer": 4,
+      "explanation": "The table tracks the haemoglobin state, and the acute stage is the one that looks deceptively quiet on T1 while being markedly dark on T2.",
+      "evidence": {
+        "kind": "slide",
+        "page": 34,
+        "image": "slides/neuro-l12-radiology-p34.webp",
+        "note": "Stages of haematoma evolution: hyperacute under one day with oxyhaemoglobin is isointense on T1 and bright on T2; acute one to two days with deoxyhaemoglobin is isointense on T1 and markedly dark on T2; early subacute two to seven days with intracellular methaemoglobin is bright on T1 and dark on T2; late subacute with extracellular methaemoglobin is bright on both; chronic centre with haemichromes is isointense on T1 and bright on T2, and the chronic rim with haemosiderin is dark on both (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 34)"
+      },
+      "tags": [
+        "radiology"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "neuro-l12-radiology-q14",
+      "origin": "lecture",
+      "stem": "Which stage of haematoma does the deck's table give as bright on both T1 and T2?",
+      "options": [
+        "The late subacute stage, with extracellular methaemoglobin",
+        "The hyperacute stage, with oxyhaemoglobin",
+        "The acute stage, with deoxyhaemoglobin",
+        "The early subacute stage, with intracellular methaemoglobin",
+        "The chronic rim, with haemosiderin"
+      ],
+      "answer": 0,
+      "explanation": "Bright on both is the late subacute signature in the deck's table, and the dark-on-both rim at the other end is haemosiderin.",
+      "evidence": {
+        "kind": "slide",
+        "page": 34,
+        "image": "slides/neuro-l12-radiology-p34.webp",
+        "note": "Stages of haematoma evolution: late subacute with extracellular methaemoglobin is bright on both T1 and T2; the chronic rim with haemosiderin is dark on both (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 34)"
+      },
+      "tags": [
+        "radiology"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q15",
+      "origin": "lecture",
+      "stem": "What does the deck's FLAIR material show in the white matter?",
+      "options": [
+        "A single large cavity with a fluid level",
+        "Multiple hyperintense white matter lesions, periventricular and deep",
+        "Diffuse low signal throughout the white matter",
+        "Calcification in the basal ganglia",
+        "Enlarged ventricles with no white matter change"
+      ],
+      "answer": 1,
+      "explanation": "The deck uses these to show the small vessel pattern, where the lesions are bright on FLAIR and sit in the periventricular and deep white matter.",
+      "evidence": {
+        "kind": "slide",
+        "page": 35,
+        "image": "slides/neuro-l12-radiology-p35.webp",
+        "note": "FLAIR images showing multiple hyperintense white matter lesions in periventricular and deep white matter (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 35)"
+      },
+      "tags": [
+        "radiology"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q16",
+      "origin": "lecture",
+      "stem": "What does the deck say about the diagnosis of myelopathy?",
+      "options": [
+        "It is made by the cerebrospinal fluid alone",
+        "It is made by imaging alone",
+        "It is a clinical diagnosis, supported by proper imaging and other tests",
+        "It requires a nerve conduction study before imaging",
+        "It cannot be made without a biopsy"
+      ],
+      "answer": 2,
+      "explanation": "The deck puts the examination first and the imaging in support, which is why the imaging section follows the clinical localisation rather than replacing it.",
+      "evidence": {
+        "kind": "slide",
+        "page": 38,
+        "image": "slides/neuro-l12-radiology-p38.webp",
+        "note": "Myelopathy is a clinical diagnosis supported with proper imaging and other tests (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 38)"
+      },
+      "tags": [
+        "radiology"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l12-radiology-q17",
+      "origin": "lecture",
+      "stem": "What does the deck say plain radiography of the spine is for?",
+      "options": [
+        "Detecting dural defects and cerebrospinal fluid leaks",
+        "Showing the spinal cord and its signal",
+        "Measuring the degree of canal narrowing precisely",
+        "Showing abnormalities in the alignment of the vertebral bodies, with dynamic flexion and extension views uncovering column instability",
+        "Assessing the nerve roots in the foramina"
+      ],
+      "answer": 3,
+      "explanation": "The deck keeps plain films to alignment and to the dynamic question of instability, and leaves the cord to MRI.",
+      "evidence": {
+        "kind": "slide",
+        "page": 39,
+        "image": "slides/neuro-l12-radiology-p39.webp",
+        "note": "X-ray spine: can show abnormalities in alignment of vertebral bodies, and dynamic imaging in flexion and extension can uncover spinal column instability (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 39)"
+      },
+      "tags": [
+        "radiology"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q18",
+      "origin": "lecture",
+      "stem": "What does the deck's dynamic flexion and extension series demonstrate?",
+      "options": [
+        "Canal narrowing from ligamentum flavum hypertrophy",
+        "A disc herniation compressing a nerve root",
+        "Cord signal change from myelomalacia",
+        "A vertebral body metastasis",
+        "Instability, shown as abnormal translation between two vertebrae on the dynamic views"
+      ],
+      "answer": 4,
+      "explanation": "The pair of views is the point: the slip appears only when the spine is moved, so a neutral film alone would miss it.",
+      "evidence": {
+        "kind": "slide",
+        "page": 40,
+        "image": "slides/neuro-l12-radiology-p40.webp",
+        "note": "Dynamic flexion and extension films with measurement of vertebral translation between flexion and extension, labelled as instability (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 40)"
+      },
+      "tags": [
+        "radiology"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q19",
+      "origin": "lecture",
+      "stem": "Which uses does the deck give for CT of the spine?",
+      "options": [
+        "Bone disease, the degree of spinal canal narrowing, patients who cannot have MRI, and CT myelography for dural defects and cerebrospinal fluid leaks",
+        "Cord signal change and demyelination",
+        "Ligamentous injury only",
+        "Nerve root conduction studies",
+        "Cerebrospinal fluid protein measurement"
+      ],
+      "answer": 0,
+      "explanation": "The deck's list puts CT on bone and on the patients MRI cannot serve, and the myelogram extends it to the dura and to leaks.",
+      "evidence": {
+        "kind": "slide",
+        "page": 41,
+        "image": "slides/neuro-l12-radiology-p41.webp",
+        "note": "CT spine: bone diseases, the neurological effect in the degree of canal narrowing, use in patients with MRI-incompatible implanted devices or claustrophobia, and CT myelography for dural defects and CSF leak (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 41)"
+      },
+      "tags": [
+        "radiology"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q20",
+      "origin": "lecture",
+      "stem": "How does the deck define spondylolisthesis?",
+      "options": [
+        "The narrowing of the spinal canal by a disc",
+        "The slippage of one vertebra relative to the one below",
+        "The collapse of a vertebral body",
+        "The fusion of two adjacent vertebrae",
+        "The widening of a neural foramen"
+      ],
+      "answer": 1,
+      "explanation": "The definition is the slippage itself, which is what the dynamic films then measure.",
+      "evidence": {
+        "kind": "slide",
+        "page": 43,
+        "image": "slides/neuro-l12-radiology-p43.webp",
+        "note": "Spondylolisthesis denotes the slippage of one vertebra relative to the one below (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 43)"
+      },
+      "tags": [
+        "radiology"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l12-radiology-q21",
+      "origin": "lecture",
+      "stem": "Which modality does the deck call the imaging of choice to evaluate the spinal cord?",
+      "options": [
+        "CT of the spine",
+        "Plain radiography",
+        "MRI of the spine",
+        "CT myelography",
+        "Ultrasound of the spine"
+      ],
+      "answer": 2,
+      "explanation": "The deck gives MRI that role because the cord itself is soft tissue, which is where CT is weakest and MRI strongest.",
+      "evidence": {
+        "kind": "slide",
+        "page": 44,
+        "image": "slides/neuro-l12-radiology-p44.webp",
+        "note": "MRI spine: imaging modality of choice to evaluate spinal cord (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 44)"
+      },
+      "tags": [
+        "radiology"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l12-radiology-q22",
+      "origin": "lecture",
+      "stem": "The deck sets an MRI and a CT of the lumbar spine side by side. What does it use that pair to show?",
+      "options": [
+        "That plain films are better than either",
+        "That CT shows the cord better than MRI",
+        "That the two are interchangeable in the spine",
+        "That MRI shows the cord and the soft tissue while CT shows the bone",
+        "That MRI cannot be used in the lumbar spine"
+      ],
+      "answer": 3,
+      "explanation": "The comparison is the deck's way of fixing which modality answers which question before it moves on to the cases.",
+      "evidence": {
+        "kind": "slide",
+        "page": 45,
+        "image": "slides/neuro-l12-radiology-p45.webp",
+        "note": "Lumbar spine MRI and CT shown side by side, the MRI for the cord and soft tissue and the CT for the bone (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 45)"
+      },
+      "tags": [
+        "radiology"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q23",
+      "origin": "lecture",
+      "stem": "On the deck's sagittal MRI cases, what is marked at the level of the stenosis?",
+      "options": [
+        "A disc space infection only",
+        "A dilated central canal",
+        "A normal cord with no compression",
+        "An enlarged thyroid gland",
+        "Compression of the cord, with the extent of the narrowed segment bracketed"
+      ],
+      "answer": 4,
+      "explanation": "The bracket is there to show extent rather than a single level, which is what makes the sagittal view the working image for myelopathy.",
+      "evidence": {
+        "kind": "slide",
+        "page": 46,
+        "image": "slides/neuro-l12-radiology-p46.webp",
+        "note": "Sagittal MRI of the cervical spine with the extent of cord compression bracketed, and a lumbar example with disc material marked at the level of the stenosis (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 46)"
+      },
+      "tags": [
+        "radiology"
+      ],
+      "difficulty": "medium"
+    }
+  ]
+}

@@ -1,0 +1,614 @@
+{
+  "schema": "mb-quiz-student/1",
+  "quiz_id": "neuro-l13-headache",
+  "subject": "Neurology",
+  "lecture": {
+    "lecture_no": 13,
+    "title": "Headache - recording to 27 minutes, remainder from the lecturer's deck",
+    "recording": {
+      "provider": "spotify",
+      "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH"
+    }
+  },
+  "questions": [
+    {
+      "id": "neuro-l13-headache-q01",
+      "origin": "lecture",
+      "stem": "Why does a headache hurt, according to the lecturer's opening?",
+      "options": [
+        "Because the brain parenchyma itself becomes inflamed and swollen during the attack",
+        "Because pain-sensitive structures inside the cranium are irritated",
+        "Because the cerebral ventricles dilate and stretch the brain",
+        "Because the scalp muscles are held tense",
+        "Because the cerebrospinal fluid pressure falls below atmospheric pressure"
+      ],
+      "answer": 1,
+      "explanation": "He starts from the structures: some are pain-sensitive and some are not, and irritation of the sensitive ones is what registers as head pain.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=34",
+        "start_s": 33,
+        "end_s": 39
+      },
+      "tags": [
+        "definition"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l13-headache-q02",
+      "origin": "lecture",
+      "stem": "Which of these does the lecturer describe as the least pain-sensitive?",
+      "options": [
+        "The skin and subcutaneous tissue",
+        "The extracranial arteries",
+        "The brain parenchyma itself",
+        "The intracranial arteries",
+        "The dural venous sinuses, which cannot be stimulated at all"
+      ],
+      "answer": 2,
+      "explanation": "The parenchyma is not what hurts; the sensitive structures are the skin, subcutaneous tissue, muscle, extracranial arteries, the external periosteum and, extremely, the intracranial arteries.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=469",
+        "start_s": 468,
+        "end_s": 472
+      },
+      "tags": [
+        "definition"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q03",
+      "origin": "lecture",
+      "stem": "Which list does the lecturer give as the primary headaches?",
+      "options": [
+        "Tension-type, migraine and cluster headache",
+        "Sinusitis, glaucoma, dental pain and cervical spondylosis of the neck",
+        "Subarachnoid haemorrhage, meningitis, tumour and stroke",
+        "Hypertensive crisis, pre-eclampsia, anaemia and fever",
+        "Migraine, tension-type headache and medication-overuse headache"
+      ],
+      "answer": 0,
+      "explanation": "Tension-type and migraine are the two common primary headaches, with cluster as the severe one students must recognise. Trigeminal neuralgia is a cranial neuralgia rather than a primary headache, and the other lists are secondary causes.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=188",
+        "start_s": 187,
+        "end_s": 191
+      },
+      "tags": [
+        "classification"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l13-headache-q04",
+      "origin": "lecture",
+      "stem": "Which practical response does the lecturer use to separate tension-type headache from migraine?",
+      "options": [
+        "Vomiting alongside the pain",
+        "Response to simple analgesics such as paracetamol or ibuprofen",
+        "A family history of migraine in the patient's mother, father or sister",
+        "The time of day at which the pain begins",
+        "The presence of neck stiffness on examination"
+      ],
+      "answer": 1,
+      "explanation": "If a simple analgesic settles it, he treats it as tension-type; migraine needs a specific painkiller, which is the practical dividing line he draws.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=395",
+        "start_s": 394,
+        "end_s": 398
+      },
+      "tags": [
+        "tension-type"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q05",
+      "origin": "lecture",
+      "stem": "Which peptide does the lecturer name as the target of the newer migraine drugs?",
+      "options": [
+        "Substance P, released from the trigeminal nerve endings",
+        "Neurokinin A, released together with substance P",
+        "Calcitonin gene-related peptide",
+        "Serotonin, which falls during the attack",
+        "Nitric oxide released from the endothelium during the aura"
+      ],
+      "answer": 2,
+      "explanation": "Trigeminal activation releases vasoactive peptides, and the calcitonin gene-related peptide is the one with new antagonist drugs built against it. He mentions substance P and neurokinin in the same cascade but not as the new target.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=615",
+        "start_s": 614,
+        "end_s": 623
+      },
+      "tags": [
+        "migraine"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "neuro-l13-headache-q06",
+      "origin": "lecture",
+      "stem": "In the lecturer's account of migraine, what does the rise and then fall of serotonin produce?",
+      "options": [
+        "Vasodilation first, then vasoconstriction",
+        "A steady fall in cerebral blood flow throughout the attack",
+        "No change in vessel calibre at any stage",
+        "Vasoconstriction first, then vasodilation",
+        "Constriction of the extracranial vessels only, with the intracranial vessels unchanged"
+      ],
+      "answer": 3,
+      "explanation": "Serotonin rises and constricts, which he ties to the aura, then falls and dilates, which he ties to the throbbing headache. The triptans work as serotonin receptor agonists at that step. Current models of migraine centre on trigeminovascular activation, CGRP and cortical spreading depression rather than the older vascular theory he is describing.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=664",
+        "start_s": 663,
+        "end_s": 684
+      },
+      "tags": [
+        "migraine"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q07",
+      "origin": "lecture",
+      "stem": "Which drug class does the lecturer call the migraine-specific treatment?",
+      "options": [
+        "Triptans, which are serotonin receptor agonists",
+        "Simple analgesics such as paracetamol or ibuprofen",
+        "Beta blockers taken during the attack itself",
+        "Ergotamine combined with a steroid",
+        "An antiemetic alone, since vomiting is what drives the attack"
+      ],
+      "answer": 0,
+      "explanation": "Triptans are the specific treatment because they act as serotonin receptor agonists at the vasodilation step. Simple analgesics belong to the tension-type story.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=701",
+        "start_s": 700,
+        "end_s": 706
+      },
+      "tags": [
+        "migraine"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l13-headache-q08",
+      "origin": "lecture",
+      "stem": "Which headache feature makes the lecturer worry about a structural cause?",
+      "options": [
+        "A headache that settles completely with paracetamol",
+        "A headache with photophobia and vomiting in a young woman with a long migraine history",
+        "A progressive headache in someone with no previous history of headaches",
+        "A headache that returns with each menstrual period",
+        "A headache that comes on after skipping a meal and settles with food"
+      ],
+      "answer": 2,
+      "explanation": "He lists the red flags as a persistent headache that does not settle, a progressive course, and a first severe headache in someone who never had headaches, especially at an older age.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=780",
+        "start_s": 780,
+        "end_s": 784
+      },
+      "tags": [
+        "red flags"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q09",
+      "origin": "lecture",
+      "stem": "A patient arrives with a headache and hemiplegia. What does the lecturer insist on first?",
+      "options": [
+        "Treat it as hemiplegic migraine and observe the patient",
+        "Reassure the patient that the weakness will settle on its own",
+        "Wait for the attack to resolve before arranging any imaging of the brain",
+        "Exclude a structural brain lesion before calling it hemiplegic migraine",
+        "Give a triptan and reassess the weakness in an hour"
+      ],
+      "answer": 3,
+      "explanation": "Hemiplegic migraine can mimic stroke, and he is explicit that the lesion has to be excluded first; only then can the attack be read as migraine.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=1224",
+        "start_s": 1223,
+        "end_s": 1227
+      },
+      "tags": [
+        "red flags"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-pp-s-78",
+      "origin": "past-exam",
+      "stem": "This headache is accompanied by nausea and vomiting, photophobia and phonophobia. The pain is precipitated by environmental stimuli and preceded by visual (scintillating scotoma) disturbances:",
+      "options": [
+        "Tension headache",
+        "Classic migraine",
+        "Cluster headache",
+        "Unilateral hemicrania",
+        "Thunderclap headache"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Lecture: L13 - Headache, slide 15.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=1080",
+        "start_s": 1080,
+        "end_s": 1090,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "F4, page 2, printed number 8",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q11",
+      "origin": "lecture",
+      "stem": "Which set of features does the deck give for tension-type headache?",
+      "options": [
+        "Throbbing pain with a visual aura lasting twenty minutes",
+        "Unilateral and throbbing, worse on movement, with nausea and photophobia",
+        "Brief unilateral orbital pain with lacrimation and nasal stuffiness",
+        "Shooting pain in the posterior head brought on by neck movement",
+        "Bilateral, pressing or tightening, mild to moderate, not made worse by routine activity and without nausea or photophobia"
+      ],
+      "answer": 4,
+      "explanation": "The slide puts tension-type headache as bilateral, pressing or tightening, mild to moderate, not made worse by routine activity, and without nausea, vomiting, photophobia or phonophobia. Unilateral throbbing pain with nausea is the migraine pattern.",
+      "evidence": {
+        "kind": "slide",
+        "page": 19,
+        "image": "slides/neuro-l13-headache-p19.webp",
+        "note": "TTH characteristics: bilateral pressing or tightening, mild or moderate, not aggravated by routine activity, no nausea, vomiting, photophobia or phonophobia (deck L13_Headache-06a804c8.pdf, PDF page 19)"
+      },
+      "tags": [
+        "headache",
+        "tension type"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l13-headache-q12",
+      "origin": "lecture",
+      "stem": "How does the deck define chronic tension-type headache?",
+      "options": [
+        "Pain on fifteen or more days a month for more than three months",
+        "More than fifteen attacks a year",
+        "Pain on more than fifteen days a month with nausea",
+        "More than one attack a month for six months",
+        "Daily pain for more than three months"
+      ],
+      "answer": 0,
+      "explanation": "Chronic tension-type headache is defined by days rather than attacks: pain on fifteen or more days a month for more than three months. The deck's slide words it as more than fifteen attacks a month, which is the same idea loosely put, and the criterion is the day count with the three-month duration.",
+      "evidence": {
+        "kind": "slide",
+        "page": 19,
+        "image": "slides/neuro-l13-headache-p19.webp",
+        "note": "TTH clinical types: episodic infrequent under one a month, episodic frequent one to fifteen a month, chronic more than fifteen attacks a month (deck L13_Headache-06a804c8.pdf, PDF page 19)"
+      },
+      "tags": [
+        "headache",
+        "tension type"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q13",
+      "origin": "lecture",
+      "stem": "Which drugs does the deck call the most used preventive treatment for tension-type headache?",
+      "options": [
+        "Verapamil in divided doses",
+        "Daily triptans taken between attacks",
+        "High-flow oxygen at the start of an attack",
+        "Tricyclic antidepressants such as amitriptyline, nortriptyline and protriptyline",
+        "Carbamazepine at 200 to 1200 mg a day"
+      ],
+      "answer": 3,
+      "explanation": "Prophylaxis on the slide is led by the tricyclics, amitriptyline, nortriptyline and protriptyline, with SSRIs, venlafaxine and mirtazapine as alternatives, and the side effects listed are constipation, drowsiness and dry mouth.",
+      "evidence": {
+        "kind": "slide",
+        "page": 20,
+        "image": "slides/neuro-l13-headache-p20.webp",
+        "note": "TTH prophylaxis: tricyclic antidepressants are the most used, with SSRIs and venlafaxine or mirtazapine as alternatives (deck L13_Headache-06a804c8.pdf, PDF page 20)"
+      },
+      "tags": [
+        "headache",
+        "tension type",
+        "treatment"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q14",
+      "origin": "lecture",
+      "stem": "Which features does the deck give for cluster headache?",
+      "options": [
+        "Hemicranial throbbing pain with aura lasting four to seventy-two hours",
+        "Bilateral pressing pain lasting thirty minutes with photophobia",
+        "Electric face pain lasting seconds, triggered by washing the face",
+        "Shooting posterior head pain on neck movement",
+        "Severe unilateral orbital or supraorbital pain lasting fifteen to one hundred and eighty minutes with ipsilateral lacrimation and nasal stuffiness"
+      ],
+      "answer": 4,
+      "explanation": "The slide describes severe unilateral orbital or supraorbital pain lasting fifteen to one hundred and eighty minutes, with ipsilateral lacrimation, conjunctival injection and nasal stuffiness from parasympathetic overactivity, and restlessness with pressure over the affected side.",
+      "evidence": {
+        "kind": "slide",
+        "page": 21,
+        "image": "slides/neuro-l13-headache-p21.webp",
+        "note": "Cluster headache: severe unilateral orbital or supraorbital pain, fifteen to one hundred and eighty minutes, with parasympathetic overactivity giving lacrimation, conjunctival injection and nasal stuffiness (deck L13_Headache-06a804c8.pdf, PDF page 21)"
+      },
+      "tags": [
+        "headache",
+        "cluster"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q15",
+      "origin": "lecture",
+      "stem": "What sex ratio does the deck give for cluster headache?",
+      "options": [
+        "About nine to one, in favour of men",
+        "About nine to one, in favour of women",
+        "About three to one, in favour of men",
+        "About equal between the sexes",
+        "About twenty to one, in favour of men"
+      ],
+      "answer": 0,
+      "explanation": "The slide gives cluster headache as commoner in males, nine to one.",
+      "evidence": {
+        "kind": "slide",
+        "page": 21,
+        "image": "slides/neuro-l13-headache-p21.webp",
+        "note": "Cluster headache: commoner in males than females, nine to one (deck L13_Headache-06a804c8.pdf, PDF page 21)"
+      },
+      "tags": [
+        "headache",
+        "cluster"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l13-headache-q16",
+      "origin": "lecture",
+      "stem": "What does the deck call the gold standard for stopping a cluster attack?",
+      "options": [
+        "Oral paracetamol combined with caffeine",
+        "The deck calls inhaled 100 per cent oxygen at twelve to fifteen litres a minute for fifteen minutes its first-line acute treatment",
+        "Amitriptyline taken at night",
+        "Verapamil three times a day",
+        "Intramuscular diazepam at the start of the pain"
+      ],
+      "answer": 1,
+      "explanation": "The deck's position is that high-flow oxygen is the first-line way to stop an attack, and it lists subcutaneous or nasal triptans and non-invasive vagus nerve stimulation alongside it. Triptans are equally first-line in practice, so the item asks for the deck's position rather than an absolute.",
+      "evidence": {
+        "kind": "slide",
+        "page": 22,
+        "image": "slides/neuro-l13-headache-p22.webp",
+        "note": "Cluster acute treatment: high-flow oxygen at twelve to fifteen litres a minute for fifteen minutes is the gold standard, with subcutaneous or nasal triptans and non-invasive vagus nerve stimulation (deck L13_Headache-06a804c8.pdf, PDF page 22)"
+      },
+      "tags": [
+        "headache",
+        "cluster",
+        "treatment"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q17",
+      "origin": "lecture",
+      "stem": "Which drug does the deck use for maintenance prevention in cluster headache?",
+      "options": [
+        "Amitriptyline",
+        "Carbamazepine",
+        "Verapamil",
+        "Acetazolamide",
+        "Gabapentin"
+      ],
+      "answer": 2,
+      "explanation": "Prevention on the slide is verapamil, with galcanezumab as the CGRP antibody and lithium reserved for chronic cluster headache when other treatments fail.",
+      "evidence": {
+        "kind": "slide",
+        "page": 22,
+        "image": "slides/neuro-l13-headache-p22.webp",
+        "note": "Cluster prevention: verapamil for maintenance, galcanezumab as a CGRP antibody, lithium when others fail (deck L13_Headache-06a804c8.pdf, PDF page 22)"
+      },
+      "tags": [
+        "headache",
+        "cluster",
+        "treatment"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q18",
+      "origin": "lecture",
+      "stem": "What does the deck give as the bridging therapy for a cluster cycle?",
+      "options": [
+        "Propranolol twice a day",
+        "A long-term lithium course started at once",
+        "Daily triptans for a month",
+        "A short tapering course of prednisone, or an occipital nerve block",
+        "Botulinum toxin every three months"
+      ],
+      "answer": 3,
+      "explanation": "The transitional step on the slide is a short tapering course of prednisone, which can stop a cycle within days, or occipital nerve blocks.",
+      "evidence": {
+        "kind": "slide",
+        "page": 22,
+        "image": "slides/neuro-l13-headache-p22.webp",
+        "note": "Cluster transitional therapy: a short tapering course of prednisone or occipital nerve blocks (deck L13_Headache-06a804c8.pdf, PDF page 22)"
+      },
+      "tags": [
+        "headache",
+        "cluster",
+        "treatment"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q19",
+      "origin": "lecture",
+      "stem": "What does the deck call the most important neurological manifestation of idiopathic intracranial hypertension?",
+      "options": [
+        "Facial numbness",
+        "Pulse-synchronous tinnitus",
+        "Horizontal diplopia",
+        "Subjective visual loss",
+        "Papilloedema"
+      ],
+      "answer": 4,
+      "explanation": "The slide defines idiopathic intracranial hypertension as chronically raised pressure of unknown cause and names papilloedema as its most important neurological manifestation, with headache in 84 per cent, pulse-synchronous tinnitus in 52 per cent, subjective visual loss in 32 per cent and horizontal diplopia in 18 per cent.",
+      "evidence": {
+        "kind": "slide",
+        "page": 24,
+        "image": "slides/neuro-l13-headache-p24.webp",
+        "note": "IIH: chronically raised intracranial pressure of unknown cause, with papilloedema as the most important neurological manifestation (deck L13_Headache-06a804c8.pdf, PDF page 24)"
+      },
+      "tags": [
+        "headache",
+        "idiopathic intracranial hypertension"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q20",
+      "origin": "lecture",
+      "stem": "Which treatment list does the deck give for idiopathic intracranial hypertension?",
+      "options": [
+        "Acetazolamide, topiramate, optic nerve fenestration or a lumboperitoneal shunt",
+        "Verapamil with high-flow oxygen",
+        "Carbamazepine followed by microvascular decompression",
+        "A prednisone taper with an occipital nerve block",
+        "Amitriptyline with cognitive therapy"
+      ],
+      "answer": 0,
+      "explanation": "The slide's treatment list is acetazolamide, topiramate, optic nerve fenestration and a lumboperitoneal shunt.",
+      "evidence": {
+        "kind": "slide",
+        "page": 24,
+        "image": "slides/neuro-l13-headache-p24.webp",
+        "note": "IIH treatment: acetazolamide, topiramate, optic nerve fenestration and lumboperitoneal shunt (deck L13_Headache-06a804c8.pdf, PDF page 24)"
+      },
+      "tags": [
+        "headache",
+        "idiopathic intracranial hypertension",
+        "treatment"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q21",
+      "origin": "lecture",
+      "stem": "What does the deck give as the cause of trigeminal neuralgia in up to ninety-five per cent of cases?",
+      "options": [
+        "Demyelination within the trigeminal nucleus",
+        "An artery, most often the superior cerebellar artery, compressing the nerve root as it leaves the brainstem",
+        "A tumour in the cerebellopontine angle",
+        "Herpes zoster of the ophthalmic division",
+        "An aneurysm of the internal carotid artery"
+      ],
+      "answer": 1,
+      "explanation": "The slide puts neurovascular compression behind up to ninety-five per cent of cases, most often the superior cerebellar artery or a vein at the nerve root as it leaves the brainstem, with demyelination as the other mechanism.",
+      "evidence": {
+        "kind": "slide",
+        "page": 27,
+        "image": "slides/neuro-l13-headache-p27.webp",
+        "note": "Trigeminal neuralgia pathogenesis: neurovascular compression in up to ninety-five per cent, usually the superior cerebellar artery, with demyelination also described (deck L13_Headache-06a804c8.pdf, PDF page 27)"
+      },
+      "tags": [
+        "headache",
+        "trigeminal neuralgia"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q22",
+      "origin": "lecture",
+      "stem": "How does the deck describe the pain of trigeminal neuralgia?",
+      "options": [
+        "Bilateral pressing pain lasting days",
+        "Unilateral throbbing pain lasting hours with nausea",
+        "Unilateral stabbing or electric pain lasting seconds to two minutes, set off by trivial stimuli",
+        "Deep boring pain with ipsilateral ptosis and a small pupil",
+        "Burning throat pain brought on by swallowing"
+      ],
+      "answer": 2,
+      "explanation": "The slide describes unilateral stabbing or electric pain lasting seconds to two minutes, set off by shaving, washing the face, eating, talking or a light breeze.",
+      "evidence": {
+        "kind": "slide",
+        "page": 27,
+        "image": "slides/neuro-l13-headache-p27.webp",
+        "note": "Trigeminal neuralgia: unilateral stabbing or electric pain lasting seconds to two minutes, triggered by shaving, washing the face, eating, talking or a breeze (deck L13_Headache-06a804c8.pdf, PDF page 27)"
+      },
+      "tags": [
+        "headache",
+        "trigeminal neuralgia"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q23",
+      "origin": "lecture",
+      "stem": "Which imaging does the deck require in trigeminal neuralgia?",
+      "options": [
+        "Carotid duplex of the neck vessels",
+        "CT of the brain without contrast",
+        "MR venography of the venous sinuses",
+        "MRI with FIESTA or CISS sequences, to find neurovascular contact and to exclude multiple sclerosis or a tumour",
+        "A plain skull radiograph"
+      ],
+      "answer": 3,
+      "explanation": "Diagnosis on the slide is clinical, and MRI with FIESTA or CISS is there to show neurovascular contact or to exclude multiple sclerosis and tumour.",
+      "evidence": {
+        "kind": "slide",
+        "page": 27,
+        "image": "slides/neuro-l13-headache-p27.webp",
+        "note": "Trigeminal neuralgia diagnosis: clinical, with MRI FIESTA or CISS to look for neurovascular contact or to rule out multiple sclerosis and tumours (deck L13_Headache-06a804c8.pdf, PDF page 27)"
+      },
+      "tags": [
+        "headache",
+        "trigeminal neuralgia",
+        "imaging"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q24",
+      "origin": "lecture",
+      "stem": "Which treatment does the deck give for occipital neuralgia?",
+      "options": [
+        "Acetazolamide",
+        "Carbamazepine at 200 to 1200 mg a day",
+        "Verapamil",
+        "High-flow oxygen",
+        "Gabapentin and nerve blocks"
+      ],
+      "answer": 4,
+      "explanation": "The neuralgia slide gives gabapentin and nerve blocks for occipital neuralgia, carbamazepine for trigeminal neuralgia, and pain on swallowing as the glossopharyngeal picture.",
+      "evidence": {
+        "kind": "slide",
+        "page": 26,
+        "image": "slides/neuro-l13-headache-p26.webp",
+        "note": "Cranial neuralgias: trigeminal with carbamazepine, occipital with gabapentin and nerve blocks, glossopharyngeal with pain on swallowing (deck L13_Headache-06a804c8.pdf, PDF page 26)"
+      },
+      "tags": [
+        "headache",
+        "neuralgia",
+        "treatment"
+      ],
+      "difficulty": "medium"
+    }
+  ]
+}

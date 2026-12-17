@@ -1,0 +1,634 @@
+{
+  "schema": "mb-quiz-student/1",
+  "quiz_id": "neuro-l11-dementia",
+  "subject": "Neurology",
+  "lecture": {
+    "lecture_no": 11,
+    "title": "Dementia - recording to 25 minutes, remainder from the lecturer's deck",
+    "recording": {
+      "provider": "spotify",
+      "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A"
+    }
+  },
+  "questions": [
+    {
+      "id": "neuro-l11-dementia-q01",
+      "origin": "lecture",
+      "stem": "Beyond affecting more than one cognitive domain, what must the decline do before the lecturer will call it dementia?",
+      "options": [
+        "Produce hallucinations and aggression late in the illness",
+        "Raise the patient's IQ above his previous level",
+        "Impair the patient's occupational or social functioning",
+        "Cause focal weakness on one side of the body",
+        "Reduce the patient's score on a depression rating scale"
+      ],
+      "answer": 2,
+      "explanation": "Dementia has to interfere with work or social life: a patient who cannot hold the job or run the house has the functional loss. Hallucinations come later in the illness, and the rest are not part of the definition.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=184",
+        "start_s": 183,
+        "end_s": 198
+      },
+      "tags": [
+        "definition"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l11-dementia-q02",
+      "origin": "lecture",
+      "stem": "What does the lecturer require of the patient's baseline before the decline can count as dementia?",
+      "options": [
+        "A documented family history of Alzheimer disease in a parent",
+        "A fall from a previously higher level of function",
+        "An abnormal EEG showing diffuse slowing",
+        "A CT scan showing generalised cerebral atrophy",
+        "A lumbar puncture excluding a chronic infection before the diagnosis is made"
+      ],
+      "answer": 1,
+      "explanation": "The patient has to have been somewhere and come down from it; someone who was never at that level is not demented. Family history and imaging are not the criterion.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=223",
+        "start_s": 222,
+        "end_s": 226
+      },
+      "tags": [
+        "definition"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l11-dementia-q03",
+      "origin": "lecture",
+      "stem": "Which set does the lecturer give as the cognitive domains dementia affects?",
+      "options": [
+        "Memory, reasoning, visuospatial ability and language",
+        "Gait, tone, reflexes and muscle power in all four limbs",
+        "Mood, sleep, appetite, libido and energy levels",
+        "Vision, hearing, smell and taste on both sides",
+        "Fine motor speed, grip strength and balance"
+      ],
+      "answer": 0,
+      "explanation": "These are the higher cognitive functions, and the diagnosis needs a deficit in at least two of them. The other lists are motor, psychiatric and sensory findings.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=310",
+        "start_s": 309,
+        "end_s": 329
+      },
+      "tags": [
+        "domains"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l11-dementia-q04",
+      "origin": "lecture",
+      "stem": "What separates mild cognitive impairment from dementia in the lecturer's account?",
+      "options": [
+        "It progresses to dementia within a year in most patients",
+        "It affects memory and spares the other domains",
+        "Daily functioning is not significantly impaired",
+        "It reverses once the underlying cause is treated",
+        "It is defined by a mini-mental state score below 24"
+      ],
+      "answer": 2,
+      "explanation": "In mild cognitive impairment the cognitive decline is measurable but the patient still manages occupationally and socially. Progression is possible, not certain, and it is not restricted to memory.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=411",
+        "start_s": 411,
+        "end_s": 415
+      },
+      "tags": [
+        "mci"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-q05",
+      "origin": "lecture",
+      "stem": "Which conversion figure does the lecturer quote for amnestic mild cognitive impairment?",
+      "options": [
+        "About 5 per cent of patients",
+        "About 15 per cent",
+        "About 40 per cent of patients",
+        "About 70 per cent of patients",
+        "About 25 per cent of patients within five years"
+      ],
+      "answer": 1,
+      "explanation": "He puts the conversion figure at about 15 per cent and stresses that he cannot predict which patient will convert. He does not attach a time frame; published annual conversion rates run around 10 to 15 per cent in memory clinics and 7 to 10 per cent in community samples, which is guidance rather than his wording.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=459",
+        "start_s": 459,
+        "end_s": 465
+      },
+      "tags": [
+        "mci"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "neuro-l11-dementia-q06",
+      "origin": "lecture",
+      "stem": "Before calling a failure to recognise a familiar object agnosia, what does the lecturer say must be intact?",
+      "options": [
+        "Visual acuity alone",
+        "The ability to name the object when it is shown",
+        "Perception, memory, language and intelligence",
+        "Motor power and coordination of the hands",
+        "An intact ability to read and write with normal spelling"
+      ],
+      "answer": 2,
+      "explanation": "Agnosia is a recognition failure with the other functions preserved; if memory or language is the problem the patient has not recognised the object for that reason instead.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=727",
+        "start_s": 727,
+        "end_s": 742
+      },
+      "tags": [
+        "agnosia"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-q07",
+      "origin": "lecture",
+      "stem": "How does the lecturer separate pseudodementia from dementia at the bedside?",
+      "options": [
+        "The pseudodementia patient is unaware of the deficit and blames the family for everything",
+        "The pseudodementia patient has focal neurological signs on examination",
+        "The pseudodementia patient deteriorates steadily over several years",
+        "The pseudodementia patient complains of memory loss while testing is normal",
+        "The pseudodementia patient has a fluctuating level of consciousness through the day"
+      ],
+      "answer": 3,
+      "explanation": "The pseudodementia patient complains and performs, usually with depression behind it; the demented patient denies the problem and blames the family. The onset over months and the preserved examination also separate them.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=794",
+        "start_s": 793,
+        "end_s": 801
+      },
+      "tags": [
+        "pseudodementia"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-q08",
+      "origin": "lecture",
+      "stem": "Which pair does the lecturer put in the cortical group of dementias?",
+      "options": [
+        "Alzheimer disease and frontotemporal dementia",
+        "Vascular dementia and hydrocephalus",
+        "Vitamin B12 deficiency and untreated hypothyroidism",
+        "Huntington disease and Wilson disease",
+        "Motor neurone disease and multiple sclerosis"
+      ],
+      "answer": 0,
+      "explanation": "Cortical dementias are the neurodegenerative pair, Alzheimer and frontotemporal. The subcortical group is where he puts the vascular, metabolic, endocrine and hydrocephalic causes.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=1352",
+        "start_s": 1351,
+        "end_s": 1360
+      },
+      "tags": [
+        "classification"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-q09",
+      "origin": "lecture",
+      "stem": "Which lobes does the lecturer say frontotemporal dementia affects?",
+      "options": [
+        "Parietal and occipital lobes",
+        "The whole cortex diffusely from the start",
+        "The basal ganglia and cerebellum",
+        "Frontal and temporal lobes",
+        "The temporal and occipital lobes, with the frontal lobes spared"
+      ],
+      "answer": 3,
+      "explanation": "Frontotemporal dementia is named for its distribution: frontal and temporal lobes, unlike the diffuse cortical involvement of Alzheimer disease.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=1042",
+        "start_s": 1041,
+        "end_s": 1052
+      },
+      "tags": [
+        "classification"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l11-dementia-pp-s-60",
+      "origin": "past-exam",
+      "stem": "Gradual progressive memory impairment is the hallmark for diagnosis of:",
+      "options": [
+        "Delirium",
+        "Dementia",
+        "Coma",
+        "Ataxia",
+        "Epilepsy"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Lecture: L11 - Dementia, slide 7.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=109",
+        "start_s": 109,
+        "end_s": 119,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "F3, page 6, printed number 111",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-pp-s-91",
+      "origin": "past-exam",
+      "stem": "Visual agnosia is:",
+      "options": [
+        "Difficulty in seeing far objects",
+        "Inability to see near objects",
+        "Inability to recognize objects despite normal retina & optic nerve",
+        "Bitemporal hemianopia",
+        "Resulting from optic radiation lesion"
+      ],
+      "answer": 2,
+      "explanation": "Printed key on the paper. Lecture: L11 - Dementia, slide 6.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=563",
+        "start_s": 563,
+        "end_s": 573,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 3, printed number 6",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-pp-s-268",
+      "origin": "past-exam",
+      "stem": "Non-treatable dementia is:",
+      "options": [
+        "NPH",
+        "Alcohol",
+        "Fronto-temporal dementia",
+        "Metabolic",
+        "Depression (pseudodementia)"
+      ],
+      "answer": 2,
+      "explanation": "Printed key on the paper. Lecture: L11 - Dementia, slide 12.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=1481",
+        "start_s": 1481,
+        "end_s": 1491,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 45, printed number 14",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-q10",
+      "origin": "lecture",
+      "stem": "Which laboratory tests does the deck call the only routine ones recommended in the dementia work-up?",
+      "options": [
+        "Full blood count and erythrocyte sedimentation rate",
+        "Liver and renal function tests",
+        "Ammonia and serum lactate",
+        "Serum calcium, phosphate and magnesium",
+        "Thyroid function tests and vitamin B level"
+      ],
+      "answer": 4,
+      "explanation": "The slide puts cognitive and neuropsychological assessment first, then names thyroid function and vitamin B level as the only recommended routine laboratory tests, with everything else aimed at a specific suspicion.",
+      "evidence": {
+        "kind": "slide",
+        "page": 15,
+        "image": "slides/neuro-l11-dementia-p15.webp",
+        "note": "Investigations slide: routine lab limited to thyroid functions and vitamin B level (deck L11_Dementia-8b18aa31.pdf, PDF page 15)"
+      },
+      "tags": [
+        "dementia",
+        "investigations"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-q11",
+      "origin": "lecture",
+      "stem": "What does the deck say a negative amyloid PET scan establishes?",
+      "options": [
+        "It confirms Alzheimer disease without further testing",
+        "It reliably excludes amyloid pathology",
+        "It grades the severity of hippocampal atrophy",
+        "It excludes a vascular cause but not Alzheimer disease",
+        "It predicts how fast the decline will run"
+      ],
+      "answer": 1,
+      "explanation": "The slide gives amyloid PET as the way to image amyloid, and a negative scan reliably excludes amyloid pathology, which is what separates Alzheimer disease from the other dementias.",
+      "evidence": {
+        "kind": "slide",
+        "page": 15,
+        "image": "slides/neuro-l11-dementia-p15.webp",
+        "note": "Imaging section: PET for amyloid, a negative scan reliably excludes amyloid pathology (deck L11_Dementia-8b18aa31.pdf, PDF page 15)"
+      },
+      "tags": [
+        "dementia",
+        "imaging"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-q12",
+      "origin": "lecture",
+      "stem": "Which cerebrospinal fluid pattern does the deck give for Alzheimer disease?",
+      "options": [
+        "Low amyloid beta 1-42 with a raised tau",
+        "Raised amyloid beta 1-42 with a normal tau",
+        "Normal amyloid beta 1-42 with a raised tau",
+        "A raised cell count with a low glucose",
+        "A raised protein with a normal cell count"
+      ],
+      "answer": 0,
+      "explanation": "The slide gives the cerebrospinal fluid in Alzheimer disease as a fall in amyloid beta 1-42 with a rise in tau; the cell and glucose patterns belong to infective and inflammatory causes, which is what the fluid is also used to exclude.",
+      "evidence": {
+        "kind": "slide",
+        "page": 15,
+        "image": "slides/neuro-l11-dementia-p15.webp",
+        "note": "CSF section: low amyloid beta 1-42 and raised tau in AD (deck L11_Dementia-8b18aa31.pdf, PDF page 15)"
+      },
+      "tags": [
+        "dementia",
+        "investigations"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-q13",
+      "origin": "lecture",
+      "stem": "Which imaging finding does the deck name as the regional atrophy of Alzheimer disease?",
+      "options": [
+        "Frontal lobe atrophy",
+        "Cerebellar atrophy",
+        "Generalised atrophy sparing the hippocampi",
+        "Periventricular white matter change",
+        "Hippocampal atrophy"
+      ],
+      "answer": 4,
+      "explanation": "CT and MRI are there to find the structural causes, and the slide names hippocampal atrophy as the regional atrophy that goes with Alzheimer disease.",
+      "evidence": {
+        "kind": "slide",
+        "page": 15,
+        "image": "slides/neuro-l11-dementia-p15.webp",
+        "note": "Imaging section: CT and MRI look for hydrocephalus, tumour, demyelination, vascular disease and regional atrophy, hippocampal in AD (deck L11_Dementia-8b18aa31.pdf, PDF page 15)"
+      },
+      "tags": [
+        "dementia",
+        "imaging"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l11-dementia-q14",
+      "origin": "lecture",
+      "stem": "How does the deck separate the functional imaging of Alzheimer disease from that of frontotemporal dementia?",
+      "options": [
+        "Posterior bitemporal and biparietal hypometabolism in Alzheimer disease, frontal in frontotemporal dementia",
+        "A frontal deficit in Alzheimer disease against a posterior deficit in frontotemporal dementia",
+        "Occipital hypometabolism in Alzheimer disease against a parietal deficit in frontotemporal dementia",
+        "Both show the same posterior pattern and differ only in severity",
+        "A thalamic deficit in Alzheimer disease against a hippocampal deficit in frontotemporal dementia"
+      ],
+      "answer": 0,
+      "explanation": "PET and SPECT show a regional deficit in blood flow and metabolism: posterior bitemporal and biparietal in Alzheimer disease, frontal in frontotemporal dementia.",
+      "evidence": {
+        "kind": "slide",
+        "page": 15,
+        "image": "slides/neuro-l11-dementia-p15.webp",
+        "note": "PET and SPECT: posterior bitemporal and biparietal hypometabolism in AD, frontal deficit in FTD (deck L11_Dementia-8b18aa31.pdf, PDF page 15)"
+      },
+      "tags": [
+        "dementia",
+        "imaging"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "neuro-l11-dementia-q15",
+      "origin": "lecture",
+      "stem": "What share of dementia in older patients does the deck attribute to Alzheimer disease?",
+      "options": [
+        "20 to 30 per cent",
+        "35 to 45 per cent",
+        "50 per cent exactly",
+        "60 to 80 per cent",
+        "More than 90 per cent"
+      ],
+      "answer": 3,
+      "explanation": "The slide gives Alzheimer disease as the commonest cause of dementia over 65 and puts it at 60 to 80 per cent of cases in older patients.",
+      "evidence": {
+        "kind": "slide",
+        "page": 17,
+        "image": "slides/neuro-l11-dementia-p17.webp",
+        "note": "Alzheimer disease: commonest cause over 65, 60 to 80 per cent of dementia in older patients (deck L11_Dementia-8b18aa31.pdf, PDF page 17)"
+      },
+      "tags": [
+        "dementia",
+        "epidemiology"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l11-dementia-q16",
+      "origin": "lecture",
+      "stem": "Which genes does the deck tie to early-onset familial Alzheimer disease?",
+      "options": [
+        "Apolipoprotein E alone",
+        "APP and presenilin 1 and 2",
+        "Tau and alpha-synuclein",
+        "Huntingtin and ataxin",
+        "Parkin and PINK1"
+      ],
+      "answer": 1,
+      "explanation": "The slide separates the two genetics: APP and presenilin 1 and 2 mutations with the rare early-onset familial form, and apolipoprotein E raising the risk of the late-onset form.",
+      "evidence": {
+        "kind": "slide",
+        "page": 18,
+        "image": "slides/neuro-l11-dementia-p18.webp",
+        "note": "Risk factors: APOE4 for late onset, APP and presenilin 1 and 2 for the rare early-onset familial form (deck L11_Dementia-8b18aa31.pdf, PDF page 18)"
+      },
+      "tags": [
+        "dementia",
+        "genetics"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-q17",
+      "origin": "lecture",
+      "stem": "Which does the deck list among the protective factors against Alzheimer disease?",
+      "options": [
+        "Daily low-dose aspirin from middle age",
+        "A diet high in saturated fat and low in fish",
+        "Regular sedative use to protect sleep",
+        "Vitamin E at doses above 400 mg daily",
+        "Intellectual stimulation, regular exercise and a Mediterranean diet"
+      ],
+      "answer": 4,
+      "explanation": "The protective list is intellectual stimulation, regular physical exercise, regular social interaction and a Mediterranean diet, with vitamin E only under 400 mg and statins and anti-inflammatories left as questions.",
+      "evidence": {
+        "kind": "slide",
+        "page": 19,
+        "image": "slides/neuro-l11-dementia-p19.webp",
+        "note": "Protective factors: intellectual stimulation, exercise, social interaction, Mediterranean diet; vitamin E under 400 mg; statins and NSAIDs marked uncertain (deck L11_Dementia-8b18aa31.pdf, PDF page 19)"
+      },
+      "tags": [
+        "dementia",
+        "risk"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-q18",
+      "origin": "lecture",
+      "stem": "Where do beta-amyloid plaques form, on the deck's account of plaque formation?",
+      "options": [
+        "Inside the neuron, from tangled tau filaments",
+        "Inside the nucleus, from abnormal gene expression",
+        "Around blood vessels, from deposited cholesterol",
+        "In the white matter, from breakdown of myelin",
+        "Outside the cell, from fragments of APP clumping together"
+      ],
+      "answer": 4,
+      "explanation": "APP sits across the neuron membrane; enzymes cut it into fragments, one of which is beta-amyloid, and those fragments clump outside the cell and form insoluble plaques.",
+      "evidence": {
+        "kind": "slide",
+        "page": 21,
+        "image": "slides/neuro-l11-dementia-p21.webp",
+        "note": "Beta-amyloid plaque formation: APP cut by enzymes, fragments clump outside the cell into insoluble plaques (deck L11_Dementia-8b18aa31.pdf, PDF page 21)"
+      },
+      "tags": [
+        "dementia",
+        "pathology"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-q19",
+      "origin": "lecture",
+      "stem": "In the deck's cascade diagram, which step comes first?",
+      "options": [
+        "Cholinergic dysfunction, then amyloid deposition",
+        "Neuronal loss, then amyloid deposition",
+        "Synaptic loss, then abnormal tau",
+        "Inflammation, then amyloid deposition",
+        "Amyloid deposition, then tau phosphorylation and neuronal death"
+      ],
+      "answer": 4,
+      "explanation": "The cascade runs from the genetic risk and age through increased amyloid beta 42 and its aggregation, then tau phosphorylation, and on to neuronal death with oxidative damage and inflammation.",
+      "evidence": {
+        "kind": "slide",
+        "page": 20,
+        "image": "slides/neuro-l11-dementia-p20.webp",
+        "note": "Neuropathology cascade: age and APOE4/APP/PS-1 mutations lead to increased Abeta42, aggregation and deposition, tau phosphorylation, neuronal death, oxidative damage and inflammation (deck L11_Dementia-8b18aa31.pdf, PDF page 20)"
+      },
+      "tags": [
+        "dementia",
+        "pathology"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "neuro-l11-dementia-q20",
+      "origin": "lecture",
+      "stem": "What does the deck call the worsening of cognitive and behavioural symptoms at the end of the day?",
+      "options": [
+        "Sundowning, in the intermediate stage",
+        "Sundowning, in the initial stage",
+        "Nocturnal delirium, in the final stage",
+        "Diurnal fluctuation, at any stage",
+        "Catastrophic reaction, in the intermediate stage"
+      ],
+      "answer": 0,
+      "explanation": "The intermediate stage slide lists sundowning, the end-of-day worsening of cognitive and behavioural symptoms, beside the paranoid ideation and the loss of independence in housekeeping, dressing and bathing.",
+      "evidence": {
+        "kind": "slide",
+        "page": 29,
+        "image": "slides/neuro-l11-dementia-p29.webp",
+        "note": "AD intermediate stage: paranoid ideation, sun downing at the end of the day, gradual loss of independence (deck L11_Dementia-8b18aa31.pdf, PDF page 29)"
+      },
+      "tags": [
+        "dementia",
+        "stages"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-q21",
+      "origin": "lecture",
+      "stem": "Which drug does the deck pair with glutamate transmission in Alzheimer disease?",
+      "options": [
+        "Donepezil",
+        "Rivastigmine",
+        "Galantamine",
+        "Memantine",
+        "Lecanemab"
+      ],
+      "answer": 3,
+      "explanation": "The treatment slide puts the cholinesterase inhibitors, donepezil, rivastigmine and galantamine, against memory, executive dysfunction and aphasia, and the glutamatergic drug memantine alongside them.",
+      "evidence": {
+        "kind": "slide",
+        "page": 32,
+        "image": "slides/neuro-l11-dementia-p32.webp",
+        "note": "Treatment table: cholinesterase inhibitors for memory, executive dysfunction and aphasia; memantine as the glutamatergic drug (deck L11_Dementia-8b18aa31.pdf, PDF page 32)"
+      },
+      "tags": [
+        "dementia",
+        "treatment"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l11-dementia-q22",
+      "origin": "lecture",
+      "stem": "What effect does the deck attribute to lecanemab in early Alzheimer disease?",
+      "options": [
+        "Reversing hippocampal atrophy over two years",
+        "Removing tau tangles without touching amyloid",
+        "Slowing decline by 60 per cent in moderate disease",
+        "Slowing cognitive decline by 27 per cent by preventing amyloid plaques from clumping",
+        "Holding symptoms only while the infusion continues"
+      ],
+      "answer": 3,
+      "explanation": "The slide covers the anti-amyloid antibodies: aducanumab was approved because it clears plaques while its effect on decline was mixed and coverage limited, and lecanemab slowed decline by 27 per cent in early disease by stopping amyloid from clumping, with donanemab showing a modest effect when started early.",
+      "evidence": {
+        "kind": "slide",
+        "page": 33,
+        "image": "slides/neuro-l11-dementia-p33.webp",
+        "note": "Novel treatments: aducanumab approved for plaque removal with mixed cognitive results; lecanemab slowed decline by 27 per cent in early AD; donanemab modest (deck L11_Dementia-8b18aa31.pdf, PDF page 33)"
+      },
+      "tags": [
+        "dementia",
+        "treatment"
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}

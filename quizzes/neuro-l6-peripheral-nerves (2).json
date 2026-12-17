@@ -1,0 +1,720 @@
+{
+  "schema": "mb-quiz-student/1",
+  "quiz_id": "neuro-l6-peripheral-nerves",
+  "subject": "Neurology",
+  "lecture": {
+    "lecture_no": 6,
+    "title": "Diseases of the Peripheral Nerves - lecturer's deck with past-paper questions, no recording"
+  },
+  "questions": [
+    {
+      "id": "neuro-l6-peripheral-nerves-q14",
+      "origin": "lecture",
+      "stem": "How does the deck define mononeuropathy multiplex?",
+      "options": [
+        "Asymmetric, two or more isolated nerves, not explained by one root or plexus",
+        "A single nerve trunk affected in one limb, with sensory and motor loss in its territory",
+        "A symmetrical affection of every nerve in both limbs, distal before proximal",
+        "A diffuse nerve affection confined to the distal parts of both legs",
+        "A lesion of one nerve root with pain in its dermatome and wasting in its muscles"
+      ],
+      "answer": 0,
+      "explanation": "The deck separates the terms by number and distribution: one trunk is mononeuropathy, two or more isolated trunks that no single root or plexus explains is multiplex, and a diffuse symmetrical picture is polyneuropathy.",
+      "evidence": {
+        "kind": "slide",
+        "page": 6,
+        "image": "slides/neuro-l6-peripheral-nerves-p6.webp",
+        "note": "Mononeuropathy multiplex: asymmetric sensory and motor neuropathy involving two or more isolated peripheral nerves that a single root or plexus injury cannot explain, and it can appear identical to asymmetrical polyneuropathy (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 6)"
+      },
+      "tags": [
+        "peripheral nerves"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q15",
+      "origin": "lecture",
+      "stem": "Which pattern does the deck give for polyneuropathy whatever the cause?",
+      "options": [
+        "Unilateral and proximal, spreading downwards over weeks",
+        "Bilateral, symmetrical, distal before proximal, legs before arms, ascending",
+        "Symmetrical and proximal, with the arms involved before the legs",
+        "Patchy and asymmetrical, following single nerve territories in turn",
+        "Confined to the cranial nerves, with the limbs and the trunk spared throughout the illness"
+      ],
+      "answer": 1,
+      "explanation": "The deck's pattern is the same whatever the cause, which is what makes the clinical picture recognisable before the cause is known.",
+      "evidence": {
+        "kind": "slide",
+        "page": 15,
+        "image": "slides/neuro-l6-peripheral-nerves-p15.webp",
+        "note": "Clinical picture of polyneuropathy: bilateral, symmetrical, distal more than proximal, lower limbs earlier than upper limbs, ascending (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 15)"
+      },
+      "tags": [
+        "peripheral nerves"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q16",
+      "origin": "lecture",
+      "stem": "How does the deck describe the motor weakness of polyneuropathy?",
+      "options": [
+        "Proximal more than distal, with upper motor neuron signs and spasticity",
+        "Proximal more than distal, with extensors weaker than flexors and wasting",
+        "Distal more than proximal, with flexors equal to extensors and lower motor neuron signs",
+        "Distal more than proximal, with adductors weaker than abductors and brisk reflexes throughout",
+        "Uniform weakness of proximal and distal muscles, with normal tone and reflexes"
+      ],
+      "answer": 2,
+      "explanation": "The even-handed distribution across opposing muscle groups is what marks it as a nerve rather than a central lesion, and the lower motor neuron signs follow from the nerve being the damaged part.",
+      "evidence": {
+        "kind": "slide",
+        "page": 17,
+        "image": "slides/neuro-l6-peripheral-nerves-p17.webp",
+        "note": "Motor manifestations: weakness distal more than proximal, flexors equal to extensors, abductors equal to adductors, with lower motor neuron signs of wasting, weakness, hypotonia and hyporeflexia (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 17)"
+      },
+      "tags": [
+        "peripheral nerves"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q17",
+      "origin": "lecture",
+      "stem": "Which gait does the deck attach to loss of deep sensation in polyneuropathy?",
+      "options": [
+        "A high steppage gait, from the foot drop of weakness",
+        "A hemiplegic gait, with the leg circling and the arm flexed",
+        "A broad-based ataxic gait of cerebellar type",
+        "A stamping gait",
+        "A festinating gait, with short shuffling steps"
+      ],
+      "answer": 3,
+      "explanation": "The deck gives the two gaits separately: steppage comes from the foot drop of weakness, and stamping from the loss of position sense, where the patient has to feel the floor through the impact.",
+      "evidence": {
+        "kind": "slide",
+        "page": 17,
+        "image": "slides/neuro-l6-peripheral-nerves-p17.webp",
+        "note": "Gait: high steppage gait from weakness with foot drop, stamping gait from deep sensory loss (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 17)"
+      },
+      "tags": [
+        "peripheral nerves"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q18",
+      "origin": "lecture",
+      "stem": "Which nerve does the deck say is usually taken at biopsy?",
+      "options": [
+        "The median nerve, at the wrist",
+        "The common peroneal nerve, below the knee",
+        "The posterior tibial nerve, at the ankle",
+        "The superficial radial nerve, in the forearm",
+        "The sural nerve"
+      ],
+      "answer": 4,
+      "explanation": "The sural is the one the deck names, because it is purely sensory and its loss leaves little deficit.",
+      "evidence": {
+        "kind": "slide",
+        "page": 18,
+        "image": "slides/neuro-l6-peripheral-nerves-p18.webp",
+        "note": "Investigations: EMG and nerve conduction studies, nerve biopsy usually of the sural nerve, then tests to find the cause including blood sugar, collagen vascular screens and creatinine, with genetic testing for hereditary types (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 18)"
+      },
+      "tags": [
+        "peripheral nerves"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q19",
+      "origin": "lecture",
+      "stem": "Which infection does the deck tie to the pure motor axonal form of Guillain-Barre syndrome?",
+      "options": [
+        "Campylobacter jejuni",
+        "Cytomegalovirus, in the respiratory tract",
+        "Mycoplasma pneumoniae, in the chest",
+        "Epstein-Barr virus, in the throat",
+        "Poliovirus, in the gut"
+      ],
+      "answer": 0,
+      "explanation": "The deck attaches C. jejuni to the axonal pure motor form specifically, which is the link the ganglioside antibodies later explain.",
+      "evidence": {
+        "kind": "slide",
+        "page": 19,
+        "image": "slides/neuro-l6-peripheral-nerves-p19.webp",
+        "note": "Aetiology: preceding respiratory or gastrointestinal viral infection in 50 per cent, C. jejuni from stool cultures preceding the pure motor axonal form (AMAN), post-vaccination after swine influenza vaccine, and lymphoma (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 19)"
+      },
+      "tags": [
+        "peripheral nerves"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q20",
+      "origin": "lecture",
+      "stem": "What mechanism does the deck give for Guillain-Barre syndrome?",
+      "options": [
+        "Direct invasion of the nerve roots and cranial nerves by the organism itself, with local inflammation",
+        "Antibodies raised against the infection cross-react with nerve gangliosides",
+        "A toxic effect of bacterial endotoxin on the myelin sheath",
+        "Ischaemia of the nerve from an inflammatory vasculitis",
+        "A hereditary defect in the myelin proteins, unmasked by infection"
+      ],
+      "answer": 1,
+      "explanation": "The deck's account is molecular mimicry: the infecting organism carries antigens close enough to the gangliosides that the antibody raised against it attacks the nerve.",
+      "evidence": {
+        "kind": "slide",
+        "page": 20,
+        "image": "slides/neuro-l6-peripheral-nerves-p20.webp",
+        "note": "Pathogenesis: post-infectious and immune-mediated, with antibodies cross-reacting with gangliosides such as GM1 and GD1b by molecular mimicry, cytokines raising blood-nerve barrier permeability, and complement and macrophages producing demyelination or axonal damage (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 20)"
+      },
+      "tags": [
+        "peripheral nerves"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q21",
+      "origin": "lecture",
+      "stem": "Which clinical pattern does the deck give as the core of Guillain-Barre syndrome?",
+      "options": [
+        "Descending and asymmetrical weakness, with brisk reflexes and an extensor plantar response",
+        "A pure sensory neuropathy of the hands and feet, with normal power",
+        "Ascending, symmetrical, areflexic tetraparesis one to four weeks after an event",
+        "Weakness of one limb with fasciculation and cramp",
+        "Proximal weakness with fatigability and normal reflexes"
+      ],
+      "answer": 2,
+      "explanation": "The deck's four features together are the diagnosis at the bedside: symmetrical, ascending, areflexic, and tetraparetic, with the preceding event in the weeks before.",
+      "evidence": {
+        "kind": "slide",
+        "page": 22,
+        "image": "slides/neuro-l6-peripheral-nerves-p22.webp",
+        "note": "Clinical picture: relatively ascending symmetrical areflexic tetraparesis, with a preceding viral respiratory or gastrointestinal infection, surgery or immunisation one to four weeks before in two thirds, and weakness progressing over one day to four weeks (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 22)"
+      },
+      "tags": [
+        "peripheral nerves"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q22",
+      "origin": "lecture",
+      "stem": "Which cranial nerve lesion does the deck call the commonest in Guillain-Barre syndrome?",
+      "options": [
+        "Bilateral sixth nerve palsy, with diplopia on looking sideways",
+        "Unilateral third nerve palsy, with a fixed dilated pupil",
+        "Bulbar palsy of the twelfth nerve, with tongue wasting",
+        "Bilateral facial paralysis",
+        "Sensorineural deafness in both ears"
+      ],
+      "answer": 3,
+      "explanation": "The deck puts facial palsy first, which is why a symmetrical facial diplegia with areflexia should raise the diagnosis.",
+      "evidence": {
+        "kind": "slide",
+        "page": 23,
+        "image": "slides/neuro-l6-peripheral-nerves-p23.webp",
+        "note": "Cranial nerve lesions in 50 per cent, the commonest bilateral facial paralysis, second the bulbar and masticatory muscles, ocular nerves rarely, papilloedema rare (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 23)"
+      },
+      "tags": [
+        "peripheral nerves"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q23",
+      "origin": "lecture",
+      "stem": "How often does the deck say severe respiratory affection occurs in Guillain-Barre syndrome?",
+      "options": [
+        "In about one in twenty of them",
+        "In about half of them",
+        "In about three quarters of them",
+        "In nearly every case",
+        "In about a quarter of cases"
+      ],
+      "answer": 4,
+      "explanation": "The quarter figure is why the deck puts ICU admission and respiratory monitoring at the centre of management.",
+      "evidence": {
+        "kind": "slide",
+        "page": 24,
+        "image": "slides/neuro-l6-peripheral-nerves-p24.webp",
+        "note": "Severe respiratory affection in 25 per cent, with orthopnoea and tachypnoea; autonomic dysfunction with arrhythmias, blood pressure and pulse abnormalities, flushing, anhydrosis and paralytic ileus (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 24)"
+      },
+      "tags": [
+        "peripheral nerves"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q24",
+      "origin": "lecture",
+      "stem": "What does the deck call the cerebrospinal fluid picture of Guillain-Barre syndrome?",
+      "options": [
+        "Cytoalbuminous dissociation, with protein up and cells normal or only mildly raised",
+        "A raised cell count with a low glucose and a high protein, as in bacterial meningitis",
+        "A normal protein with a raised cell count",
+        "A low protein with a raised cell count",
+        "Blood-stained fluid in every case, from a traumatic tap"
+      ],
+      "answer": 0,
+      "explanation": "The name describes exactly that split between the protein and the cell count, and the deck's caveat is that the first few days can be normal, so a normal tap early does not exclude it.",
+      "evidence": {
+        "kind": "slide",
+        "page": 26,
+        "image": "slides/neuro-l6-peripheral-nerves-p26.webp",
+        "note": "CSF: protein markedly increased up to 2 g/L against a normal of 20 to 40 mg, with normal or mildly increased cells, called cytoalbuminous dissociation, and it may be normal in the first few days (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 26)"
+      },
+      "tags": [
+        "peripheral nerves"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q25",
+      "origin": "lecture",
+      "stem": "When does the deck say plasma exchange is worth doing in Guillain-Barre syndrome?",
+      "options": [
+        "Started only after two weeks of progressive weakness",
+        "Started in the first week; of no value after two weeks",
+        "Started when the patient cannot walk, at any point in the illness",
+        "Started only if immunoglobulins have already failed",
+        "Started only if corticosteroids have failed first"
+      ],
+      "answer": 1,
+      "explanation": "The deck gives both the indication and the window, and the window is the part that gets missed: after two weeks the exchange does nothing.",
+      "evidence": {
+        "kind": "slide",
+        "page": 27,
+        "image": "slides/neuro-l6-peripheral-nerves-p27.webp",
+        "note": "Treatment: plasma exchange shortens the course and reduces the need for ventilation, indicated for inability to walk and for respiratory or bulbar involvement, started in the first week and of no value after two weeks; intravenous immunoglobulin 0.4 g/kg/day for five days; corticosteroids of no benefit (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 27)"
+      },
+      "tags": [
+        "peripheral nerves"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q26",
+      "origin": "lecture",
+      "stem": "How does the deck separate chronic inflammatory demyelinating polyneuropathy from Guillain-Barre syndrome at the bedside?",
+      "options": [
+        "Areflexia, which occurs only in the chronic form",
+        "A raised cerebrospinal fluid protein, which occurs only in the chronic form",
+        "An onset over more than two months, relapsing-remitting or progressive",
+        "Facial weakness, which occurs only in the chronic form",
+        "Respiratory involvement, which occurs only in the chronic form"
+      ],
+      "answer": 2,
+      "explanation": "The deck's discriminator is time: more than two months of progression points to the chronic form, and the treatment follows, with steroids first rather than the exchange and immunoglobulin used in the acute form.",
+      "evidence": {
+        "kind": "slide",
+        "page": 29,
+        "image": "slides/neuro-l6-peripheral-nerves-p29.webp",
+        "note": "CIDP: acquired immune-mediated neuropathy of nerves and roots, relapsing-remitting or progressive, symmetric proximal and distal weakness, onset over more than two months, preceding infection infrequently reported, treated with oral corticosteroids and immunosuppressants, plasma exchange or immunoglobulin in resistant cases (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 29)"
+      },
+      "tags": [
+        "peripheral nerves"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q27",
+      "origin": "lecture",
+      "stem": "Which treatment does the deck give for the burning pain of diabetic neuropathy?",
+      "options": [
+        "Amitriptyline alone, taken at night",
+        "Oral corticosteroids in a tapering course",
+        "Plasma exchange, repeated weekly",
+        "Duloxetine, carbamazepine or gabapentin",
+        "Penicillin G for fourteen days"
+      ],
+      "answer": 3,
+      "explanation": "The deck splits the two pains: the burning takes duloxetine, carbamazepine or gabapentin, and the aching takes amitriptyline.",
+      "evidence": {
+        "kind": "slide",
+        "page": 34,
+        "image": "slides/neuro-l6-peripheral-nerves-p34.webp",
+        "note": "Treatment of diabetic neuropathy: proper control of diabetes, duloxetine, carbamazepine or gabapentin for burning pain, amitriptyline for aching pain, vitamins B1, B6 and B12, vasodilators, physiotherapy (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 34)"
+      },
+      "tags": [
+        "peripheral nerves"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q28",
+      "origin": "lecture",
+      "stem": "Which skeletal deformity does the deck describe in Charcot-Marie-Tooth disease?",
+      "options": [
+        "Pes planus with hallux valgus and forefoot spread",
+        "Genu valgum with recurrent patellar dislocation in adolescence",
+        "Scoliosis alone, with no foot deformity at all",
+        "Acromegalic enlargement of the hands and feet",
+        "Pes cavus with hammer toes and kyphoscoliosis"
+      ],
+      "answer": 4,
+      "explanation": "The foot deformity is part of the picture the deck builds, along with the inverted champagne bottle leg and the early loss of vibration sense.",
+      "evidence": {
+        "kind": "slide",
+        "page": 35,
+        "image": "slides/neuro-l6-peripheral-nerves-p35.webp",
+        "note": "Charcot-Marie-Tooth: inherited polyneuropathy in the first two decades, weakness and wasting from the feet with high arches and hammer toes, peroneal weakness giving the inverted champagne bottle appearance, areflexia at the ankles, loss of vibration sense early, pes cavus and kyphoscoliosis (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 35)"
+      },
+      "tags": [
+        "peripheral nerves"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q29",
+      "origin": "lecture",
+      "stem": "Which sequence does the deck give for diphtheritic neuropathy?",
+      "options": [
+        "Bulbar palsy, then lost accommodation, then a generalised sensorimotor polyneuropathy",
+        "A generalised sensorimotor polyneuropathy first, with the bulbar palsy coming days later",
+        "Optic neuritis first, then a sensory neuropathy",
+        "A single nerve palsy at the wrist, then a generalised neuropathy",
+        "Deafness first, then a proximal weakness spreading to the trunk"
+      ],
+      "answer": 0,
+      "explanation": "The order is what the deck uses to make the diagnosis, with the bulbar palsy and the lost accommodation coming before the generalised neuropathy.",
+      "evidence": {
+        "kind": "slide",
+        "page": 38,
+        "image": "slides/neuro-l6-peripheral-nerves-p38.webp",
+        "note": "Diphtheritic neuropathy: true bulbar palsy within a few days, then paralysis of accommodation with blurred near vision, then a generalised sensorimotor polyneuropathy and diaphragmatic paralysis (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 38)"
+      },
+      "tags": [
+        "peripheral nerves"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q01",
+      "origin": "past-exam",
+      "stem": "The proper treatment used in acute Guillain Barre syndrome is:",
+      "options": [
+        "Corticosteroids",
+        "NSAID",
+        "Intravenous immunoglobulin (IVIG) or plasmapheresis",
+        "IV t-PA",
+        "Donepezil"
+      ],
+      "answer": 2,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 29.",
+      "evidence": {
+        "kind": "slide",
+        "page": 29,
+        "image": "slides/neuro-l6-peripheral-nerves-p29.webp",
+        "note": "awaiting the slide block; render this page and crop to the teaching"
+      },
+      "attribution": "Paper F2, page 5, printed number 108",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q02",
+      "origin": "past-exam",
+      "stem": "Glove and stocking hypothesis is seen with:",
+      "options": [
+        "Polyneuropathy",
+        "Mononeuropathy",
+        "Mononeuropathy multiplex",
+        "Radiculopathy",
+        "Myelopathy"
+      ],
+      "answer": 0,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 16.",
+      "evidence": {
+        "kind": "slide",
+        "page": 16,
+        "image": "slides/neuro-l6-peripheral-nerves-p16.webp",
+        "note": "awaiting the slide block; render this page and crop to the teaching"
+      },
+      "attribution": "Paper F3, page 4, printed number 108",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q03",
+      "origin": "past-exam",
+      "stem": "Macrocytic anemia and peripheral neuropathy are symptoms of:",
+      "options": [
+        "iron deficiency anemia",
+        "vitamin b12 deficiency",
+        "sickle cell anemia",
+        "congenital spherocytosis",
+        "aplastic anemia"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 13.",
+      "evidence": {
+        "kind": "slide",
+        "page": 13,
+        "image": "slides/neuro-l6-peripheral-nerves-p13.webp",
+        "note": "awaiting the slide block; render this page and crop to the teaching"
+      },
+      "attribution": "Paper F3, page 8, printed number 120",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q04",
+      "origin": "past-exam",
+      "stem": "Respiratory failure could be an acute clinical presentation of which of the following disorders:",
+      "options": [
+        "Guillain Barre",
+        "Neuroleptic malignant syndrome",
+        "Dorsal transverse myelitis",
+        "Hypokalemic periodic muscle paralysis",
+        "Diabetic neuropathy"
+      ],
+      "answer": 0,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 19.",
+      "evidence": {
+        "kind": "slide",
+        "page": 19,
+        "image": "slides/neuro-l6-peripheral-nerves-p19.webp",
+        "note": "awaiting the slide block; render this page and crop to the teaching"
+      },
+      "attribution": "Dr Helmy bank, page 31, printed number 1",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q05",
+      "origin": "past-exam",
+      "stem": "Perforating ulcer in the sole of the foot is found in all the following Except:",
+      "options": [
+        "Diabetic nephropathy",
+        "Raynaud's disease",
+        "Leprosy",
+        "Tabes dorsalis",
+        "Long-standing rheumatoid arthritis with foot deformity"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 17.",
+      "evidence": {
+        "kind": "slide",
+        "page": 17,
+        "image": "slides/neuro-l6-peripheral-nerves-p17.webp",
+        "note": "awaiting the slide block; render this page and crop to the teaching"
+      },
+      "attribution": "Dr Helmy bank, page 31, printed number 4",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q06",
+      "origin": "past-exam",
+      "stem": "In diabetic polyneuropathy, which statement is correct:",
+      "options": [
+        "Usually starts with numbness of one hand",
+        "The commonest form is the motor polyneuropathy",
+        "The pathophysiology is usually direct trauma to the nerves",
+        "Vibration sense is usually intact even in advanced cases",
+        "Usually starts by burning sensation in both feet"
+      ],
+      "answer": 4,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 31.",
+      "evidence": {
+        "kind": "slide",
+        "page": 31,
+        "image": "slides/neuro-l6-peripheral-nerves-p31.webp",
+        "note": "awaiting the slide block; render this page and crop to the teaching"
+      },
+      "attribution": "Dr Helmy bank, page 32, printed number 7",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q07",
+      "origin": "past-exam",
+      "stem": "Which of the following is typical of diabetic neuropathy:",
+      "options": [
+        "Distal symmetrical sensory more than motor small fiber neuropathy with stocking hypothesis",
+        "Pure motor distal neuropathy",
+        "Proximal more than distal sensory motor neuropathy",
+        "Asymmetrical proximal neuropathy",
+        "Pure upper extremity neuropathy with glove hypothesis"
+      ],
+      "answer": 0,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 31.",
+      "evidence": {
+        "kind": "slide",
+        "page": 31,
+        "image": "slides/neuro-l6-peripheral-nerves-p31.webp",
+        "note": "awaiting the slide block; render this page and crop to the teaching"
+      },
+      "attribution": "Dr Helmy bank, page 32, printed number 8",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q08",
+      "origin": "past-exam",
+      "stem": "The management of choice in case of Guillain Barre syndrome is:",
+      "options": [
+        "acetyl salicylic acid",
+        "IV thrombolysis",
+        "IV methyl prednisolone",
+        "Plasmapheresis or IVIG",
+        "New oral anticoagulants"
+      ],
+      "answer": 3,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 29.",
+      "evidence": {
+        "kind": "slide",
+        "page": 29,
+        "image": "slides/neuro-l6-peripheral-nerves-p29.webp",
+        "note": "awaiting the slide block; render this page and crop to the teaching"
+      },
+      "attribution": "Dr Helmy bank, page 32, printed number 9",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q09",
+      "origin": "past-exam",
+      "stem": "Which is correct regarding Charcot-Marie Tooth disease HSMN type:",
+      "options": [
+        "No role of inheritance in the disease",
+        "Usually X-linked",
+        "There is no skeletal deformity in its full clinical picture",
+        "The lower limbs are exclusively affected with sparing the upper limbs",
+        "It is an autosomal dominant disease"
+      ],
+      "answer": 4,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 35.",
+      "evidence": {
+        "kind": "slide",
+        "page": 35,
+        "image": "slides/neuro-l6-peripheral-nerves-p35.webp",
+        "note": "awaiting the slide block; render this page and crop to the teaching"
+      },
+      "attribution": "Dr Helmy bank, page 33, printed number 11",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q10",
+      "origin": "past-exam",
+      "stem": "Which is correct regarding Diabetic neuropathy:",
+      "options": [
+        "The common presentation is motor neuropathy",
+        "No autonomic manifestation at all",
+        "The symptoms are mainly sensory at the beginning and start at the feet",
+        "It is usually proximal more than distal",
+        "Steroids are the best treatment"
+      ],
+      "answer": 2,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 31.",
+      "evidence": {
+        "kind": "slide",
+        "page": 31,
+        "image": "slides/neuro-l6-peripheral-nerves-p31.webp",
+        "note": "awaiting the slide block; render this page and crop to the teaching"
+      },
+      "attribution": "Dr Helmy bank, page 33, printed number 12",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q11",
+      "origin": "past-exam",
+      "stem": "In Axonal Neuropathy:",
+      "options": [
+        "The nerve conduction is markedly diminished",
+        "The recovery is very rapid compared with demyelinating neuropathy",
+        "The amplitude of the CMAP is usually deformed and diminished",
+        "It usually occurs due to disruption of the myelin sheath",
+        "Conduction block with a normal amplitude across the affected segment"
+      ],
+      "answer": 2,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 26.",
+      "evidence": {
+        "kind": "slide",
+        "page": 26,
+        "image": "slides/neuro-l6-peripheral-nerves-p26.webp",
+        "note": "awaiting the slide block; render this page and crop to the teaching"
+      },
+      "attribution": "Dr Helmy bank, page 33, printed number 13",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q12",
+      "origin": "past-exam",
+      "stem": "Which of following is not character of diabetic sensory motor polyneuropathy",
+      "options": [
+        "Motor more than sensory",
+        "Lost ankle reflex",
+        "Stocking and glove hypothesthesia",
+        "Impaired deep sensation",
+        "Autonomic neuropathy may occur"
+      ],
+      "answer": 0,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 31.",
+      "evidence": {
+        "kind": "slide",
+        "page": 31,
+        "image": "slides/neuro-l6-peripheral-nerves-p31.webp",
+        "note": "awaiting the slide block; render this page and crop to the teaching"
+      },
+      "attribution": "Dr Helmy bank, page 33, printed number 14",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l6-peripheral-nerves-q13",
+      "origin": "past-exam",
+      "stem": "Ataxia is worse with closed eye in:",
+      "options": [
+        "Sensory ataxia",
+        "Cerebellar ataxia",
+        "Friedreich's ataxia",
+        "Multiple sclerosis",
+        "Vestibular ataxia"
+      ],
+      "answer": 0,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 16.",
+      "evidence": {
+        "kind": "slide",
+        "page": 16,
+        "image": "slides/neuro-l6-peripheral-nerves-p16.webp",
+        "note": "awaiting the slide block; render this page and crop to the teaching"
+      },
+      "attribution": "Dr Helmy bank, page 38, printed number 7",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    }
+  ]
+}

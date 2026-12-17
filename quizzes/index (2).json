@@ -1,0 +1,173 @@
+{
+  "schema": "mb-quiz-index/1",
+  "generated_at": "2026-12-17T02:07:56.013Z",
+  "quiz_count": 13,
+  "question_count": 244,
+  "quizzes": [
+    {
+      "quiz_id": "cardio-l1-pericardial-diseases",
+      "subject": "Cardiology",
+      "lecture_no": 1,
+      "title": "Pericardial Diseases",
+      "question_count": 13,
+      "origins": {
+        "lecture": 13
+      },
+      "has_recording": true,
+      "file": "cardio-l1-pericardial-diseases.json"
+    },
+    {
+      "quiz_id": "cardio-l6-infective-endocarditis",
+      "subject": "Cardiology",
+      "lecture_no": 6,
+      "title": "Infective Endocarditis",
+      "question_count": 12,
+      "origins": {
+        "lecture": 12
+      },
+      "has_recording": true,
+      "file": "cardio-l6-infective-endocarditis.json"
+    },
+    {
+      "quiz_id": "endo-l1-diabetes-mellitus",
+      "subject": "Endocrinology",
+      "lecture_no": 1,
+      "title": "Diabetes Mellitus",
+      "question_count": 13,
+      "origins": {
+        "lecture": 13
+      },
+      "has_recording": true,
+      "file": "endo-l1-diabetes-mellitus.json"
+    },
+    {
+      "quiz_id": "endo-l11-pituitary-disorders-acromegaly",
+      "subject": "Endocrinology",
+      "lecture_no": 11,
+      "title": "Pituitary Disorders (Acromegaly)",
+      "question_count": 11,
+      "origins": {
+        "lecture": 11
+      },
+      "has_recording": true,
+      "file": "endo-l11-pituitary-disorders-acromegaly.json"
+    },
+    {
+      "quiz_id": "neuro-stroke-ischemic",
+      "subject": "Neurology",
+      "lecture_no": 1,
+      "title": "Stroke (ischemic) - student-channel recording, full-length coverage",
+      "question_count": 24,
+      "origins": {
+        "lecture": 19,
+        "past-exam": 5
+      },
+      "has_recording": true,
+      "file": "neuro-stroke-ischemic.json"
+    },
+    {
+      "quiz_id": "neuro-l5-spinal-cord",
+      "subject": "Neurology",
+      "lecture_no": 5,
+      "title": "Diseases of the Spinal Cord - student-channel recording, full-length coverage",
+      "question_count": 8,
+      "origins": {
+        "lecture": 6,
+        "past-exam": 2
+      },
+      "has_recording": true,
+      "file": "neuro-l5-spinal-cord.json"
+    },
+    {
+      "quiz_id": "neuro-l6-peripheral-nerves",
+      "subject": "Neurology",
+      "lecture_no": 6,
+      "title": "Diseases of the Peripheral Nerves - lecturer's deck with past-paper questions, no recording",
+      "question_count": 29,
+      "origins": {
+        "lecture": 16,
+        "past-exam": 13
+      },
+      "has_recording": false,
+      "file": "neuro-l6-peripheral-nerves.json"
+    },
+    {
+      "quiz_id": "neuro-l8-movement-disorders",
+      "subject": "Neurology",
+      "lecture_no": 8,
+      "title": "Movement Disorders - student-channel recording, partial coverage",
+      "question_count": 24,
+      "origins": {
+        "lecture": 10,
+        "past-exam": 14
+      },
+      "has_recording": true,
+      "file": "neuro-l8-movement-disorders.json"
+    },
+    {
+      "quiz_id": "neuro-l9-infections-of-the-nervous-system",
+      "subject": "Neurology",
+      "lecture_no": 9,
+      "title": "Infections of the Nervous System",
+      "question_count": 17,
+      "origins": {
+        "lecture": 14,
+        "past-exam": 3
+      },
+      "has_recording": true,
+      "file": "neuro-l9-infections-of-the-nervous-system.json"
+    },
+    {
+      "quiz_id": "neuro-l10-coma",
+      "subject": "Neurology",
+      "lecture_no": 10,
+      "title": "Coma - recording to 6 minutes, remainder from the lecturer's deck",
+      "question_count": 21,
+      "origins": {
+        "lecture": 20,
+        "past-exam": 1
+      },
+      "has_recording": true,
+      "file": "neuro-l10-coma.json"
+    },
+    {
+      "quiz_id": "neuro-l11-dementia",
+      "subject": "Neurology",
+      "lecture_no": 11,
+      "title": "Dementia - recording to 25 minutes, remainder from the lecturer's deck",
+      "question_count": 25,
+      "origins": {
+        "lecture": 22,
+        "past-exam": 3
+      },
+      "has_recording": true,
+      "file": "neuro-l11-dementia.json"
+    },
+    {
+      "quiz_id": "neuro-l12-radiology",
+      "subject": "Neurology",
+      "lecture_no": 12,
+      "title": "Radiology in Neurology - recording to 13 minutes, remainder from the lecturer's deck",
+      "question_count": 23,
+      "origins": {
+        "lecture": 23
+      },
+      "has_recording": true,
+      "file": "neuro-l12-radiology.json"
+    },
+    {
+      "quiz_id": "neuro-l13-headache",
+      "subject": "Neurology",
+      "lecture_no": 13,
+      "title": "Headache - recording to 27 minutes, remainder from the lecturer's deck",
+      "question_count": 24,
+      "origins": {
+        "lecture": 23,
+        "past-exam": 1
+      },
+      "has_recording": true,
+      "file": "neuro-l13-headache.json"
+    }
+  ],
+  "batch_note": "Thirteen lectures, every question with five options. Where the recording stops early the rest comes from the lecturer's deck, and each such question shows the deck page it rests on."
+}
