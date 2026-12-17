@@ -1,0 +1,222 @@
+{
+  "schema": "mb-quiz-student/1",
+  "quiz_id": "neuro-l11-dementia",
+  "subject": "Neurology",
+  "lecture": {
+    "lecture_no": 11,
+    "title": "Dementia (partial coverage: first 25 minutes)",
+    "recording": {
+      "provider": "spotify",
+      "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A"
+    }
+  },
+  "questions": [
+    {
+      "id": "neuro-l11-dementia-q01",
+      "origin": "lecture",
+      "stem": "Beyond affecting more than one cognitive domain, what must the decline do before the lecturer will call it dementia?",
+      "options": [
+        "Produce hallucinations and aggression late in the illness",
+        "Raise the patient's IQ above his previous level",
+        "Impair the patient's occupational or social functioning",
+        "Cause focal weakness on one side of the body"
+      ],
+      "answer": 2,
+      "explanation": "Dementia has to interfere with work or social life: a patient who cannot hold the job or run the house has the functional loss. Hallucinations come later in the illness, and the rest are not part of the definition.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=184",
+        "start_s": 183,
+        "end_s": 198
+      },
+      "tags": [
+        "definition"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l11-dementia-q02",
+      "origin": "lecture",
+      "stem": "What does the lecturer require of the patient's baseline before the decline can count as dementia?",
+      "options": [
+        "A documented family history of Alzheimer disease in a parent",
+        "A fall from a previously higher level of function",
+        "An abnormal EEG showing diffuse slowing",
+        "A CT scan showing generalised cerebral atrophy"
+      ],
+      "answer": 1,
+      "explanation": "The patient has to have been somewhere and come down from it; someone who was never at that level is not demented. Family history and imaging are not the criterion.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=223",
+        "start_s": 222,
+        "end_s": 226
+      },
+      "tags": [
+        "definition"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l11-dementia-q03",
+      "origin": "lecture",
+      "stem": "Which set does the lecturer give as the cognitive domains dementia affects?",
+      "options": [
+        "Memory, reasoning, visuospatial ability and language",
+        "Gait, tone, reflexes and muscle power in all four limbs",
+        "Mood, sleep, appetite, libido and energy levels",
+        "Vision, hearing, smell and taste on both sides"
+      ],
+      "answer": 0,
+      "explanation": "These are the higher cognitive functions, and the diagnosis needs a deficit in at least two of them. The other lists are motor, psychiatric and sensory findings.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=310",
+        "start_s": 309,
+        "end_s": 329
+      },
+      "tags": [
+        "domains"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l11-dementia-q04",
+      "origin": "lecture",
+      "stem": "What separates mild cognitive impairment from dementia in the lecturer's account?",
+      "options": [
+        "It progresses to dementia within a year in most patients",
+        "It affects memory and spares the other domains",
+        "Daily functioning is not significantly impaired",
+        "It reverses once the underlying cause is treated"
+      ],
+      "answer": 2,
+      "explanation": "In mild cognitive impairment the cognitive decline is measurable but the patient still manages occupationally and socially. Progression is possible, not certain, and it is not restricted to memory.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=411",
+        "start_s": 411,
+        "end_s": 415
+      },
+      "tags": [
+        "mci"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-q05",
+      "origin": "lecture",
+      "stem": "Which conversion figure does the lecturer quote for amnestic mild cognitive impairment?",
+      "options": [
+        "About 5 per cent of patients",
+        "About 15 per cent",
+        "About 40 per cent of patients",
+        "About 70 per cent of patients"
+      ],
+      "answer": 1,
+      "explanation": "He puts the conversion figure at about 15 per cent and stresses that he cannot predict which patient will convert. He does not attach a time frame; published annual conversion rates run around 10 to 15 per cent in memory clinics and 7 to 10 per cent in community samples, which is guidance rather than his wording.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=459",
+        "start_s": 459,
+        "end_s": 465
+      },
+      "tags": [
+        "mci"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "neuro-l11-dementia-q06",
+      "origin": "lecture",
+      "stem": "Before calling a failure to recognise a familiar object agnosia, what does the lecturer say must be intact?",
+      "options": [
+        "Visual acuity alone",
+        "The ability to name the object when it is shown",
+        "Perception, memory, language and intelligence",
+        "Motor power and coordination of the hands"
+      ],
+      "answer": 2,
+      "explanation": "Agnosia is a recognition failure with the other functions preserved; if memory or language is the problem the patient has not recognised the object for that reason instead.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=727",
+        "start_s": 727,
+        "end_s": 742
+      },
+      "tags": [
+        "agnosia"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-q07",
+      "origin": "lecture",
+      "stem": "How does the lecturer separate pseudodementia from dementia at the bedside?",
+      "options": [
+        "The pseudodementia patient is unaware of the deficit and blames the family for everything",
+        "The pseudodementia patient has focal neurological signs on examination",
+        "The pseudodementia patient deteriorates steadily over several years",
+        "The pseudodementia patient complains of memory loss while testing is normal"
+      ],
+      "answer": 3,
+      "explanation": "The pseudodementia patient complains and performs, usually with depression behind it; the demented patient denies the problem and blames the family. The onset over months and the preserved examination also separate them.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=794",
+        "start_s": 793,
+        "end_s": 801
+      },
+      "tags": [
+        "pseudodementia"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-q08",
+      "origin": "lecture",
+      "stem": "Which pair does the lecturer put in the cortical group of dementias?",
+      "options": [
+        "Alzheimer disease and frontotemporal dementia",
+        "Vascular dementia and hydrocephalus",
+        "Vitamin B12 deficiency and untreated hypothyroidism",
+        "Huntington disease and Wilson disease"
+      ],
+      "answer": 0,
+      "explanation": "Cortical dementias are the neurodegenerative pair, Alzheimer and frontotemporal. The subcortical group is where he puts the vascular, metabolic, endocrine and hydrocephalic causes.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=1352",
+        "start_s": 1351,
+        "end_s": 1360
+      },
+      "tags": [
+        "classification"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-q09",
+      "origin": "lecture",
+      "stem": "Which lobes does the lecturer say frontotemporal dementia affects?",
+      "options": [
+        "Parietal and occipital lobes",
+        "The whole cortex diffusely from the start",
+        "The basal ganglia and cerebellum",
+        "Frontal and temporal lobes"
+      ],
+      "answer": 3,
+      "explanation": "Frontotemporal dementia is named for its distribution: frontal and temporal lobes, unlike the diffuse cortical involvement of Alzheimer disease.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=1042",
+        "start_s": 1041,
+        "end_s": 1052
+      },
+      "tags": [
+        "classification"
+      ],
+      "difficulty": "easy"
+    }
+  ]
+}
