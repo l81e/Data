@@ -1,0 +1,222 @@
+{
+  "schema": "mb-quiz-student/1",
+  "quiz_id": "neuro-l12-radiology",
+  "subject": "Neurology",
+  "lecture": {
+    "lecture_no": 12,
+    "title": "Radiology in Neurology (partial coverage: first 13 minutes)",
+    "recording": {
+      "provider": "spotify",
+      "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY"
+    }
+  },
+  "questions": [
+    {
+      "id": "neuro-l12-radiology-q01",
+      "origin": "lecture",
+      "stem": "Working up an axial CT from the skull base, which ventricle does the lecturer meet first?",
+      "options": [
+        "The lateral ventricle",
+        "The third ventricle",
+        "The fourth ventricle",
+        "The aqueduct of Sylvius"
+      ],
+      "answer": 2,
+      "explanation": "Ascending from the skull base the fourth ventricle comes first, then the aqueduct, then the third ventricle, and the lateral ventricles last before the parenchyma gives way to the vertex.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=135",
+        "start_s": 134,
+        "end_s": 144
+      },
+      "tags": [
+        "ct anatomy"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l12-radiology-q02",
+      "origin": "lecture",
+      "stem": "When parenchyma first appears at the skull base level, which lobe is it?",
+      "options": [
+        "The frontal lobe",
+        "The temporal lobe",
+        "The occipital lobe",
+        "The parietal lobe"
+      ],
+      "answer": 1,
+      "explanation": "The first parenchyma seen, sitting between bone, is the temporal lobe on both sides; below that level there is only bone and the cerebellum.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=189",
+        "start_s": 189,
+        "end_s": 196
+      },
+      "tags": [
+        "ct anatomy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q03",
+      "origin": "lecture",
+      "stem": "How does the lecturer say you know the slice has reached the midbrain?",
+      "options": [
+        "The lateral ventricles come into view",
+        "Bone disappears from between the parenchyma",
+        "The cerebellum appears for the first time",
+        "The third ventricle disappears completely"
+      ],
+      "answer": 1,
+      "explanation": "When no bone is left between the parenchyma and only the surrounding skull remains, the slice is at the midbrain. Bone between parenchyma is the skull base level.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=223",
+        "start_s": 222,
+        "end_s": 226
+      },
+      "tags": [
+        "ct anatomy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q04",
+      "origin": "lecture",
+      "stem": "What does widening of the slit-like third ventricle indicate?",
+      "options": [
+        "Hydrocephalus",
+        "A thalamic infarct",
+        "Normal ageing",
+        "A subdural haematoma"
+      ],
+      "answer": 0,
+      "explanation": "The third ventricle normally looks like a slit; once it balloons the lecturer reads hydrocephalus.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=262",
+        "start_s": 262,
+        "end_s": 265
+      },
+      "tags": [
+        "ct anatomy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q05",
+      "origin": "lecture",
+      "stem": "A haemorrhage in the site the lecturer points to beside the third ventricle is named what?",
+      "options": [
+        "A thalamic haematoma",
+        "A cerebellar haematoma",
+        "A subarachnoid haemorrhage",
+        "An epidural haematoma"
+      ],
+      "answer": 0,
+      "explanation": "That site is the thalamus, and he calls the lesion a thalamic haematoma; slightly above it the same bleed would be a basal ganglia haematoma.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=348",
+        "start_s": 348,
+        "end_s": 351
+      },
+      "tags": [
+        "lesion naming"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q06",
+      "origin": "lecture",
+      "stem": "A whole hemisphere is infarcted apart from the occipital region. Which artery does the lecturer name?",
+      "options": [
+        "The posterior cerebral artery",
+        "The basilar artery",
+        "The posterior inferior cerebellar artery",
+        "The internal carotid artery"
+      ],
+      "answer": 3,
+      "explanation": "Frontal, parietal and temporal involvement with the occipital lobe spared is the anterior circulation, so the internal carotid artery. Occipital infarction alone would be the posterior cerebral artery.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=474",
+        "start_s": 474,
+        "end_s": 481
+      },
+      "tags": [
+        "vascular territory"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q07",
+      "origin": "lecture",
+      "stem": "On CT, how does the lecturer describe the density of ischaemia and haemorrhage?",
+      "options": [
+        "Ischaemia is hyperdense and haemorrhage is hypodense",
+        "Both are hyperdense in the acute phase",
+        "Ischaemia is hypodense and haemorrhage is hyperdense",
+        "Both stay hypodense until a week has passed"
+      ],
+      "answer": 2,
+      "explanation": "Blood is white on CT and infarcted tissue is darker, so haemorrhage is hyperdense and ischaemia hypodense. He uses that pair to sort the two before anything else.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=526",
+        "start_s": 526,
+        "end_s": 532
+      },
+      "tags": [
+        "density"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l12-radiology-q08",
+      "origin": "lecture",
+      "stem": "Besides describing the lesion itself, what does the lecturer insist must be reported on a scan like this?",
+      "options": [
+        "The size of the ventricles",
+        "The density of the skull vault",
+        "The position of the eyes",
+        "Midline shift between the hemispheres"
+      ],
+      "answer": 3,
+      "explanation": "Midline shift is a structure he says must be commented on, because a large lesion pushes the hemispheres across and that changes how urgent the picture is.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=636",
+        "start_s": 636,
+        "end_s": 640
+      },
+      "tags": [
+        "reporting"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l12-radiology-q09",
+      "origin": "lecture",
+      "stem": "A hyperdense area that runs into the ventricles is described how?",
+      "options": [
+        "A pure intraventricular haematoma",
+        "A subarachnoid haemorrhage",
+        "An intraventricular extension of the haematoma",
+        "A subdural collection over the cortex"
+      ],
+      "answer": 2,
+      "explanation": "He calls that intraventricular extension rather than a pure intraventricular haematoma, because the bleed started in the parenchyma and reached the ventricle.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/4cY1CsEb8cGUEZQNx8b5EY?t=628",
+        "start_s": 628,
+        "end_s": 632
+      },
+      "tags": [
+        "lesion naming"
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}
