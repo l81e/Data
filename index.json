@@ -1,0 +1,407 @@
+{
+ "schema": "mb-quiz-index/1",
+ "generated_at": "2026-12-17T02:53:39.000Z",
+ "quiz_count": 31,
+ "question_count": 627,
+ "quizzes": [
+  {
+   "quiz_id": "cardio-l1-pericardial-diseases",
+   "subject": "Cardiology",
+   "lecture_no": 1,
+   "title": "Pericardial Diseases",
+   "question_count": 13,
+   "origins": {
+    "lecture": 13
+   },
+   "has_recording": true,
+   "file": "cardio-l1-pericardial-diseases.json"
+  },
+  {
+   "quiz_id": "cardio-l2-ischemic-heart-disease",
+   "subject": "Cardiology",
+   "lecture_no": 2,
+   "title": "Ischaemic Heart Disease",
+   "question_count": 20,
+   "origins": {
+    "bank": 15,
+    "lecture": 5
+   },
+   "has_recording": false,
+   "file": "cardio-l2-ischemic-heart-disease.json"
+  },
+  {
+   "quiz_id": "cardio-l3-acute-coronary-syndrome",
+   "subject": "Cardiology",
+   "lecture_no": 3,
+   "title": "Acute Coronary Syndrome",
+   "question_count": 19,
+   "origins": {
+    "bank": 13,
+    "lecture": 6
+   },
+   "has_recording": false,
+   "file": "cardio-l3-acute-coronary-syndrome.json"
+  },
+  {
+   "quiz_id": "cardio-l4-hypertension",
+   "subject": "Cardiology",
+   "lecture_no": 4,
+   "title": "Hypertension",
+   "question_count": 20,
+   "origins": {
+    "bank": 14,
+    "lecture": 6
+   },
+   "has_recording": false,
+   "file": "cardio-l4-hypertension.json"
+  },
+  {
+   "quiz_id": "cardio-l5-heart-failure",
+   "subject": "Cardiology",
+   "lecture_no": 5,
+   "title": "Heart Failure",
+   "question_count": 17,
+   "origins": {
+    "bank": 13,
+    "lecture": 4
+   },
+   "has_recording": false,
+   "file": "cardio-l5-heart-failure.json"
+  },
+  {
+   "quiz_id": "cardio-l6-infective-endocarditis",
+   "subject": "Cardiology",
+   "lecture_no": 6,
+   "title": "Infective Endocarditis",
+   "question_count": 12,
+   "origins": {
+    "lecture": 12
+   },
+   "has_recording": true,
+   "file": "cardio-l6-infective-endocarditis.json"
+  },
+  {
+   "quiz_id": "cardio-l7-aortic-pulmonary-valve-disease",
+   "subject": "Cardiology",
+   "lecture_no": 7,
+   "title": "Aortic and Pulmonary Valve Disease",
+   "question_count": 17,
+   "origins": {
+    "bank": 14,
+    "lecture": 3
+   },
+   "has_recording": false,
+   "file": "cardio-l7-aortic-pulmonary-valve-disease.json"
+  },
+  {
+   "quiz_id": "cardio-l8-mitral-tricuspid-valve-disease",
+   "subject": "Cardiology",
+   "lecture_no": 8,
+   "title": "Mitral and Tricuspid Valve Disease",
+   "question_count": 19,
+   "origins": {
+    "bank": 14,
+    "lecture": 5
+   },
+   "has_recording": false,
+   "file": "cardio-l8-mitral-tricuspid-valve-disease.json"
+  },
+  {
+   "quiz_id": "cardio-l9-arrhythmia",
+   "subject": "Cardiology",
+   "lecture_no": 9,
+   "title": "Arrhythmia",
+   "question_count": 19,
+   "origins": {
+    "bank": 14,
+    "lecture": 5
+   },
+   "has_recording": false,
+   "file": "cardio-l9-arrhythmia.json"
+  },
+  {
+   "quiz_id": "endo-l1-diabetes-mellitus",
+   "subject": "Endocrinology",
+   "lecture_no": 1,
+   "title": "Diabetes Mellitus",
+   "question_count": 13,
+   "origins": {
+    "lecture": 13
+   },
+   "has_recording": true,
+   "file": "endo-l1-diabetes-mellitus.json"
+  },
+  {
+   "quiz_id": "endo-l2-chronic-complications",
+   "subject": "Endocrinology",
+   "lecture_no": 2,
+   "title": "Chronic Complications of Diabetes Mellitus",
+   "question_count": 30,
+   "origins": {
+    "bank": 14,
+    "lecture": 16
+   },
+   "has_recording": false,
+   "file": "endo-l2-chronic-complications.json"
+  },
+  {
+   "quiz_id": "endo-l3-acute-complications",
+   "subject": "Endocrinology",
+   "lecture_no": 3,
+   "title": "Acute Complications of Diabetes Mellitus",
+   "question_count": 29,
+   "origins": {
+    "bank": 13,
+    "lecture": 16
+   },
+   "has_recording": false,
+   "file": "endo-l3-acute-complications.json"
+  },
+  {
+   "quiz_id": "endo-l4-obesity-dyslipidemia",
+   "subject": "Endocrinology",
+   "lecture_no": 4,
+   "title": "Obesity and Dyslipidaemia",
+   "question_count": 26,
+   "origins": {
+    "bank": 10,
+    "lecture": 16
+   },
+   "has_recording": false,
+   "file": "endo-l4-obesity-dyslipidemia.json"
+  },
+  {
+   "quiz_id": "endo-l5-thyrotoxicosis-graves",
+   "subject": "Endocrinology",
+   "lecture_no": 5,
+   "title": "Thyrotoxicosis and Graves' Disease",
+   "question_count": 27,
+   "origins": {
+    "bank": 10,
+    "lecture": 17
+   },
+   "has_recording": false,
+   "file": "endo-l5-thyrotoxicosis-graves.json"
+  },
+  {
+   "quiz_id": "endo-l6-hypothyroidism",
+   "subject": "Endocrinology",
+   "lecture_no": 6,
+   "title": "Hypothyroidism",
+   "question_count": 22,
+   "origins": {
+    "bank": 12,
+    "lecture": 10
+   },
+   "has_recording": false,
+   "file": "endo-l6-hypothyroidism.json"
+  },
+  {
+   "quiz_id": "endo-l8-hypocalcemia",
+   "subject": "Endocrinology",
+   "lecture_no": 8,
+   "title": "Hypocalcaemia and Hypoparathyroidism",
+   "question_count": 18,
+   "origins": {
+    "bank": 12,
+    "lecture": 6
+   },
+   "has_recording": false,
+   "file": "endo-l8-hypocalcemia.json"
+  },
+  {
+   "quiz_id": "endo-l9-suprarenal-disorders",
+   "subject": "Endocrinology",
+   "lecture_no": 9,
+   "title": "Suprarenal Gland Disorders",
+   "question_count": 17,
+   "origins": {
+    "bank": 12,
+    "lecture": 5
+   },
+   "has_recording": false,
+   "file": "endo-l9-suprarenal-disorders.json"
+  },
+  {
+   "quiz_id": "endo-l11-pituitary-disorders-acromegaly",
+   "subject": "Endocrinology",
+   "lecture_no": 11,
+   "title": "Pituitary Disorders (Acromegaly)",
+   "question_count": 11,
+   "origins": {
+    "lecture": 11
+   },
+   "has_recording": true,
+   "file": "endo-l11-pituitary-disorders-acromegaly.json"
+  },
+  {
+   "quiz_id": "neuro-stroke-ischemic",
+   "subject": "Neurology",
+   "lecture_no": 1,
+   "title": "Stroke (ischemic) - student-channel recording, full-length coverage",
+   "question_count": 24,
+   "origins": {
+    "lecture": 19,
+    "past-exam": 5
+   },
+   "has_recording": true,
+   "file": "neuro-stroke-ischemic.json"
+  },
+  {
+   "quiz_id": "neuro-l2-stroke",
+   "subject": "Neurology",
+   "lecture_no": 2,
+   "title": "Stroke (haemorrhagic)",
+   "question_count": 22,
+   "origins": {
+    "lecture": 13,
+    "past-exam": 9
+   },
+   "has_recording": false,
+   "file": "neuro-l2-stroke.json"
+  },
+  {
+   "quiz_id": "neuro-l3-multiple-sclerosis",
+   "subject": "Neurology",
+   "lecture_no": 3,
+   "title": "Multiple Sclerosis",
+   "question_count": 19,
+   "origins": {
+    "lecture": 12,
+    "past-exam": 7
+   },
+   "has_recording": false,
+   "file": "neuro-l3-multiple-sclerosis.json"
+  },
+  {
+   "quiz_id": "neuro-l4-epilepsy",
+   "subject": "Neurology",
+   "lecture_no": 4,
+   "title": "Epilepsy",
+   "question_count": 23,
+   "origins": {
+    "past-exam": 11,
+    "lecture": 12
+   },
+   "has_recording": false,
+   "file": "neuro-l4-epilepsy.json"
+  },
+  {
+   "quiz_id": "neuro-l5-spinal-cord",
+   "subject": "Neurology",
+   "lecture_no": 5,
+   "title": "Diseases of the Spinal Cord - student-channel recording, full-length coverage",
+   "question_count": 8,
+   "origins": {
+    "lecture": 6,
+    "past-exam": 2
+   },
+   "has_recording": true,
+   "file": "neuro-l5-spinal-cord.json"
+  },
+  {
+   "quiz_id": "neuro-l6-peripheral-nerves",
+   "subject": "Neurology",
+   "lecture_no": 6,
+   "title": "Diseases of the Peripheral Nerves - lecturer's deck with past-paper questions, no recording",
+   "question_count": 29,
+   "origins": {
+    "lecture": 16,
+    "past-exam": 13
+   },
+   "has_recording": false,
+   "file": "neuro-l6-peripheral-nerves.json"
+  },
+  {
+   "quiz_id": "neuro-l7-muscles-and-nmj",
+   "subject": "Neurology",
+   "lecture_no": 7,
+   "title": "Diseases of the Muscles and Neuromuscular Junction",
+   "question_count": 19,
+   "origins": {
+    "past-exam": 7,
+    "lecture": 12
+   },
+   "has_recording": false,
+   "file": "neuro-l7-muscles-and-nmj.json"
+  },
+  {
+   "quiz_id": "neuro-l8-movement-disorders",
+   "subject": "Neurology",
+   "lecture_no": 8,
+   "title": "Movement Disorders - student-channel recording, partial coverage",
+   "question_count": 24,
+   "origins": {
+    "lecture": 10,
+    "past-exam": 14
+   },
+   "has_recording": true,
+   "file": "neuro-l8-movement-disorders.json"
+  },
+  {
+   "quiz_id": "neuro-l9-infections-of-the-nervous-system",
+   "subject": "Neurology",
+   "lecture_no": 9,
+   "title": "Infections of the Nervous System",
+   "question_count": 17,
+   "origins": {
+    "lecture": 14,
+    "past-exam": 3
+   },
+   "has_recording": true,
+   "file": "neuro-l9-infections-of-the-nervous-system.json"
+  },
+  {
+   "quiz_id": "neuro-l10-coma",
+   "subject": "Neurology",
+   "lecture_no": 10,
+   "title": "Coma - recording to 6 minutes, remainder from the lecturer's deck",
+   "question_count": 21,
+   "origins": {
+    "lecture": 20,
+    "past-exam": 1
+   },
+   "has_recording": true,
+   "file": "neuro-l10-coma.json"
+  },
+  {
+   "quiz_id": "neuro-l11-dementia",
+   "subject": "Neurology",
+   "lecture_no": 11,
+   "title": "Dementia - recording to 25 minutes, remainder from the lecturer's deck",
+   "question_count": 25,
+   "origins": {
+    "lecture": 22,
+    "past-exam": 3
+   },
+   "has_recording": true,
+   "file": "neuro-l11-dementia.json"
+  },
+  {
+   "quiz_id": "neuro-l12-radiology",
+   "subject": "Neurology",
+   "lecture_no": 12,
+   "title": "Radiology in Neurology - recording to 13 minutes, remainder from the lecturer's deck",
+   "question_count": 23,
+   "origins": {
+    "lecture": 23
+   },
+   "has_recording": true,
+   "file": "neuro-l12-radiology.json"
+  },
+  {
+   "quiz_id": "neuro-l13-headache",
+   "subject": "Neurology",
+   "lecture_no": 13,
+   "title": "Headache - recording to 27 minutes, remainder from the lecturer's deck",
+   "question_count": 24,
+   "origins": {
+    "lecture": 23,
+    "past-exam": 1
+   },
+   "has_recording": true,
+   "file": "neuro-l13-headache.json"
+  }
+ ],
+ "batch_note": "Thirty-one lectures, every question with five options unless the printed paper carries four. Where the recording stops early the rest comes from the lecturer's deck, and each such question shows the deck page it rests on."
+}

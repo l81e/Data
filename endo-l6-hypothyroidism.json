@@ -1,0 +1,609 @@
+{
+ "schema": "mb-quiz/1",
+ "quiz_id": "endo-l6-hypothyroidism",
+ "status": "staged",
+ "subject": "Endocrinology",
+ "lecture": {
+  "lecture_no": 6,
+  "title": "Hypothyroidism",
+  "recording": null,
+  "transcript": null
+ },
+ "source_note": "MIXED QUIZ: TWELVE BANK ITEMS KEPT AS PRINTED PLUS TEN DECK ITEMS. Nothing here is cited to audio. The lecture's timestamped transcript covers only its opening minutes, so the lecture half is written from the lecturer's hypothyroidism deck and carries its slide page, and the bank half is taken from the MedBank question sheet published on the lecture page, with each item's printed stem, printed options and printed key kept exactly as they appear there. Together they cover the aetiology including the infiltrative and congenital causes, the skin, eye, blood, metabolic and musculoskeletal findings, the initial test and the treatment details, subclinical hypothyroidism, myxoedema coma, and the thyroiditides through to Riedel's.",
+ "questions": [
+  {
+   "id": "endo-l6-hypothyroidism-q01",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L6 - Hypothyroidism MCQs (35), printed question 1",
+   "stem": "What is the most common cause of hypothyroidism?",
+   "options": [
+    "Hashimoto thyroiditis",
+    "Surgical thyroidectomy",
+    "Iodine deficiency",
+    "Lithium therapy",
+    "Pituitary adenoma"
+   ],
+   "answer": 2,
+   "explanation": "Printed key on the MedBank hypothyroidism sheet, and it matches slide 3 of the lecturer's deck. Notice for the student: iodine deficiency is the commonest cause worldwide, which is what the deck and the sheet teach; Hashimoto thyroiditis is the commonest cause where iodine intake is adequate, so both answers are defensible and this item follows the lecture.",
+   "evidence": {
+    "kind": "slide",
+    "page": 3,
+    "image": "slides/endo-l6-hypothyroidism-p3.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L6_Hypothyroidism.pdf, PDF page 3)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 3
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q02",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L6 - Hypothyroidism MCQs (35), printed question 5",
+   "stem": "A 52-year-old woman with untreated hypothyroidism has dry, rough skin, brittle nails and hair loss. Examination shows non-pitting swelling of the subcutaneous tissues. This non-pitting edema is known as:",
+   "options": [
+    "Lymphedema",
+    "Angioedema",
+    "Lipedema",
+    "Pretibial edema",
+    "Myxedema"
+   ],
+   "answer": 4,
+   "explanation": "Printed key on the MedBank hypothyroidism sheet. The teaching it tests is on slide 4 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 4,
+    "image": "slides/endo-l6-hypothyroidism-p4.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L6_Hypothyroidism.pdf, PDF page 4)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 4
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q03",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L6 - Hypothyroidism MCQs (35), printed question 6",
+   "stem": "Which eye finding is typical of hypothyroidism?",
+   "options": [
+    "Exophthalmos",
+    "Lid lag",
+    "Loss of hair from the outer third of the eyebrow",
+    "Chemosis",
+    "Periorbital ecchymosis"
+   ],
+   "answer": 2,
+   "explanation": "Printed key on the MedBank hypothyroidism sheet. The teaching it tests is on slide 4 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 4,
+    "image": "slides/endo-l6-hypothyroidism-p4.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L6_Hypothyroidism.pdf, PDF page 4)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 4
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q04",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L6 - Hypothyroidism MCQs (35), printed question 8",
+   "stem": "Which metabolic pattern is expected in hypothyroidism?",
+   "options": [
+    "Weight loss, heat intolerance and hypoglycemia",
+    "Weight gain with hypernatremia and hypocholesterolemia",
+    "Weight loss with hyponatremia and hypokalemia",
+    "Weight gain, cold intolerance, hyponatremia and hypercholesterolemia",
+    "Weight gain with hypercalcemia and hyperglycemia"
+   ],
+   "answer": 3,
+   "explanation": "Printed key on the MedBank hypothyroidism sheet. The teaching it tests is on slide 5 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 5,
+    "image": "slides/endo-l6-hypothyroidism-p5.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L6_Hypothyroidism.pdf, PDF page 5)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 5
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q05",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L6 - Hypothyroidism MCQs (35), printed question 10",
+   "stem": "Hypothyroidism can be associated with which pattern of anemia?",
+   "options": [
+    "Only macrocytic anemia",
+    "Only microcytic anemia",
+    "Only hemolytic anemia",
+    "Only aplastic anemia",
+    "Normocytic, macrocytic or microcytic anemia"
+   ],
+   "answer": 4,
+   "explanation": "Printed key on the MedBank hypothyroidism sheet. The teaching it tests is on slide 4 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 4,
+    "image": "slides/endo-l6-hypothyroidism-p4.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L6_Hypothyroidism.pdf, PDF page 4)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 4
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q06",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L6 - Hypothyroidism MCQs (35), printed question 13",
+   "stem": "What is the recommended initial test when primary hypothyroidism is suspected?",
+   "options": [
+    "Serum free T3",
+    "Serum total T3",
+    "Thyroid ultrasound",
+    "Serum TSH, followed by free T4 if the TSH is elevated",
+    "Radioactive iodine uptake scan"
+   ],
+   "answer": 3,
+   "explanation": "Printed key on the MedBank hypothyroidism sheet. The teaching it tests is on slide 7 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 7,
+    "image": "slides/endo-l6-hypothyroidism-p7.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L6_Hypothyroidism.pdf, PDF page 7)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 7
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q07",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L6 - Hypothyroidism MCQs (35), printed question 17",
+   "stem": "What is the usual daily dose of thyroxine for full replacement in an otherwise healthy adult with hypothyroidism?",
+   "options": [
+    "1.6 mcg per kg of lean body weight per day",
+    "0.5 mcg per kg per day",
+    "5 mcg per kg per day",
+    "A fixed dose of 25 mcg daily for all patients",
+    "300 mcg daily regardless of body weight"
+   ],
+   "answer": 0,
+   "explanation": "Printed key on the MedBank hypothyroidism sheet. The teaching it tests is on slide 8 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 8,
+    "image": "slides/endo-l6-hypothyroidism-p8.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L6_Hypothyroidism.pdf, PDF page 8)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 8
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q08",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L6 - Hypothyroidism MCQs (35), printed question 19",
+   "stem": "How should oral thyroxine be taken?",
+   "options": [
+    "With breakfast to improve absorption",
+    "On an empty stomach, 60 minutes before breakfast",
+    "At bedtime with milk",
+    "Immediately after the evening meal",
+    "At any time of day with food"
+   ],
+   "answer": 1,
+   "explanation": "Printed key on the MedBank hypothyroidism sheet. The teaching it tests is on slide 8 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 8,
+    "image": "slides/endo-l6-hypothyroidism-p8.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L6_Hypothyroidism.pdf, PDF page 8)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 8
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q09",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L6 - Hypothyroidism MCQs (35), printed question 21",
+   "stem": "Subclinical hypothyroidism is defined as:",
+   "options": [
+    "A low TSH with a normal free T4",
+    "An elevated TSH with a low free T4",
+    "An elevated serum TSH with a normal serum free T4",
+    "A normal TSH with a low free T4",
+    "An elevated TSH with an elevated free T4"
+   ],
+   "answer": 2,
+   "explanation": "Printed key on the MedBank hypothyroidism sheet. The teaching it tests is on slide 9 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 9,
+    "image": "slides/endo-l6-hypothyroidism-p9.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L6_Hypothyroidism.pdf, PDF page 9)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 9
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q10",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L6 - Hypothyroidism MCQs (35), printed question 25",
+   "stem": "Which of the following can precipitate myxedema coma in a patient with severe longstanding hypothyroidism?",
+   "options": [
+    "Excessive thyroxine replacement",
+    "High dietary iodine intake",
+    "Vigorous physical exercise",
+    "Exposure to hot weather",
+    "Infection"
+   ],
+   "answer": 4,
+   "explanation": "Printed key on the MedBank hypothyroidism sheet. The teaching it tests is on slide 10 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 10,
+    "image": "slides/endo-l6-hypothyroidism-p10.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L6_Hypothyroidism.pdf, PDF page 10)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 10
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q11",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L6 - Hypothyroidism MCQs (35), printed question 28",
+   "stem": "What is the recommended levothyroxine regimen for treating myxedema coma?",
+   "options": [
+    "25 mcg orally once daily",
+    "5 mcg intravenously every eight hours as sole therapy",
+    "A single intravenous dose of 1000 mcg",
+    "An initial intravenous dose of 400 mcg, followed by 100 mcg intravenously daily",
+    "100 mcg orally once weekly"
+   ],
+   "answer": 3,
+   "explanation": "Printed key on the MedBank hypothyroidism sheet. The teaching it tests is on slide 12 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 12,
+    "image": "slides/endo-l6-hypothyroidism-p12.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L6_Hypothyroidism.pdf, PDF page 12)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 12
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q12",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L6 - Hypothyroidism MCQs (35), printed question 34",
+   "stem": "Riedel's thyroiditis typically presents as:",
+   "options": [
+    "A painful goiter after an upper respiratory infection",
+    "A hard goiter fixed to adjacent tissues, with the diagnosis established by thyroid biopsy",
+    "A painless goiter occurring within a year of delivery",
+    "A suppurative goiter with fever and leukocytosis",
+    "A diffusely enlarged toxic goiter with ophthalmopathy"
+   ],
+   "answer": 1,
+   "explanation": "Printed key on the MedBank hypothyroidism sheet. The teaching it tests is on slide 18 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 18,
+    "image": "slides/endo-l6-hypothyroidism-p18.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L6_Hypothyroidism.pdf, PDF page 18)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 18
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q13",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which infiltrative diseases does the deck list as causes of hypothyroidism?",
+   "options": [
+    "Haemosiderosis, silicosis and asbestosis",
+    "Wilson's disease, alpha-1 antitrypsin deficiency and cystic fibrosis",
+    "Haemochromatosis, amyloidosis and sarcoidosis",
+    "Lymphoma, leukaemia and myeloma",
+    "Scleroderma, lupus and rheumatoid arthritis"
+   ],
+   "answer": 2,
+   "explanation": "Infiltration is the group students forget, and the three the deck names are the ones that replace or crowd the gland.",
+   "evidence": {
+    "kind": "slide",
+    "page": 3,
+    "image": "slides/endo-l6-hypothyroidism-p3.webp",
+    "note": "Causes of hypothyroidism in the deck: iodine deficiency as the most common, Hashimoto thyroiditis goitrous or atrophic, iatrogenic causes such as thyroidectomy, radioiodine and neck irradiation, other forms of thyroiditis, drugs including antithyroid drugs, amiodarone and lithium, infiltration with haemochromatosis, amyloidosis or sarcoidosis, congenital agenesis or dyshormonogenesis, secondary from a pituitary lesion such as an adenoma, and tertiary from hypothalamic disease such as a craniopharyngioma (deck Endo_L6_Hypothyroidism.pdf, PDF page 3)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 3
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q14",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which congenital causes of hypothyroidism does the deck give?",
+   "options": [
+    "Thyroid agenesis or dyshormonogenesis",
+    "Thyroid hemiagenesis alone",
+    "Ectopic thyroid tissue in an ovarian teratoma, which is struma ovarii",
+    "Congenital TSH excess",
+    "Congenital iodine excess"
+   ],
+   "answer": 0,
+   "explanation": "The deck gives the two words, agenesis for a gland that never formed and dyshormonogenesis for one that cannot make the hormone.",
+   "evidence": {
+    "kind": "slide",
+    "page": 3,
+    "image": "slides/endo-l6-hypothyroidism-p3.webp",
+    "note": "Congenital causes of hypothyroidism in the deck: agenesis or dyshormonogenesis (deck Endo_L6_Hypothyroidism.pdf, PDF page 3)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 3
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q15",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which chest findings does the deck list in hypothyroidism?",
+   "options": [
+    "Haemoptysis and cavitation",
+    "Wheezing with a prolonged expiratory phase",
+    "Pneumothorax and pneumomediastinum",
+    "Dyspnoea on exertion and pleural effusion",
+    "Pleural rub with consolidation"
+   ],
+   "answer": 3,
+   "explanation": "The effusion belongs with the pericardial effusion on the same slide, both being serous collections of myxoedema.",
+   "evidence": {
+    "kind": "slide",
+    "page": 4,
+    "image": "slides/endo-l6-hypothyroidism-p4.webp",
+    "note": "Chest findings of hypothyroidism in the deck: dyspnoea on exertion and pleural effusion (deck Endo_L6_Hypothyroidism.pdf, PDF page 4)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 4
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q16",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which musculoskeletal features of hypothyroidism does the deck list?",
+   "options": [
+    "Distal wasting of the small muscles of the hand",
+    "Proximal muscle weakness and muscle hypertrophy, or pseudohypertrophy",
+    "Fasciculation with brisk reflexes",
+    "Proximal muscle tenderness with a raised creatine kinase alone, and no hypertrophy",
+    "Joint swelling with Heberden's nodes"
+   ],
+   "answer": 1,
+   "explanation": "Weakness with an enlarged muscle is the paradox the deck is pointing at, and it is why the picture can be mistaken for a myopathy.",
+   "evidence": {
+    "kind": "slide",
+    "page": 5,
+    "image": "slides/endo-l6-hypothyroidism-p5.webp",
+    "note": "Musculoskeletal features of hypothyroidism in the deck: proximal muscle weakness and muscle hypertrophy, which is called pseudohypertrophy (deck Endo_L6_Hypothyroidism.pdf, PDF page 5)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 5
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q17",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which organisms does the deck name as the usual cause of acute thyroiditis?",
+   "options": [
+    "Mycobacterium tuberculosis and Brucella",
+    "Candida and Aspergillus",
+    "Cytomegalovirus and Epstein-Barr virus",
+    "Treponema pallidum and Neisseria gonorrhoeae",
+    "Staphylococci and streptococci"
+   ],
+   "answer": 4,
+   "explanation": "Bacterial infection of the gland is rare, which is why the deck spends a slide on it rather than treating it as routine.",
+   "evidence": {
+    "kind": "slide",
+    "page": 13,
+    "image": "slides/endo-l6-hypothyroidism-p13.webp",
+    "note": "Acute thyroiditis is a rare condition caused by infection, mostly by staphylococci and streptococci, spreading haematogenously, usually in an immunocompromised patient, or through a fistula from the piriform sinus adjacent to the larynx (deck Endo_L6_Hypothyroidism.pdf, PDF page 13)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 13
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q18",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "By which route does infection reach the thyroid in acute thyroiditis, according to the deck?",
+   "options": [
+    "Haematogenous spread, or a fistula from the piriform sinus",
+    "Direct extension from the parotid gland",
+    "Lymphatic spread from the cervical nodes alone",
+    "Ascending infection along the recurrent laryngeal nerve sheath from the mediastinum",
+    "Inhalation with direct implantation in the trachea"
+   ],
+   "answer": 0,
+   "explanation": "The piriform sinus fistula is the anatomical detail that explains a recurrent left-sided neck abscess in a young patient.",
+   "evidence": {
+    "kind": "slide",
+    "page": 13,
+    "image": "slides/endo-l6-hypothyroidism-p13.webp",
+    "note": "Acute thyroiditis spreads haematogenously, usually in an immunocompromised patient, or through a fistula from the piriform sinus adjacent to the larynx (deck Endo_L6_Hypothyroidism.pdf, PDF page 13)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 13
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q19",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which investigation findings does the deck use to diagnose subacute painful thyroiditis?",
+   "options": [
+    "A raised ESR with increased radioactive iodine uptake",
+    "A normal ESR with a high anti-TPO antibody titre",
+    "A raised ESR and C-reactive protein with decreased radioactive iodine uptake",
+    "A low ESR with an increased uptake on the thyroid scan",
+    "A normal ESR and CRP with a high TSH-receptor antibody titre and a diffuse goitre"
+   ],
+   "answer": 2,
+   "explanation": "The low uptake is what separates it from Graves' disease, where the gland is turning over iodine fast.",
+   "evidence": {
+    "kind": "slide",
+    "page": 14,
+    "image": "slides/endo-l6-hypothyroidism-p14.webp",
+    "note": "Subacute painful thyroiditis is a post-viral inflammatory process, often preceded by an upper respiratory infection, with transient hyperthyroidism, neck pain and a tender diffuse goitre, followed by hypothyroidism and then recovery; the diagnosis rests on a raised ESR and C-reactive protein with decreased radioactive iodine uptake, and treatment is NSAIDs or steroids in severe cases, beta-blockers for the thyrotoxic phase and thyroxine for the hypothyroid phase (deck Endo_L6_Hypothyroidism.pdf, PDF page 14)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 14
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q20",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which drugs does the deck list as causes of subacute painless thyroiditis?",
+   "options": [
+    "Carbimazole, propylthiouracil and perchlorate",
+    "Lithium, amiodarone and interferon alpha",
+    "Levothyroxine, liothyronine and iodine",
+    "Propranolol, atenolol and metoprolol",
+    "Prednisolone, hydrocortisone and dexamethasone"
+   ],
+   "answer": 1,
+   "explanation": "The first option is the antithyroid group, which lowers the hormone rather than releasing it, so it belongs nowhere near this list.",
+   "evidence": {
+    "kind": "slide",
+    "page": 15,
+    "image": "slides/endo-l6-hypothyroidism-p15.webp",
+    "note": "Subacute painless thyroiditis is an autoimmune inflammatory condition, idiopathic or caused by drugs such as lithium, amiodarone and interferon alpha, with transient hyperthyroidism followed by hypothyroidism and then recovery, low uptake on the thyroid scan, and treatment with beta-blockers for the thyrotoxic phase and thyroxine for the hypothyroid phase (deck Endo_L6_Hypothyroidism.pdf, PDF page 15)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 15
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q21",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "How does the deck separate postpartum thyroiditis from Graves' disease?",
+   "options": [
+    "A positive TSH-receptor antibody and high vascularity on thyroid ultrasound, as in Graves' disease",
+    "A raised radioactive iodine uptake on a scan taken during lactation",
+    "A high anti-TPO titre with a suppressed TSH and a diffuse goitre",
+    "A negative TSH-receptor antibody and low vascularity on thyroid ultrasound",
+    "A raised ESR with a tender goitre and fever"
+   ],
+   "answer": 3,
+   "explanation": "The antibody is negative and the gland is not hypervascular, which is the opposite of Graves'.",
+   "evidence": {
+    "kind": "slide",
+    "page": 16,
+    "image": "slides/endo-l6-hypothyroidism-p16.webp",
+    "note": "Postpartum thyroiditis is like painless thyroiditis but occurs in women within one year after labour or after a spontaneous or induced abortion; a radioactive iodine scan is contraindicated in lactation, and it is differentiated from Graves' disease by a negative TSH-receptor antibody and low vascularity on thyroid ultrasound (deck Endo_L6_Hypothyroidism.pdf, PDF page 16)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 16
+  },
+  {
+   "id": "endo-l6-hypothyroidism-q22",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which glucocorticoid regimen does the deck give in myxoedema coma?",
+   "options": [
+    "Prednisolone 60 mg orally once daily",
+    "Dexamethasone 8 mg intramuscularly twice daily",
+    "Hydrocortisone 100 mg orally every twelve hours, without an intravenous route",
+    "Fludrocortisone 0.1 mg daily by mouth",
+    "Hydrocortisone 100 mg intravenously every eight hours"
+   ],
+   "answer": 4,
+   "explanation": "The steroid comes first because replacing thyroid hormone in an adrenal-insufficient patient can precipitate a crisis.",
+   "evidence": {
+    "kind": "slide",
+    "page": 12,
+    "image": "slides/endo-l6-hypothyroidism-p12.webp",
+    "note": "Treatment of myxoedema coma in the deck: draw samples for T4, TSH and cortisol, admit to intensive care with airway and circulatory support and passive rewarming, give hydrocortisone 100 mg intravenously every 8 hours, levothyroxine 400 mcg intravenously as an initial dose then 100 mcg daily intravenously until oral treatment is possible, liothyronine 5 mcg intravenously every 8 hours, and treat the precipitating factor (deck Endo_L6_Hypothyroidism.pdf, PDF page 12)"
+   },
+   "tags": [
+    "thyroid",
+    "hypothyroidism"
+   ],
+   "difficulty": "medium",
+   "slide_page": 12
+  }
+ ]
+}

@@ -1,0 +1,555 @@
+{
+ "schema": "mb-quiz/1",
+ "quiz_id": "cardio-l2-ischemic-heart-disease",
+ "status": "staged",
+ "subject": "Cardiology",
+ "lecture": {
+  "lecture_no": 2,
+  "title": "Ischaemic Heart Disease",
+  "recording": null,
+  "transcript": null
+ },
+ "source_note": "MIXED QUIZ: THIRTEEN BANK ITEMS KEPT AS PRINTED PLUS SIX DECK ITEMS. Nothing here is cited to audio. The deck half is written from Dr Kholoud El-Sherbiny's ischaemic heart disease deck and carries its slide page; the bank half is taken from the MedBank ischemic heart disease question sheet published on the lecture page, with each item's printed stem, printed options and printed key kept exactly as they appear there. Together they cover the definition and the supply-demand imbalance, the atherosclerotic and non-atherosclerotic causes, the causes of increased demand, the clinical picture with angina equivalents and angor animi, the SOCRATES assessment and the four Es, typical against atypical pain, the Canadian Cardiovascular Society grading, variant angina, the investigations including perfusion tracers, and treatment from beta blockers and their target rate through nitrates, tolerance and the phosphodiesterase interaction to the newer agents.",
+ "questions": [
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q01",
+   "origin": "bank",
+   "attribution": "MedBank Cardiology L2 - Ischemic Heart Disease MCQs (22), printed question 1",
+   "stem": "Ischemic heart disease is best defined as a clinical syndrome characterized by attacks of chest pain resulting from:",
+   "options": [
+    "Inflammation of the pericardial sac",
+    "An imbalance between myocardial oxygen supply and demand",
+    "Acute dilation of the left ventricle",
+    "Obstruction of the pulmonary circulation",
+    "Infection of the endocardial surface"
+   ],
+   "answer": 1,
+   "explanation": "Printed key on the MedBank ischemic heart disease sheet. The teaching it tests is on slide 2 of Dr El-Sherbiny's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 2,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p2.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Cardio_L2_IHD.pdf, PDF page 2)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 2
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q02",
+   "origin": "bank",
+   "attribution": "MedBank Cardiology L2 - Ischemic Heart Disease MCQs (22), printed question 2",
+   "stem": "What is the cause of decreased myocardial oxygen supply in the vast majority of patients with ischemic heart disease?",
+   "options": [
+    "Atherosclerotic heart disease",
+    "Congenital coronary artery anomalies",
+    "Coronary vasospasm",
+    "Coronary thromboembolism",
+    "Aortic dissection"
+   ],
+   "answer": 0,
+   "explanation": "Printed key on the MedBank ischemic heart disease sheet. The teaching it tests is on slide 4 of Dr El-Sherbiny's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 4,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p4.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Cardio_L2_IHD.pdf, PDF page 4)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 4
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q03",
+   "origin": "bank",
+   "attribution": "MedBank Cardiology L2 - Ischemic Heart Disease MCQs (22), printed question 3",
+   "stem": "Which of the following is a non-atherosclerotic coronary artery disease causing ischemic heart disease?",
+   "options": [
+    "Atherosclerotic plaque rupture",
+    "Chronic anemia",
+    "Myocardial hypertrophy",
+    "Inflammatory arteritis such as Takayasu's syndrome",
+    "Prolonged hypertension"
+   ],
+   "answer": 3,
+   "explanation": "Printed key on the MedBank ischemic heart disease sheet. The teaching it tests is on slide 4 of Dr El-Sherbiny's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 4,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p4.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Cardio_L2_IHD.pdf, PDF page 4)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 4
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q04",
+   "origin": "bank",
+   "attribution": "MedBank Cardiology L2 - Ischemic Heart Disease MCQs (22), printed question 5",
+   "stem": "Which description best characterizes the temporal pattern of anginal pain?",
+   "options": [
+    "Sudden onset at maximal intensity from the first second",
+    "Abrupt offset the moment exertion stops",
+    "Fleeting seconds-long jabs",
+    "Continuous pain present all day",
+    "Builds up gradually and ends gradually, usually compelling the patient to stop activities"
+   ],
+   "answer": 4,
+   "explanation": "Printed key on the MedBank ischemic heart disease sheet. The teaching it tests is on slide 10 of Dr El-Sherbiny's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 10,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p10.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Cardio_L2_IHD.pdf, PDF page 10)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 10
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q05",
+   "origin": "bank",
+   "attribution": "MedBank Cardiology L2 - Ischemic Heart Disease MCQs (22), printed question 6",
+   "stem": "Which of the following is considered an angina equivalent?",
+   "options": [
+    "Sharp stabbing chest pain",
+    "Hemoptysis",
+    "Pleuritic chest pain",
+    "Localized fingertip-point pain",
+    "Eructation"
+   ],
+   "answer": 4,
+   "explanation": "Printed key on the MedBank ischemic heart disease sheet. The teaching it tests is on slide 10 of Dr El-Sherbiny's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 10,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p10.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Cardio_L2_IHD.pdf, PDF page 10)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 10
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q06",
+   "origin": "bank",
+   "attribution": "MedBank Cardiology L2 - Ischemic Heart Disease MCQs (22), printed question 8",
+   "stem": "According to the SOCRATES assessment of ischemic chest pain, the exacerbating factors (the 4 Es) are:",
+   "options": [
+    "Exertion, elevation, eating, eczema",
+    "Exertion, eating, emotion, exposure to cold",
+    "Emotion, exercise, expiration, eating",
+    "Eating, exertion, emesis, exposure to heat",
+    "Exertion, emotion, elbow movement, eating"
+   ],
+   "answer": 1,
+   "explanation": "Printed key on the MedBank ischemic heart disease sheet. The teaching it tests is on slide 14 of Dr El-Sherbiny's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 14,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p14.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Cardio_L2_IHD.pdf, PDF page 14)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 14
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q07",
+   "origin": "bank",
+   "attribution": "MedBank Cardiology L2 - Ischemic Heart Disease MCQs (22), printed question 11",
+   "stem": "A patient experiences angina when climbing one flight of stairs, indicating marked limitation of ordinary physical activity. What is his Canadian Cardiovascular Society grade?",
+   "options": [
+    "Grade I",
+    "Grade II",
+    "Grade III",
+    "Grade IV",
+    "Ungradable"
+   ],
+   "answer": 2,
+   "explanation": "Printed key on the MedBank ischemic heart disease sheet. The teaching it tests is on slide 15 of Dr El-Sherbiny's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 15,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p15.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Cardio_L2_IHD.pdf, PDF page 15)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 15
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q08",
+   "origin": "bank",
+   "attribution": "MedBank Cardiology L2 - Ischemic Heart Disease MCQs (22), printed question 13",
+   "stem": "A 48-year-old woman reports episodes of chest pain occurring between midnight and 8 am, unrelated to exercise, accompanied by transient ST-segment elevation and relieved by nitrates. What is the most likely diagnosis?",
+   "options": [
+    "Stable exertional angina",
+    "Acute pericarditis",
+    "Costochondritis",
+    "Gastroesophageal reflux",
+    "Variant (Prinzmetal's) angina"
+   ],
+   "answer": 4,
+   "explanation": "Printed key on the MedBank ischemic heart disease sheet. The teaching it tests is on slide 18 of Dr El-Sherbiny's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 18,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p18.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Cardio_L2_IHD.pdf, PDF page 18)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 18
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q09",
+   "origin": "bank",
+   "attribution": "MedBank Cardiology L2 - Ischemic Heart Disease MCQs (22), printed question 16",
+   "stem": "When beta-blockers are used for ischemic heart disease, the target heart rate is:",
+   "options": [
+    "30-40 bpm",
+    "50-60 bpm",
+    "70-80 bpm",
+    "90-100 bpm",
+    "110-120 bpm"
+   ],
+   "answer": 1,
+   "explanation": "Printed key on the MedBank ischemic heart disease sheet. The teaching it tests is on slide 28 of Dr El-Sherbiny's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 28,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p28.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Cardio_L2_IHD.pdf, PDF page 28)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 28
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q10",
+   "origin": "bank",
+   "attribution": "MedBank Cardiology L2 - Ischemic Heart Disease MCQs (22), printed question 18",
+   "stem": "To prevent nitrate tolerance during chronic nitrate therapy, the recommended strategy is:",
+   "options": [
+    "Doubling the dose every week",
+    "Continuous 24-hour patch application",
+    "Adding a PDE5 inhibitor",
+    "Alternating with beta-blockers daily",
+    "Providing a nitrate-free interval of 10-12 hours"
+   ],
+   "answer": 4,
+   "explanation": "Printed key on the MedBank ischemic heart disease sheet. The teaching it tests is on slide 32 of Dr El-Sherbiny's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 32,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p32.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Cardio_L2_IHD.pdf, PDF page 32)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 32
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q11",
+   "origin": "bank",
+   "attribution": "MedBank Cardiology L2 - Ischemic Heart Disease MCQs (22), printed question 19",
+   "stem": "Co-administration of nitrates with phosphodiesterase-5 inhibitors is hazardous because it causes:",
+   "options": [
+    "Severe hypotension",
+    "Severe hypertension",
+    "Coronary vasospasm",
+    "Heart block",
+    "Bronchospasm"
+   ],
+   "answer": 0,
+   "explanation": "Printed key on the MedBank ischemic heart disease sheet. The teaching it tests is on slide 32 of Dr El-Sherbiny's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 32,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p32.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Cardio_L2_IHD.pdf, PDF page 32)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 32
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q12",
+   "origin": "bank",
+   "attribution": "MedBank Cardiology L2 - Ischemic Heart Disease MCQs (22), printed question 20",
+   "stem": "Ivabradine lowers heart rate in ischemic heart disease by:",
+   "options": [
+    "Blocking beta-1 receptors in cardiac tissue",
+    "Blocking L-type calcium channels",
+    "Inhibiting the late sodium current",
+    "Inhibiting the pacemaker (funny) current in the sinoatrial node",
+    "Inhibiting fatty acid oxidation"
+   ],
+   "answer": 3,
+   "explanation": "Printed key on the MedBank ischemic heart disease sheet. The teaching it tests is on slide 34 of Dr El-Sherbiny's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 34,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p34.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Cardio_L2_IHD.pdf, PDF page 34)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 34
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q13",
+   "origin": "bank",
+   "attribution": "MedBank Cardiology L2 - Ischemic Heart Disease MCQs (22), printed question 21",
+   "stem": "Trimetazidine improves myocardial efficiency in ischemic heart disease by:",
+   "options": [
+    "Increasing coronary vasodilation",
+    "Inhibiting fatty acid oxidation, shifting the myocardium to glucose use",
+    "Blocking beta-1 receptors",
+    "Increasing nitric oxide release",
+    "Inhibiting platelet aggregation"
+   ],
+   "answer": 1,
+   "explanation": "Printed key on the MedBank ischemic heart disease sheet. The teaching it tests is on slide 34 of Dr El-Sherbiny's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 34,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p34.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Cardio_L2_IHD.pdf, PDF page 34)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 34
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q14",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which feature does the deck's table place on the atypical side of ischaemic pain rather than the typical side?",
+   "options": [
+    "Crushing, band-like pressure across the chest",
+    "Precipitated by exertion or by emotion",
+    "Promptly relieved by rest and glyceryl trinitrate",
+    "Continuous, there all day, and relieved by antacids",
+    "Retrosternal, behind the upper and middle third of the sternum"
+   ],
+   "answer": 3,
+   "explanation": "The deck's two-column table lists tightness, pressure, weight, constriction and squeezing with exertion as the trigger on the typical side. Continuous pain present all day and relieved by antacids is the atypical column.",
+   "evidence": {
+    "kind": "slide",
+    "page": 13,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p13.webp",
+    "note": "Typical against atypical ischaemic pain table (deck Cardio_L2_IHD.pdf, PDF page 13)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 13
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q16",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which of these does the deck list among the ECG findings predictive of underlying coronary artery disease?",
+   "options": [
+    "Left ventricular hypertrophy with strain",
+    "Left bundle branch block",
+    "A prolonged QT interval",
+    "Right bundle branch block",
+    "Sinus bradycardia"
+   ],
+   "answer": 1,
+   "explanation": "The deck's list is ST elevation, ST depression, T wave inversion, pathological Q waves, left bundle branch block, atrioventricular block, ventricular tachycardia and atrial fibrillation.",
+   "evidence": {
+    "kind": "slide",
+    "page": 20,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p20.webp",
+    "note": "ECG findings predictive of coronary artery disease (deck Cardio_L2_IHD.pdf, PDF page 20)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 20
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q17",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "The deck sets out treatment aims. Lowering metabolic requirement is achieved by which pair of drugs?",
+   "options": [
+    "Nitrates together with the sinus node inhibitor ivabradine",
+    "Statins and antiplatelet drugs",
+    "Beta blockers and calcium channel blockers",
+    "PCI and coronary artery bypass grafting",
+    "Diuretics and digoxin"
+   ],
+   "answer": 2,
+   "explanation": "The deck's aims pair each mechanism with its treatment: risk factor modification for atherosclerosis, beta blockers and calcium channel blockers to lower heart rate and contractility, nitrates to raise coronary flow, antiplatelets to prevent thrombosis, and revascularisation.",
+   "evidence": {
+    "kind": "slide",
+    "page": 25,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p25.webp",
+    "note": "Treatment aims (deck Cardio_L2_IHD.pdf, PDF page 25)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 25
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q18",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which side effects does the deck attach to statins?",
+   "options": [
+    "Bradycardia and heart block",
+    "Headache and flushing",
+    "Bronchospasm and hypotension",
+    "Myopathy and liver toxicity",
+    "Peripheral oedema and reflex tachycardia"
+   ],
+   "answer": 3,
+   "explanation": "The deck describes statins as HMG-CoA reductase inhibitors that block cholesterol biosynthesis, with myopathy and liver toxicity as their side effects.",
+   "evidence": {
+    "kind": "slide",
+    "page": 27,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p27.webp",
+    "note": "Statins (deck Cardio_L2_IHD.pdf, PDF page 27)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 27
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q19",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which nitrate does the deck list as the short-acting one?",
+   "options": [
+    "Isosorbide dinitrate",
+    "Isosorbide mononitrate",
+    "Isosorbide dinitrate and mononitrate together",
+    "Nicorandil",
+    "Glyceryl trinitrate"
+   ],
+   "answer": 4,
+   "explanation": "The deck splits nitrates into short acting, glyceryl trinitrate, and long acting, isosorbide dinitrate and isosorbide mononitrate.",
+   "evidence": {
+    "kind": "slide",
+    "page": 31,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p31.webp",
+    "note": "Nitrate preparations (deck Cardio_L2_IHD.pdf, PDF page 31)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 31
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q20",
+   "origin": "bank",
+   "attribution": "MedBank Cardiology L2 - Ischemic Heart Disease MCQs (22), printed question 17",
+   "stem": "In which patient are beta-blockers contraindicated as anti-anginal therapy?",
+   "options": [
+    "A patient with stable effort angina",
+    "A patient after myocardial infarction",
+    "A patient with vasospastic angina",
+    "A hypertensive patient with angina",
+    "A patient with angina and sinus tachycardia"
+   ],
+   "answer": 2,
+   "explanation": "Printed key on the MedBank ischemic heart disease sheet. The deck's beta-blocker slide lists bradycardia, heart block, vasospastic angina and bronchial asthma among the contraindications, having already named bronchospasm as a side effect of the non-selective drugs.",
+   "evidence": {
+    "kind": "slide",
+    "page": 29,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p29.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Cardio_L2_IHD.pdf, PDF page 29)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 29
+  },
+  {
+   "id": "cardio-l2-ischemic-heart-disease-q21",
+   "origin": "bank",
+   "attribution": "MedBank Cardiology L2 - Ischemic Heart Disease MCQs (22), printed question 22",
+   "stem": "Ranolazine exerts its anti-anginal effect through:",
+   "options": [
+    "Inhibition of HMG-CoA reductase",
+    "Blockade of the pacemaker current",
+    "Inhibition of the late sodium current",
+    "Inhibition of fatty acid oxidation",
+    "Blockade of dihydropyridine calcium channels"
+   ],
+   "answer": 2,
+   "explanation": "Printed key on the MedBank ischemic heart disease sheet. The deck's newer-drugs slide gives ranolazine as an inhibitor of the late sodium current, alongside ivabradine on the pacemaker current and trimetazidine on fatty acid oxidation.",
+   "evidence": {
+    "kind": "slide",
+    "page": 34,
+    "image": "slides/cardio-l2-ischemic-heart-disease-p34.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Cardio_L2_IHD.pdf, PDF page 34)"
+   },
+   "tags": [
+    "cardiology",
+    "ischaemic heart disease"
+   ],
+   "difficulty": "medium",
+   "slide_page": 34
+  }
+ ]
+}

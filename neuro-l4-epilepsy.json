@@ -1,0 +1,600 @@
+{
+  "schema": "mb-quiz/1",
+  "quiz_id": "neuro-l4-epilepsy",
+  "status": "staged",
+  "subject": "Neurology",
+  "lecture": {
+    "lecture_no": 4,
+    "title": "Epilepsy",
+    "recording": null,
+    "transcript": null
+  },
+  "source_note": "DECK-BUILT QUIZ WITH PAST-PAPER QUESTIONS, NOT A RECORDING QUIZ. Nothing here is cited to audio. Twelve lecture items are written from the lecturer's epilepsy deck and each carries its slide page, covering the aura, the pathophysiology, the kindling model, reflex and non-specific precipitants, absence seizures, the phases of a generalised tonic-clonic seizure, the value of the EEG, why imaging is ordered, the rules of drug treatment, the indications for surgery and the definition of status epilepticus. Thirteen items are past-paper questions kept as printed with their paper, page and printed number. Two slides in this deck carry their teaching as an image with no text layer, the drug comparison table and the status algorithm, and those pages were read as images to check the citations against them.",
+  "questions": [
+    {
+      "id": "neuro-l4-epilepsy-q01",
+      "origin": "past-exam",
+      "attribution": "Paper F3, page 8, printed number 119",
+      "stem": "If the seizure becomes prolonged and you called the ambulance to take him to the ER, what is the best line of treatment to start with after ABC assessment?",
+      "options": [
+        "IV diazepam",
+        "IV phenytoin",
+        "IV valproic acid",
+        "IV levetiracetam",
+        "IV thiopental"
+      ],
+      "answer": 0,
+      "explanation": "Printed key on the paper. The deck's status epilepticus algorithm on slide 35 starts with lorazepam 0.1 mg per kg up to 4 mg; diazepam is the same class of first-line benzodiazepine and is the paper's printed answer, so the key stands.",
+      "evidence": {
+        "kind": "slide",
+        "page": 35,
+        "image": "slides/neuro-l4-epilepsy-p35.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L4_Epilepsy.pdf, PDF page 35)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-68",
+      "slide_page": 35
+    },
+    {
+      "id": "neuro-l4-epilepsy-q02",
+      "origin": "past-exam",
+      "attribution": "Dr Helmy bank, page 17, printed number 5",
+      "stem": "Which of the following anti-seizure drugs works best for a patient with juvenile myoclonic epilepsy:",
+      "options": [
+        "Ethuxamide",
+        "Phenytoin",
+        "Carbamazepine",
+        "Phenobarbitone",
+        "Sodium valproate"
+      ],
+      "answer": 4,
+      "explanation": "Printed key on the paper. The deck's drug table on slide 29 gives sodium valproate for all types of seizures and epilepsies, including status epilepticus; the table does not name juvenile myoclonic epilepsy.",
+      "evidence": {
+        "kind": "slide",
+        "page": 29,
+        "image": "slides/neuro-l4-epilepsy-p29.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L4_Epilepsy.pdf, PDF page 29)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-152",
+      "slide_page": 29
+    },
+    {
+      "id": "neuro-l4-epilepsy-q03",
+      "origin": "past-exam",
+      "attribution": "Dr Helmy bank, page 18, printed number 7",
+      "stem": "Epilepsy is defined as:",
+      "options": [
+        "One or more provoked seizures",
+        "One or more unprovoked seizures",
+        "Two or more provoked seizures",
+        "Two or more unprovoked seizures",
+        "Recurrent provoked or unprovoked seizures"
+      ],
+      "answer": 3,
+      "explanation": "Printed key on the paper. Teaching is on the Epilepsy deck, slide 2.",
+      "evidence": {
+        "kind": "slide",
+        "page": 2,
+        "image": "slides/neuro-l4-epilepsy-p2.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L4_Epilepsy.pdf, PDF page 2)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-154",
+      "slide_page": 2
+    },
+    {
+      "id": "neuro-l4-epilepsy-q04",
+      "origin": "past-exam",
+      "attribution": "Dr Helmy bank, page 18, printed number 8",
+      "stem": "Differential diagnosis of seizures includes all the following except:",
+      "options": [
+        "Syncope",
+        "Migraine",
+        "Transient ischemic attacks",
+        "Movement disorders",
+        "Neuromuscular disorders"
+      ],
+      "answer": 4,
+      "explanation": "Printed key on the paper. Teaching is on the Epilepsy deck, slide 24.",
+      "evidence": {
+        "kind": "slide",
+        "page": 24,
+        "image": "slides/neuro-l4-epilepsy-p24.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L4_Epilepsy.pdf, PDF page 24)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-155",
+      "slide_page": 24
+    },
+    {
+      "id": "neuro-l4-epilepsy-q05",
+      "origin": "past-exam",
+      "attribution": "Dr Helmy bank, page 18, printed number 9",
+      "stem": "An 8 years old child presented to the outpatient Neurology Clinic by recurrent attacks of unresponsiveness, fixed blank stare, eye fluttering and facial twitching. Each attack lasts for few seconds followed by resuming usual activities. The most probable diagnosis is:",
+      "options": [
+        "Focal motor seizures",
+        "Focal sensory seizures",
+        "Focal to bilateral tonic-clonic seizures",
+        "Absence seizures",
+        "Atonic seizures"
+      ],
+      "answer": 3,
+      "explanation": "Printed key on the paper. Teaching is on the Epilepsy deck, slide 15.",
+      "evidence": {
+        "kind": "slide",
+        "page": 15,
+        "image": "slides/neuro-l4-epilepsy-p15.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L4_Epilepsy.pdf, PDF page 15)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-156",
+      "slide_page": 15
+    },
+    {
+      "id": "neuro-l4-epilepsy-q06",
+      "origin": "past-exam",
+      "attribution": "Dr Helmy bank, page 18, printed number 10",
+      "stem": "An 8 year old with recurrent brief staring attacks, eye fluttering and facial twitching, each lasting seconds and followed by resuming usual activity: the most relevant investigation is",
+      "options": [
+        "CT of the brain",
+        "MRI of the brain",
+        "EEG",
+        "Visual evoked potentials",
+        "Toxicology screening"
+      ],
+      "answer": 2,
+      "explanation": "Printed key on the paper. Teaching is on the Epilepsy deck, slide 22.",
+      "evidence": {
+        "kind": "slide",
+        "page": 22,
+        "image": "slides/neuro-l4-epilepsy-p22.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L4_Epilepsy.pdf, PDF page 22)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-157",
+      "slide_page": 22
+    },
+    {
+      "id": "neuro-l4-epilepsy-q07",
+      "origin": "past-exam",
+      "attribution": "Dr Helmy bank, page 19, printed number 11",
+      "stem": "An 8 year old with absence seizures, brief staring attacks with eye fluttering and 3 Hz spike-wave on the EEG: the anti-seizure medication of choice is",
+      "options": [
+        "Carbamazepine",
+        "Valproate",
+        "Oxcarbazepine",
+        "Levetiracetam",
+        "Phenytoin"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. The deck's drug table on slide 29 gives valproate for all types of seizures and epilepsies rather than naming absence epilepsy, which is the class this choice rests on.",
+      "evidence": {
+        "kind": "slide",
+        "page": 29,
+        "image": "slides/neuro-l4-epilepsy-p29.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L4_Epilepsy.pdf, PDF page 29)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-158",
+      "slide_page": 29
+    },
+    {
+      "id": "neuro-l4-epilepsy-q08",
+      "origin": "past-exam",
+      "attribution": "Dr Helmy bank, page 19, printed number 12",
+      "stem": "Which of the following is not a feature of generalized tonic-clonic seizure?",
+      "options": [
+        "Starts with an aura",
+        "Sudden loss of consciousness with aloud cry",
+        "Tonic contraction of all muscles",
+        "Clonic contraction of all muscles",
+        "Lasts between 30 seconds and 2-3 minutes"
+      ],
+      "answer": 0,
+      "explanation": "Printed key on the paper. Teaching is on the Epilepsy deck, slide 19.",
+      "evidence": {
+        "kind": "slide",
+        "page": 19,
+        "image": "slides/neuro-l4-epilepsy-p19.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L4_Epilepsy.pdf, PDF page 19)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-159",
+      "slide_page": 19
+    },
+    {
+      "id": "neuro-l4-epilepsy-q09",
+      "origin": "past-exam",
+      "attribution": "Dr Helmy bank, page 19, printed number 14",
+      "stem": "Focal weakness lasting for 24 h following a motor seizure is most likely attributable to which of the following?",
+      "options": [
+        "Intracerebral hemorrhage",
+        "Subarachnoid hemorrhage",
+        "Encephalitis",
+        "Todd's paralysis",
+        "Hyponatremia"
+      ],
+      "answer": 3,
+      "explanation": "Printed key on the paper. Teaching is on the Epilepsy deck, slide 4.",
+      "evidence": {
+        "kind": "slide",
+        "page": 4,
+        "image": "slides/neuro-l4-epilepsy-p4.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L4_Epilepsy.pdf, PDF page 4)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-161",
+      "slide_page": 4
+    },
+    {
+      "id": "neuro-l4-epilepsy-q10",
+      "origin": "past-exam",
+      "attribution": "Dr Helmy bank, page 19, printed number 15",
+      "stem": "A kid having 1st fear then starring followed by chewing and no idea about the attack. Diagnosis is:",
+      "options": [
+        "Absence seizure",
+        "Simple partial",
+        "Complex partial",
+        "Secondary generalized seizure",
+        "Myoclonus"
+      ],
+      "answer": 2,
+      "explanation": "Printed key on the paper. Teaching is on the Epilepsy deck, slide 5.",
+      "evidence": {
+        "kind": "slide",
+        "page": 5,
+        "image": "slides/neuro-l4-epilepsy-p5.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L4_Epilepsy.pdf, PDF page 5)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-162",
+      "slide_page": 5
+    },
+    {
+      "id": "neuro-l4-epilepsy-q11",
+      "origin": "past-exam",
+      "attribution": "Dr Helmy bank, page 20, printed number 16",
+      "stem": "Generalized spike-slow wave 3 Hz complex activity is a characteristic EEG finding in patient with:",
+      "options": [
+        "Generalized tonic clonic epilepsy",
+        "Temporal lobe epilepsy",
+        "Generalized absence epilepsy (Petit-Mal epilepsy)",
+        "Juvenile Myoclonic epilepsy (JMK)",
+        "Infantile childhood epilepsy with centro-temporal spike"
+      ],
+      "answer": 2,
+      "explanation": "Printed key on the paper. Teaching is on the Epilepsy deck, slide 5.",
+      "evidence": {
+        "kind": "slide",
+        "page": 5,
+        "image": "slides/neuro-l4-epilepsy-p5.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L4_Epilepsy.pdf, PDF page 5)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-163",
+      "slide_page": 5
+    },
+    {
+      "id": "neuro-l4-epilepsy-q12",
+      "origin": "lecture",
+      "stem": "What does the deck call the aura of a seizure?",
+      "options": [
+        "The subjective symptoms a patient remembers from immediately before losing consciousness",
+        "The involuntary movements that carry on for some minutes after the seizure itself has ended",
+        "The confusional state that follows the seizure for hours afterwards",
+        "The brief loss of tone that drops the patient to the floor",
+        "The high-pitched cry at the start of a generalised seizure"
+      ],
+      "answer": 0,
+      "explanation": "The deck defines the aura as the remembered part before awareness is lost, and gives it localising value.",
+      "evidence": {
+        "kind": "slide",
+        "page": 4,
+        "image": "slides/neuro-l4-epilepsy-p4.webp",
+        "note": "Aura: the subjective symptoms immediately before loss of consciousness, the part the patient can remember, and it is localising (deck L4_Epilepsy.pdf, PDF page 4)"
+      },
+      "tags": [
+        "epilepsy"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l4-epilepsy-q13",
+      "origin": "lecture",
+      "stem": "How does the deck describe the pathophysiology of a seizure?",
+      "options": [
+        "A slow spreading depression of cortical electrical activity across both hemispheres at once",
+        "A failure of the inhibitory interneurons alone, with no change in excitation",
+        "A metabolic disturbance of the white matter tracts, sparing the cortex",
+        "A brief interruption of blood flow to the cortex, recovering within minutes",
+        "A sudden excessive rapid discharge of grey matter, from hypersynchronisation of neurons"
+      ],
+      "answer": 4,
+      "explanation": "The deck's phrase is hypersynchronisation: the neurons fire together rather than faster, which is why the EEG shows a rhythmic discharge.",
+      "evidence": {
+        "kind": "slide",
+        "page": 6,
+        "image": "slides/neuro-l4-epilepsy-p6.webp",
+        "note": "Pathophysiology: seizures occur from sudden excessive rapid discharge of grey matter, due to hypersynchronisation of neurons (deck L4_Epilepsy.pdf, PDF page 6)"
+      },
+      "tags": [
+        "epilepsy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l4-epilepsy-q14",
+      "origin": "lecture",
+      "stem": "What does the kindling model show?",
+      "options": [
+        "Repeated subconvulsive stimulation of the amygdala lowers the threshold until a full seizure is produced",
+        "A single brief stimulation of the cortex produces a permanent lesion at the site",
+        "Repeated seizures destroy the hippocampus and stop further seizures",
+        "Stimulation of the cerebellum raises the threshold and prevents all seizures",
+        "Kindling describes the spread of a focal seizure to the opposite hemisphere during the course of a single attack"
+      ],
+      "answer": 0,
+      "explanation": "Kindling is the experimental model of epileptogenesis: repeated subthreshold stimulation progressively lowers the threshold.",
+      "evidence": {
+        "kind": "slide",
+        "page": 7,
+        "image": "slides/neuro-l4-epilepsy-p7.webp",
+        "note": "Kindling model: repeated subconvulsive electrical stimulation, usually to the amygdala, leads to an increase of after-discharge and eventually a generalised seizure (deck L4_Epilepsy.pdf, PDF page 7)"
+      },
+      "tags": [
+        "epilepsy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l4-epilepsy-q15",
+      "origin": "lecture",
+      "stem": "Which seizures does the deck call reflex-induced?",
+      "options": [
+        "Seizures that occur only during sleep, with no stimulus involved",
+        "Seizures provoked by a specific stimulus, such as flashing light",
+        "Seizures that begin after a head injury and never recur",
+        "Seizures provoked only by missing a dose of medication",
+        "Seizures that occur exclusively in the first month of life"
+      ],
+      "answer": 1,
+      "explanation": "The deck separates reflex seizures, where a stimulus is the trigger, from the non-specific precipitants on the next slide.",
+      "evidence": {
+        "kind": "slide",
+        "page": 8,
+        "image": "slides/neuro-l4-epilepsy-p8.webp",
+        "note": "Reflex-induced seizures are precipitated by certain stimuli, of which photic or photosensitive is the example the deck gives, with others such as reading and eating (deck L4_Epilepsy.pdf, PDF page 8)"
+      },
+      "tags": [
+        "epilepsy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l4-epilepsy-q16",
+      "origin": "lecture",
+      "stem": "Which pattern of timing does the deck give as a non-specific precipitant?",
+      "options": [
+        "Seizures that occur only during the second half of the night, in deep sleep",
+        "Seizures that occur at any time, with no relation to the sleep cycle",
+        "Seizures that occur on waking, as in juvenile myoclonic epilepsy",
+        "Seizures that occur only after a meal, in the post-prandial period",
+        "Seizures that occur only when the patient is febrile"
+      ],
+      "answer": 2,
+      "explanation": "The deck ties the timing to the syndrome: some epilepsies fire in sleep, and the juvenile ones fire after waking.",
+      "evidence": {
+        "kind": "slide",
+        "page": 9,
+        "image": "slides/neuro-l4-epilepsy-p9.webp",
+        "note": "Non-specific precipitants include the sleep-wake cycle: seizures during sleep in generalised tonic-clonic epilepsy, and after awakening in juvenile myoclonic and juvenile absence epilepsy (deck L4_Epilepsy.pdf, PDF page 9)"
+      },
+      "tags": [
+        "epilepsy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l4-epilepsy-q17",
+      "origin": "lecture",
+      "stem": "How does the deck describe an absence seizure?",
+      "options": [
+        "Attacks of impaired consciousness lasting two to three minutes, with a clear aura beforehand and no fall at any point",
+        "Sudden loss of tone with falling, recovering within a minute",
+        "Rhythmic jerking of one limb, with consciousness preserved throughout",
+        "Brief attacks of impaired consciousness of five to fifteen seconds, with abrupt onset and offset and no aura",
+        "A generalised stiffening followed by clonic jerking of all four limbs"
+      ],
+      "answer": 3,
+      "explanation": "The five to fifteen seconds with no aura and no fall is what separates absence from a focal impaired-awareness seizure and from atonic attacks.",
+      "evidence": {
+        "kind": "slide",
+        "page": 15,
+        "image": "slides/neuro-l4-epilepsy-p15.webp",
+        "note": "Absence seizures: brief attacks of transient impairment of consciousness, abrupt onset and offset, five to fifteen seconds, no aura or focal onset, no atonia or falling, with staring, eye rolling, eyelid flicker, brief automatism and complete amnesia (deck L4_Epilepsy.pdf, PDF page 15)"
+      },
+      "tags": [
+        "epilepsy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l4-epilepsy-q18",
+      "origin": "lecture",
+      "stem": "Which sequence does the deck give for a generalised tonic-clonic seizure?",
+      "options": [
+        "A clonic stage first, followed by a tonic stiffening of the whole body that ends the attack",
+        "A tonic stage lasting two to three minutes, with no clonic phase at all",
+        "A single brief myoclonic jerk, with consciousness fully preserved",
+        "A period of flaccidity lasting minutes, with no tonic or clonic phase",
+        "A tonic stage of under thirty seconds, then clonic jerking of thirty to fifty seconds"
+      ],
+      "answer": 4,
+      "explanation": "The deck gives the duration of each phase, and the epileptic cry belongs to the start of the tonic stage.",
+      "evidence": {
+        "kind": "slide",
+        "page": 19,
+        "image": "slides/neuro-l4-epilepsy-p19.webp",
+        "note": "Tonic-clonic seizure: bilateral involvement from the onset, three to five minutes in all, with a tonic stage under 30 seconds and a clonic stage of 30 to 50 seconds, and an epileptic cry at the start (deck L4_Epilepsy.pdf, PDF page 19)"
+      },
+      "tags": [
+        "epilepsy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l4-epilepsy-q19",
+      "origin": "lecture",
+      "stem": "What does the deck say about the value of the EEG?",
+      "options": [
+        "A positive EEG supports the diagnosis, but a negative one does not exclude it",
+        "A positive EEG is diagnostic on its own, without any clinical history or examination at all",
+        "A negative EEG excludes epilepsy with certainty",
+        "The EEG is used only to measure the dose of the drug",
+        "The EEG is of no value once the diagnosis has been made clinically"
+      ],
+      "answer": 0,
+      "explanation": "The asymmetry is the teaching point: a positive EEG helps and a negative one proves nothing, so the history stays the diagnostic test.",
+      "evidence": {
+        "kind": "slide",
+        "page": 22,
+        "image": "slides/neuro-l4-epilepsy-p22.webp",
+        "note": "Value of EEG: a good positive test when correlated with the clinical picture; if positive it supports epilepsy and if negative it does not exclude it; it helps classify the seizure type, choose the drug and judge prognosis (deck L4_Epilepsy.pdf, PDF page 22)"
+      },
+      "tags": [
+        "epilepsy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l4-epilepsy-q20",
+      "origin": "lecture",
+      "stem": "Why does the deck order brain imaging in epilepsy?",
+      "options": [
+        "To measure the seizure frequency over the following months",
+        "To detect the cause, in symptomatic or cryptogenic syndromes",
+        "To decide the dose of the anti-epileptic drug",
+        "To replace the EEG in classifying the seizure type",
+        "To confirm the diagnosis in a patient whose history is already clear and whose EEG is normal"
+      ],
+      "answer": 1,
+      "explanation": "The deck sends imaging after the cause rather than at the diagnosis, which the history and EEG already carry.",
+      "evidence": {
+        "kind": "slide",
+        "page": 23,
+        "image": "slides/neuro-l4-epilepsy-p23.webp",
+        "note": "Brain imaging with MRI is done to detect the cause in symptomatic or cryptogenic syndromes, with CT as an alternative where MRI is not available (deck L4_Epilepsy.pdf, PDF page 23)"
+      },
+      "tags": [
+        "epilepsy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l4-epilepsy-q21",
+      "origin": "lecture",
+      "stem": "Which rules does the deck give for drug treatment of epilepsy?",
+      "options": [
+        "Start two drugs together at full dose from the first day, and stop them both abruptly as soon as the patient has been fit-free",
+        "Start one drug and stop it as soon as the patient has been free of fits for a month",
+        "Start one drug, titrate gradually, check blood levels, continue at least two years fit-free, and stop gradually after an EEG",
+        "Use the maximum tolerated dose from the first day, with no blood levels needed",
+        "Start one drug, and add a second only if the EEG remains abnormal"
+      ],
+      "answer": 2,
+      "explanation": "The two-year rule and the gradual withdrawal are the parts that get broken in practice, and the deck states both.",
+      "evidence": {
+        "kind": "slide",
+        "page": 28,
+        "image": "slides/neuro-l4-epilepsy-p28.webp",
+        "note": "Drug treatment rules: choose the drug for the type of fit, start with one drug and titrate gradually, use the lowest effective dose, check blood levels, continue at least two years after the last fit, and stop gradually after an EEG (deck L4_Epilepsy.pdf, PDF page 28)"
+      },
+      "tags": [
+        "epilepsy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l4-epilepsy-q22",
+      "origin": "lecture",
+      "stem": "Which indications does the deck give for surgical treatment of epilepsy?",
+      "options": [
+        "Any patient who has had more than two seizures in a lifetime",
+        "All patients with a normal MRI, whatever their seizure control and whatever their EEG shows at any time",
+        "Patients whose EEG is abnormal on the first recording",
+        "Medically intractable seizures, seizures affecting quality of life, and a localised focus",
+        "Children under twelve, whatever their seizure type"
+      ],
+      "answer": 3,
+      "explanation": "The deck's three indications hang together: the seizures must be uncontrolled, they must matter to the patient's life, and there must be a focus to remove.",
+      "evidence": {
+        "kind": "slide",
+        "page": 33,
+        "image": "slides/neuro-l4-epilepsy-p33.webp",
+        "note": "Surgical treatment of epilepsy: indications are medically intractable seizures, seizures affecting quality of life, and a localised focus (deck L4_Epilepsy.pdf, PDF page 33)"
+      },
+      "tags": [
+        "epilepsy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l4-epilepsy-q23",
+      "origin": "lecture",
+      "stem": "How does the deck define status epilepticus?",
+      "options": [
+        "A seizure lasting more than thirty seconds, with full recovery of consciousness in between and no postictal confusion afterwards",
+        "Three seizures in a month, with full recovery between each of them",
+        "A seizure followed by a postictal confusional state of more than an hour",
+        "Any seizure in a patient who has never had one before",
+        "A continuous seizure lasting more than five minutes, or two or more seizures within five minutes without recovery between them"
+      ],
+      "answer": 4,
+      "explanation": "The deck gives both the five-minute rule and the practical reading, and separates status from serial seizures where consciousness returns in between.",
+      "evidence": {
+        "kind": "slide",
+        "page": 34,
+        "image": "slides/neuro-l4-epilepsy-p34.webp",
+        "note": "Status epilepticus: a continuous seizure lasting more than 5 minutes, or 2 or more seizures within a 5-minute period without return to neurological baseline in between, with neuronal injury after 20 to 30 minutes (deck L4_Epilepsy.pdf, PDF page 34)"
+      },
+      "tags": [
+        "epilepsy"
+      ],
+      "difficulty": "medium"
+    }
+  ]
+}

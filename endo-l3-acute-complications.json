@@ -1,0 +1,798 @@
+{
+ "schema": "mb-quiz/1",
+ "quiz_id": "endo-l3-acute-complications",
+ "status": "staged",
+ "subject": "Endocrinology",
+ "lecture": {
+  "lecture_no": 3,
+  "title": "Acute Complications of Diabetes Mellitus",
+  "recording": null,
+  "transcript": null
+ },
+ "source_note": "MIXED QUIZ: THIRTEEN BANK ITEMS KEPT AS PRINTED PLUS EIGHTEEN DECK ITEMS. Nothing here is cited to audio. The lecture half is written from the lecturer's acute complications deck and carries its slide page; the bank half is taken from the MedBank question sheet published on the lecture page, with each item's printed stem, printed options and printed key kept exactly as they appear there. Together they cover who gets diabetic ketoacidosis, its laboratory work-up including the anion gap and the factitious results, the severity grading, fluid and insulin sequencing and rates, potassium and bicarbonate rules, the treatment-related complications including cerebral oedema, the ketoacidosis against hyperosmolar comparison, the presentation, osmolality, fluid choice and insulin handling in hyperosmolar hyperglycaemic state with its thrombotic and respiratory complications, and the definition, symptoms, causes, work-up including Whipple's triad, and management of hypoglycaemia.",
+ "questions": [
+  {
+   "id": "endo-l3-acute-complications-q01",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L3 - Acute Complications of DM MCQs (25), printed question 2",
+   "stem": "During the laboratory workup of a patient with diabetic ketoacidosis, which of the following pairs of abnormal laboratory findings can produce a factitious result due to assay interference?",
+   "options": [
+    "Severe dehydration causing a factitiously depressed serum potassium",
+    "Marked hyperglycemia causing a factitiously elevated serum sodium",
+    "Elevated serum ketones causing a factitiously elevated serum creatinine",
+    "Metabolic acidosis causing a factitiously depressed serum bicarbonate",
+    "Hypovolemic shock causing a factitiously elevated serum glucose"
+   ],
+   "answer": 2,
+   "explanation": "Printed key on the MedBank Endocrinology L3 - Acute Complications of DM MCQs (25) sheet. The teaching it tests is on slide 12 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 12,
+    "image": "slides/endo-l3-acute-complications-p12.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L3_Acute_Complications.pdf, PDF page 12)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 12
+  },
+  {
+   "id": "endo-l3-acute-complications-q02",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L3 - Acute Complications of DM MCQs (25), printed question 4",
+   "stem": "In the management of diabetic ketoacidosis, why is intravenous insulin therapy typically initiated about one hour after starting intravenous fluid replacement rather than simultaneously at presentation?",
+   "options": [
+    "Because insulin cannot lower plasma glucose until arterial pH exceeds 7.25",
+    "To prevent rebound ketosis that occurs when insulin is given prior to correcting hyperosmolarity",
+    "To allow time to check potassium levels because insulin is more hazardous and less effective before initial fluid resuscitation",
+    "To avoid precipitating acute pulmonary edema from rapid intracellular potassium shifts",
+    "Because isotonic saline alone resolves ketonemia within the first hour in most patients"
+   ],
+   "answer": 2,
+   "explanation": "Printed key on the MedBank Endocrinology L3 - Acute Complications of DM MCQs (25) sheet. The teaching it tests is on slide 21 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 21,
+    "image": "slides/endo-l3-acute-complications-p21.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L3_Acute_Complications.pdf, PDF page 21)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 21
+  },
+  {
+   "id": "endo-l3-acute-complications-q03",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L3 - Acute Complications of DM MCQs (25), printed question 6",
+   "stem": "According to severity grading of diabetic ketoacidosis, which set of parameters corresponds to moderate diabetic ketoacidosis?",
+   "options": [
+    "Arterial pH of 7.25–7.30 and serum bicarbonate of 15–18 mEq/L",
+    "Arterial pH greater than 7.30 and serum bicarbonate greater than 15 mEq/L",
+    "Arterial pH less than 7.00 and serum bicarbonate less than 10 mEq/L",
+    "Arterial pH of 7.00–7.24 and serum bicarbonate of 10 to less than 15 mEq/L",
+    "Arterial pH of 7.20–7.35 and serum bicarbonate of 18–22 mEq/L"
+   ],
+   "answer": 3,
+   "explanation": "Printed key on the MedBank Endocrinology L3 - Acute Complications of DM MCQs (25) sheet. The teaching it tests is on slide 16 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 16,
+    "image": "slides/endo-l3-acute-complications-p16.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L3_Acute_Complications.pdf, PDF page 16)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 16
+  },
+  {
+   "id": "endo-l3-acute-complications-q04",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L3 - Acute Complications of DM MCQs (25), printed question 7",
+   "stem": "When is sodium bicarbonate infusion indicated during the management of a patient with diabetic ketoacidosis?",
+   "options": [
+    "Routine correction of moderate metabolic acidosis when serum bicarbonate is below 15 mEq/L",
+    "Decompensated life-threatening acidosis with a pH below 7.0, particularly with sepsis or lactic acidosis",
+    "Prevention of cerebral edema during the first four hours of insulin therapy",
+    "Initial management of mild ketoacidosis when the anion gap exceeds 10 mmol/L",
+    "Correction of dilutional hyponatremia caused by severe hyperglycemia"
+   ],
+   "answer": 1,
+   "explanation": "Printed key on the MedBank Endocrinology L3 - Acute Complications of DM MCQs (25) sheet. The teaching it tests is on slide 29 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 29,
+    "image": "slides/endo-l3-acute-complications-p29.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L3_Acute_Complications.pdf, PDF page 29)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 29
+  },
+  {
+   "id": "endo-l3-acute-complications-q05",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L3 - Acute Complications of DM MCQs (25), printed question 8",
+   "stem": "A patient with diabetic ketoacidosis presents with an initial serum potassium level of 2.9 mEq/L prior to starting insulin. Which of the following actions is most appropriate regarding potassium and insulin administration?",
+   "options": [
+    "Start insulin at 0.1 U/kg/h immediately and delay potassium until glucose falls below 250 mg/dL",
+    "Avoid potassium supplementation entirely until serum bicarbonate exceeds 15 mEq/L",
+    "Administer 10 mEq/h of potassium chloride only after blood glucose normalizes",
+    "Hold insulin therapy until potassium replacement is underway to prevent serious cardiac dysrhythmia",
+    "Infuse sodium bicarbonate first to shift potassium out of cells into the vascular space"
+   ],
+   "answer": 3,
+   "explanation": "Printed key on the MedBank Endocrinology L3 - Acute Complications of DM MCQs (25) sheet. The teaching it tests is on slide 25 of the lecturer's deck. The deck's own wording: in severe hypokalaemia, not starting insulin until potassium replacement is under way is advisable, to avert serious cardiac dysrhythmia (deck page 25).",
+   "evidence": {
+    "kind": "slide",
+    "page": 25,
+    "image": "slides/endo-l3-acute-complications-p25.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L3_Acute_Complications.pdf, PDF page 25)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 25
+  },
+  {
+   "id": "endo-l3-acute-complications-q06",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L3 - Acute Complications of DM MCQs (25), printed question 12",
+   "stem": "According to the formula provided for calculating serum osmolality from sodium, blood urea nitrogen (BUN), and glucose, which expression is correct?",
+   "options": [
+    "(2 × Na) − (glucose / 18) + (BUN / 2.8)",
+    "(2 × Na) + (glucose × 18) + (BUN × 2.8)",
+    "Na + (chlori de + bicarbonate) + (glucose / 18)",
+    "(2 × Na) + (glucose / 18) + (BUN / 2.8)",
+    "(Na + K) + (glucose / 2.8) + (BUN / 18)"
+   ],
+   "answer": 3,
+   "explanation": "Printed key on the MedBank Endocrinology L3 - Acute Complications of DM MCQs (25) sheet. The teaching it tests is on slide 51 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 51,
+    "image": "slides/endo-l3-acute-complications-p51.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L3_Acute_Complications.pdf, PDF page 51)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 51
+  },
+  {
+   "id": "endo-l3-acute-complications-q07",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L3 - Acute Complications of DM MCQs (25), printed question 13",
+   "stem": "What is the top initial priority in the management of a comatose patient presenting with hyperosmolar hyperglycemic state?",
+   "options": [
+    "Starting a continuous intravenous insulin infusion at 0.1 U/kg/h",
+    "Airway management, including endotracheal intubation if airway protection is of concern",
+    "Administering subcutaneous low-molecular-weight heparin",
+    "Correcting the entire estimated 9-liter fluid deficit within the first four hours",
+    "Ordering magnetic resonance imaging of the pancreas"
+   ],
+   "answer": 1,
+   "explanation": "Printed key on the MedBank Endocrinology L3 - Acute Complications of DM MCQs (25) sheet. The teaching it tests is on slide 52 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 52,
+    "image": "slides/endo-l3-acute-complications-p52.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L3_Acute_Complications.pdf, PDF page 52)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 52
+  },
+  {
+   "id": "endo-l3-acute-complications-q08",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L3 - Acute Complications of DM MCQs (25), printed question 15",
+   "stem": "During fluid resuscitation of a patient with hyperosmolar hyperglycemic state, which fluid choice is recommended after initial resuscitation if the patient's serum sodium is normal or elevated?",
+   "options": [
+    "5% dextrose in water alone at 20 mL/kg/h",
+    "Colloid albumin infusion without electrolyte replacement",
+    "Lactated Ringer solution at 15–20 mL/kg/h",
+    "3% hypertonic saline at 10 mL/kg/h",
+    "0.45% normal saline at a rate of 10 mL/kg/h"
+   ],
+   "answer": 4,
+   "explanation": "Printed key on the MedBank Endocrinology L3 - Acute Complications of DM MCQs (25) sheet. The teaching it tests is on slide 54 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 54,
+    "image": "slides/endo-l3-acute-complications-p54.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L3_Acute_Complications.pdf, PDF page 54)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 54
+  },
+  {
+   "id": "endo-l3-acute-complications-q09",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L3 - Acute Complications of DM MCQs (25), printed question 16",
+   "stem": "Which of the following vascular complications is favored by the severe dehydration, hypotension, and blood hyperviscosity characteristic of hyperosmolar hyperglycemic state?",
+   "options": [
+    "Thromboembolic disease involving coronary, cerebral, pulmonary, or mesenteric beds",
+    "Spontaneous splenic rupture secondary to portal hypertension",
+    "Acute aortic dissection caused by high arterial pulse pressure",
+    "Priapism resulting from peripheral autonomic neuropathy",
+    "Retinal detachment due to sudden intraocular hypotension"
+   ],
+   "answer": 0,
+   "explanation": "Printed key on the MedBank Endocrinology L3 - Acute Complications of DM MCQs (25) sheet. The teaching it tests is on slide 48 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 48,
+    "image": "slides/endo-l3-acute-complications-p48.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L3_Acute_Complications.pdf, PDF page 48)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 48
+  },
+  {
+   "id": "endo-l3-acute-complications-q10",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L3 - Acute Complications of DM MCQs (25), printed question 18",
+   "stem": "Which group of clinical features represents neuroglycopenic manifestations of hypoglycemia rather than adrenergic symptoms?",
+   "options": [
+    "Shakiness, palpitations, pallor, and sweating",
+    "Dilated pupils, nervousness, cold clammy skin, and hunger",
+    "Slurred speech, blurred or double vision, ataxia, and seizures",
+    "Anxiety, tachycardia, abdominal discomfort, and clamminess",
+    "Tremor, diaphoresis, restlessness, and bounding pulses"
+   ],
+   "answer": 2,
+   "explanation": "Printed key on the MedBank Endocrinology L3 - Acute Complications of DM MCQs (25) sheet. The teaching it tests is on slide 65 of the lecturer's deck. The deck's next slide carries the rest of the list, including seizures and coma (deck page 66).",
+   "evidence": {
+    "kind": "slide",
+    "page": 65,
+    "image": "slides/endo-l3-acute-complications-p65.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L3_Acute_Complications.pdf, PDF page 65)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 65
+  },
+  {
+   "id": "endo-l3-acute-complications-q11",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L3 - Acute Complications of DM MCQs (25), printed question 19",
+   "stem": "Which of the following correctly lists the three components of Whipple's triad used in the clinical workup of hypoglycemia?",
+   "options": [
+    "Fasting state, neuroglycopenic signs, and elevated C-peptide levels",
+    "Altered consciousness, hyperosmolarity above 320 mOsm/kg, and improvement with saline",
+    "Postprandial onset, adrenergic palpitations, and normal serum cortisol",
+    "Blood glucose below 70 mg/dL, ketonuria, and rapid response to insulin",
+    "Symptoms likely caused by hypoglycemia, low plasma glucose measured at the time of symptoms, and symptom relief when glucose is raised"
+   ],
+   "answer": 4,
+   "explanation": "Printed key on the MedBank Endocrinology L3 - Acute Complications of DM MCQs (25) sheet. The teaching it tests is on slide 71 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 71,
+    "image": "slides/endo-l3-acute-complications-p71.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L3_Acute_Complications.pdf, PDF page 71)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 71
+  },
+  {
+   "id": "endo-l3-acute-complications-q12",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L3 - Acute Complications of DM MCQs (25), printed question 24",
+   "stem": "Which of the following is included among the non-diabetic causes of hypoglycemia listed in the evaluation of hypoglycemic disorders?",
+   "options": [
+    "Alimentary hypoglycemia following upper gastrointestinal tract surgery",
+    "Missed meals during standard basal-bolus insulin therapy",
+    "Overdose of prescribed sulfonylurea medication in type 2 diabetes",
+    "Strenuous muscle exercise in a patient treated with insulin",
+    "Excessive dose of rapid-acting insulin prior to dinner"
+   ],
+   "answer": 0,
+   "explanation": "Printed key on the MedBank Endocrinology L3 - Acute Complications of DM MCQs (25) sheet. The teaching it tests is on slide 69 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 69,
+    "image": "slides/endo-l3-acute-complications-p69.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L3_Acute_Complications.pdf, PDF page 69)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 69
+  },
+  {
+   "id": "endo-l3-acute-complications-q13",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L3 - Acute Complications of DM MCQs (25), printed question 25",
+   "stem": "In the management of hypoglycemia, which of the following therapies is specifically listed for immediate or refractory treatment alongside glucose correction?",
+   "options": [
+    "Glucagon 1 mg subcutaneously or intramuscularly, with glucocorticoids or octreotide in refractory cases",
+    "Continuous intravenous regular insulin at 0.1 U/kg/h, with sodium bicarbonate in refractory cases",
+    "Subcutaneous enoxaparin prophylactic dosing, with mannitol in refractory cases",
+    "Intravenous 0.45% normal saline at 10 mL/kg/h, with furosemide in refractory cases",
+    "Oral dexamethasone 4 mg every six hours as first-line therapy, with dialysis in refractory cases"
+   ],
+   "answer": 0,
+   "explanation": "Printed key on the MedBank Endocrinology L3 - Acute Complications of DM MCQs (25) sheet. The teaching it tests is on slide 75 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 75,
+    "image": "slides/endo-l3-acute-complications-p75.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L3_Acute_Complications.pdf, PDF page 75)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 75
+  },
+  {
+   "id": "endo-l3-acute-complications-q14",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which patients does the deck say diabetic ketoacidosis affects?",
+   "options": [
+    "Only patients with type 1 diabetes, in whom it is the sole acute complication",
+    "Only patients with type 2 diabetes, usually after many years of disease",
+    "Mainly patients with type 1 diabetes, but it is not uncommon in type 2",
+    "Patients with either type, but only when a severe infection is present",
+    "Only patients under twenty years of age, in whom it is the usual presentation"
+   ],
+   "answer": 2,
+   "explanation": "The mechanism is the point: an absolute or relative insulin deficiency stops glucose entering cells, so the liver breaks fat down into ketones.",
+   "evidence": {
+    "kind": "slide",
+    "page": 6,
+    "image": "slides/endo-l3-acute-complications-p6.webp",
+    "note": "Diabetic ketoacidosis is an acute, major, life-threatening complication characterised by hyperglycaemia, ketoacidosis and ketonuria; it occurs mainly in type 1 diabetes but is not uncommon in some patients with type 2 (deck Endo_L3_Acute_Complications.pdf, PDF page 6)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "easy",
+   "slide_page": 6
+  },
+  {
+   "id": "endo-l3-acute-complications-q15",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "How does the deck calculate the anion gap?",
+   "options": [
+    "Serum sodium minus the sum of chloride and bicarbonate",
+    "Serum sodium minus serum potassium, then divided by two",
+    "Serum chloride plus bicarbonate, minus serum sodium",
+    "Serum sodium plus potassium, minus chloride and bicarbonate",
+    "Serum bicarbonate minus chloride, added to the measured osmolality"
+   ],
+   "answer": 0,
+   "explanation": "The anion gap is the measured cation the deck uses to catch the unmeasured ketone anions, so it is sodium minus chloride and bicarbonate.",
+   "evidence": {
+    "kind": "slide",
+    "page": 15,
+    "image": "slides/endo-l3-acute-complications-p15.webp",
+    "note": "Suspect DKA if pH is 7.3 or less, bicarbonate 15 mmol/L or less, anion gap more than 12 mmol/L, ketones positive in serum or urine, and plasma glucose 14 mmol/L or more, with a precipitating factor (deck Endo_L3_Acute_Complications.pdf, PDF page 15)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 15
+  },
+  {
+   "id": "endo-l3-acute-complications-q18",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "What rate of glucose fall does the deck call optimal in DKA, and what floor does it set for the first hours?",
+   "options": [
+    "About 50 mg/dL per hour, without letting the glucose fall below 150 mg/dL at any point in the first six hours of treatment",
+    "About 200 mg/dL per hour, with no floor once insulin has started",
+    "About 150 mg/dL per hour, aiming to reach a normal glucose within two hours",
+    "As fast as possible, since the ketoacidosis resolves only once the glucose is normal",
+    "About 100 mg/dL per hour, without letting the glucose fall below 200 mg/dL in the first four to five hours"
+   ],
+   "answer": 4,
+   "explanation": "The deck's reason is that improved insulin sensitivity makes hypoglycaemia come quickly once the ketoacidosis starts to correct.",
+   "evidence": {
+    "kind": "slide",
+    "page": 23,
+    "image": "slides/endo-l3-acute-complications-p23.webp",
+    "note": "The optimal rate of glucose decline is 100 mg/dL per hour, and the glucose should not be allowed to fall below 200 mg/dL during the first 4 to 5 hours of treatment (deck Endo_L3_Acute_Complications.pdf, PDF page 23)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 23
+  },
+  {
+   "id": "endo-l3-acute-complications-q19",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "What does the deck call the leading cause of death from DKA in children?",
+   "options": [
+    "Cerebral oedema",
+    "Cardiac dysrhythmia from hypokalaemia",
+    "Pulmonary oedema from fluid overload",
+    "Myocardial injury with raised troponin",
+    "Aspiration pneumonia"
+   ],
+   "answer": 0,
+   "explanation": "The warning sign is the mismatch: the biochemistry improves while the child's consciousness falls.",
+   "evidence": {
+    "kind": "slide",
+    "page": 31,
+    "image": "slides/endo-l3-acute-complications-p31.webp",
+    "note": "Cerebral oedema is a serious complication that may evolve at any time during treatment of DKA, primarily affects children, and is the leading cause of DKA mortality in children; deterioration of consciousness despite an improved metabolic state usually indicates it (deck Endo_L3_Acute_Complications.pdf, PDF page 31)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 31
+  },
+  {
+   "id": "endo-l3-acute-complications-q20",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which contrast does the deck's table draw between DKA and HHS?",
+   "options": [
+    "DKA has a minimal acid-base problem with a relative insulin deficiency, while HHS has ketoacidosis with an absolute insulin deficiency and increased glucagon in every case",
+    "Both have ketoacidosis, and only the degree of hyperosmolality separates them",
+    "DKA is always hyperosmolar, while HHS never raises the osmolality",
+    "DKA has ketoacidosis with an absolute insulin deficiency and increased glucagon, while HHS has a minimal acid-base problem with a relative insulin deficiency",
+    "DKA needs no insulin, while HHS always requires an insulin infusion"
+   ],
+   "answer": 3,
+   "explanation": "Both dehydrate the patient. Ketoacidosis, the acid-base problem and the type of insulin deficiency are what separate them.",
+   "evidence": {
+    "kind": "slide",
+    "page": 38,
+    "image": "slides/endo-l3-acute-complications-p38.webp",
+    "note": "DKA against HHS: ketoacidosis and ECFV contraction with milder hyperosmolality, normal to high glucose and an absolute insulin deficiency with increased glucagon, needing insulin; HHS with minimal acid-base problem, marked hyperosmolality, marked hyperglycaemia and a relative insulin deficiency, which may need insulin (deck Endo_L3_Acute_Complications.pdf, PDF page 38)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 38
+  },
+  {
+   "id": "endo-l3-acute-complications-q21",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "What is the average age of patients with hyperosmolar hyperglycaemic state, according to the deck?",
+   "options": [
+    "Forty years, with most published series falling between thirty and fifty years of age",
+    "Seventy-five years, with most series above seventy",
+    "Sixty years, with most published series between fifty-seven and sixty-nine",
+    "Twenty-five years, with most series between eighteen and thirty",
+    "Eighty years, with almost every patient above seventy-five"
+   ],
+   "answer": 2,
+   "explanation": "HHS is the elderly patient's hyperglycaemic emergency, and the reason is hydration: immobility, dementia and a poor thirst response.",
+   "evidence": {
+    "kind": "slide",
+    "page": 39,
+    "image": "slides/endo-l3-acute-complications-p39.webp",
+    "note": "The average age of patients with HHS is 60 years, 57 to 69 in most published series, and the elderly, chronically ill and institutionalised are at increased risk because anything that prevents adequate hydration predisposes them (deck Endo_L3_Acute_Complications.pdf, PDF page 39)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 39
+  },
+  {
+   "id": "endo-l3-acute-complications-q22",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "How does the deck describe the onset of HHS compared with DKA?",
+   "options": [
+    "HHS develops in hours, while DKA develops over days to weeks, which is the reverse of what is seen",
+    "HHS develops over days to weeks, while DKA develops in hours to a few days",
+    "Both develop in hours, and only the glucose level differs",
+    "Both develop over weeks, and only the ketones differ",
+    "HHS develops within an hour of a missed insulin dose"
+   ],
+   "answer": 1,
+   "explanation": "The slow onset is why these patients arrive profoundly dehydrated, with a fluid deficit the deck puts at about nine litres.",
+   "evidence": {
+    "kind": "slide",
+    "page": 40,
+    "image": "slides/endo-l3-acute-complications-p40.webp",
+    "note": "HHS usually develops over a course of days to weeks, unlike DKA, which can develop in hours to a few days; most patients with HHS have known type 2 diabetes, and in 30 to 40 per cent of cases HHS is the first presentation of diabetes (deck Endo_L3_Acute_Complications.pdf, PDF page 40)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 40
+  },
+  {
+   "id": "endo-l3-acute-complications-q23",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which symptom does the deck say patients with HHS do not typically report?",
+   "options": [
+    "Abdominal pain",
+    "Polyuria, often with nocturia in the days before admission",
+    "Polydipsia",
+    "Weakness",
+    "Lethargy"
+   ],
+   "answer": 0,
+   "explanation": "Abdominal pain is the DKA complaint the deck sets aside for HHS, which is one of the bedside differences between the two.",
+   "evidence": {
+    "kind": "slide",
+    "page": 41,
+    "image": "slides/endo-l3-acute-complications-p41.webp",
+    "note": "Patients with HHS may present with polydipsia and polyuria depending on hydration, with nausea, vomiting, weakness, lethargy and muscle cramps; they do not typically report abdominal pain, a complaint that is common in DKA (deck Endo_L3_Acute_Complications.pdf, PDF page 41)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 41
+  },
+  {
+   "id": "endo-l3-acute-complications-q24",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which rare complication of HHS does the deck call potentially fatal?",
+   "options": [
+    "Acute respiratory distress syndrome",
+    "Acute pancreatitis with a raised lipase and epigastric pain",
+    "Rhabdomyolysis",
+    "Hepatic failure",
+    "Adrenal haemorrhage"
+   ],
+   "answer": 0,
+   "explanation": "The deck lists it with the electrolyte abnormalities, cerebral oedema and vascular complications as the things that go wrong in treatment.",
+   "evidence": {
+    "kind": "slide",
+    "page": 47,
+    "image": "slides/endo-l3-acute-complications-p47.webp",
+    "note": "Acute respiratory distress syndrome is a rare but potentially fatal complication of HHS, thought to follow a drop in partial pressure of oxygen (deck Endo_L3_Acute_Complications.pdf, PDF page 47)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 47
+  },
+  {
+   "id": "endo-l3-acute-complications-q25",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "What average fluid deficit does the deck give for adults in HHS?",
+   "options": [
+    "About two litres",
+    "About four litres",
+    "About six litres",
+    "About nine litres",
+    "About fifteen litres"
+   ],
+   "answer": 3,
+   "explanation": "Nine litres is roughly a quarter of body water, which is why the deck makes volume replacement the first line of therapy.",
+   "evidence": {
+    "kind": "slide",
+    "page": 53,
+    "image": "slides/endo-l3-acute-complications-p53.webp",
+    "note": "Fluid deficits in adults are large in HHS, about 9 L on average, and resuscitation with 0.9 per cent saline at 15 to 20 mL/kg per hour or more is indicated in the first hour (deck Endo_L3_Acute_Complications.pdf, PDF page 53)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 53
+  },
+  {
+   "id": "endo-l3-acute-complications-q26",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "What does the deck advise if the plasma glucose has not fallen by 50 mg/dL in the first hour of HHS treatment?",
+   "options": [
+    "Stop the insulin infusion and repeat the electrolytes before any further insulin, then restart at half the previous rate once they return",
+    "Check the volume status, and if it is normal, double the insulin infusion every hour until the glucose falls by 50 to 75 mg/dL",
+    "Give sodium bicarbonate and reassess the acid-base state",
+    "Increase the fluid rate to 40 mL/kg per hour and hold the insulin",
+    "Change to subcutaneous insulin and monitor the glucose every four hours"
+   ],
+   "answer": 1,
+   "explanation": "The first question is whether the patient is still under-resuscitated, because insulin without volume does little in HHS.",
+   "evidence": {
+    "kind": "slide",
+    "page": 57,
+    "image": "slides/endo-l3-acute-complications-p57.webp",
+    "note": "In HHS, if plasma glucose does not achieve a reduction of 50 mg/dL in the first hour, check volume status; if it is normal, it is acceptable to double the insulin infusion every hour until a drop of 50 to 75 mg/dL is obtained (deck Endo_L3_Acute_Complications.pdf, PDF page 57)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 57
+  },
+  {
+   "id": "endo-l3-acute-complications-q27",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Once the glucose reaches 300 mg/dL in HHS, what does the deck say to do with the insulin infusion?",
+   "options": [
+    "Stop the infusion and start a sliding-scale subcutaneous regimen, checking the glucose every two hours until stable",
+    "Double the rate until the glucose is below 200 mg/dL",
+    "Keep the rate unchanged and stop the fluids",
+    "Stop the infusion and give a single dose of long-acting insulin",
+    "Reduce it by 0.5 to 1.0 units per hour and add dextrose, but do not stop the drip, aiming for 250 to 300 mg/dL"
+   ],
+   "answer": 4,
+   "explanation": "The drip continues because the aim is to clear the hyperosmolality, not to normalise the glucose quickly.",
+   "evidence": {
+    "kind": "slide",
+    "page": 58,
+    "image": "slides/endo-l3-acute-complications-p58.webp",
+    "note": "Once the blood glucose reaches 300 mg/dL, decrease the insulin infusion by 0.5 to 1.0 U/h and add dextrose to the fluids; do not discontinue the drip, and continue it at a goal glucose of 250 to 300 mg/dL until the patient is more alert and the hyperosmolality has resolved (deck Endo_L3_Acute_Complications.pdf, PDF page 58)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 58
+  },
+  {
+   "id": "endo-l3-acute-complications-q28",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which prophylaxis does the deck add to the treatment of HHS?",
+   "options": [
+    "Routine corticosteroids, and aspirin at a high dose",
+    "Prophylactic bicarbonate, and a routine chest drain",
+    "Low molecular weight heparin against deep vein thrombosis, and antibiotics guided by culture and sensitivity",
+    "Routine mannitol, and a loading dose of phenytoin",
+    "Prophylactic insulin sliding scale, and routine urinary catheterisation for every patient admitted with hyperosmolality"
+   ],
+   "answer": 2,
+   "explanation": "The hyperviscosity of HHS is why the deck adds thrombosis prophylaxis to the fluids, insulin and potassium. Notice for the student: the prophylactic antibiotics in this answer are the deck's wording; in current practice antibiotics are given for a confirmed or strongly suspected infection rather than as routine prophylaxis, and this item follows the deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 60,
+    "image": "slides/endo-l3-acute-complications-p60.webp",
+    "note": "Prophylactic doses against deep vein thrombosis with low molecular weight heparin such as enoxaparin are indicated, and prophylactic antibiotics best guided by culture and sensitivity are indicated, along with treatment of precipitating and complicating factors (deck Endo_L3_Acute_Complications.pdf, PDF page 60)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 60
+  },
+  {
+   "id": "endo-l3-acute-complications-q29",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which symptoms does the deck group as adrenergic in hypoglycaemia?",
+   "options": [
+    "Shakiness, palpitations, sweating, pallor, dilated pupils and hunger",
+    "Confusion, abnormal behaviour, slurred speech and focal weakness, which are the neuroglycopenic group",
+    "Staring, blurred or double vision, ataxia and stupor",
+    "Depression, irritability, negativism and impaired judgment",
+    "Hemiparesis, abnormal breathing and coma"
+   ],
+   "answer": 0,
+   "explanation": "The adrenergic group is the body's alarm; the neuroglycopenic group is the brain failing, which is why the two lists are kept apart.",
+   "evidence": {
+    "kind": "slide",
+    "page": 64,
+    "image": "slides/endo-l3-acute-complications-p64.webp",
+    "note": "Adrenergic symptoms of hypoglycaemia, produced by the counter-regulatory hormones: shakiness, anxiety and nervousness, palpitations and tachycardia, sweating with pallor and coldness, dilated pupils, hunger and abdominal discomfort, and headache (deck Endo_L3_Acute_Complications.pdf, PDF page 64)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 64
+  },
+  {
+   "id": "endo-l3-acute-complications-q30",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which causes of hypoglycaemia in the diabetic patient does the deck list?",
+   "options": [
+    "Insulin-secreting tumours, adrenal insufficiency and hypopituitarism, which are non-diabetic causes",
+    "Upper gastrointestinal surgery and congenital enzyme deficiency",
+    "Sepsis with multiorgan failure and hepatic or renal disease",
+    "Overdose of insulin or hypoglycaemic medication, missed meals and strenuous exercise",
+    "Insulin receptor antibodies and large non-insulinoma tumours"
+   ],
+   "answer": 3,
+   "explanation": "All four options are real causes of hypoglycaemia, but three of them belong to the non-diabetic list the deck gives separately.",
+   "evidence": {
+    "kind": "slide",
+    "page": 67,
+    "image": "slides/endo-l3-acute-complications-p67.webp",
+    "note": "Hypoglycaemia in the diabetic patient: overdose of insulin or hypoglycaemic medication, missed meals and strenuous muscle exercise; the non-diabetic causes are a separate list (deck Endo_L3_Acute_Complications.pdf, PDF page 67)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 67
+  },
+  {
+   "id": "endo-l3-acute-complications-q31",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "What immediate management of hypoglycaemia does the deck give for a diabetic patient?",
+   "options": [
+    "Fifty grams of glucose at once, then a long-acting insulin dose",
+    "Ten grams of glucose every hour until the glucose normalises",
+    "Glucagon one milligram subcutaneously as the first step in every patient before any oral glucose is attempted",
+    "A single dose of a sulfonylurea together with intravenous dextrose",
+    "Fifteen grams of glucose every fifteen minutes until the hypoglycaemia is corrected, avoiding overcorrection"
+   ],
+   "answer": 4,
+   "explanation": "The rule is fifteen grams every fifteen minutes, and the deck's warning is not to overcorrect and end up hyperglycaemic.",
+   "evidence": {
+    "kind": "slide",
+    "page": 75,
+    "image": "slides/endo-l3-acute-complications-p75.webp",
+    "note": "Immediate management of hypoglycaemia: correction with glucose, 15 g every 15 minutes until the hypoglycaemia is corrected, avoiding overcorrection, then adjustment of insulin and oral hypoglycaemic doses with regard to the timing of exercise; glucagon 1 mg subcutaneously or intramuscularly, with glucocorticoids and octreotide in refractory cases (deck Endo_L3_Acute_Complications.pdf, PDF page 75)"
+   },
+   "tags": [
+    "diabetes",
+    "acute complications"
+   ],
+   "difficulty": "medium",
+   "slide_page": 75
+  }
+ ]
+}

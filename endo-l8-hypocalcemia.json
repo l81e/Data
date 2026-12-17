@@ -1,0 +1,501 @@
+{
+ "schema": "mb-quiz/1",
+ "quiz_id": "endo-l8-hypocalcemia",
+ "status": "staged",
+ "subject": "Endocrinology",
+ "lecture": {
+  "lecture_no": 8,
+  "title": "Hypocalcaemia and Hypoparathyroidism",
+  "recording": null,
+  "transcript": null
+ },
+ "source_note": "MIXED QUIZ: TWELVE BANK ITEMS KEPT AS PRINTED PLUS SIX DECK ITEMS. Nothing here is cited to audio. The lecture has two decks on its page, the lecturer's own hypocalcaemia deck and Dr Noaman's PDF, and the deck items are drawn from both, each carrying the page of the deck it comes from. The bank half is taken from the MedBank question sheet published on the lecture page, with each item's printed stem, printed options and printed key kept exactly as they appear there. Between them the items cover the causes of hypocalcaemia from hypoparathyroidism through vitamin D deficiency and chronic kidney disease to the drugs, the normal ranges, the acute and chronic clinical picture from tetany to basal ganglia calcification, the diagnostic sequence with the albumin correction, the acute intravenous regimen, and the chronic goals including the calcium salts and the urine calcium limit.",
+ "questions": [
+  {
+   "id": "endo-l8-hypocalcemia-q01",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L8 - Hypocalcemia & Hypoparathyroidism MCQs (29), printed question 1",
+   "stem": "A 62-year-old man who recently underwent total thyroidectomy presents with perioral numbness and carpopedal spasm. Laboratory evaluation reveals a serum corrected calcium of 6.9 mg/dL, serum phosphorus of 5.4 mg/dL, and a low intact parathyroid hormone level. Which of the following mechanisms directly accounts for his biochemical profile?",
+   "options": [
+    "End-organ resistance to parathyroid hormone at target tissues",
+    "Impaired renal 1-alpha-hydroxylation due to chronic kidney disease",
+    "Enhanced calcium binding to serum proteins during systemic alkalosis",
+    "Deficiency of parathyroid hormone secretion following gland removal",
+    "Increased osteoblastic bone formation sequestering circulating calcium"
+   ],
+   "answer": 3,
+   "explanation": "Printed key on the MedBank hypocalcaemia sheet. The teaching it tests is on slide 4 of the lecturer's hypocalcaemia deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 4,
+    "image": "slides/endo-l8-hypocalcemia-p4.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L8_Hypocalcemia.pdf, PDF page 4)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "medium",
+   "slide_page": 4
+  },
+  {
+   "id": "endo-l8-hypocalcemia-q02",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L8 - Hypocalcemia & Hypoparathyroidism MCQs (29), printed question 3",
+   "stem": "Which of the following cardiovascular abnormalities is associated with hypocalcemia?",
+   "options": [
+    "Sinus bradycardia with shortened PR interval",
+    "Atrial fibrillation with low-voltage QRS complexes",
+    "Prolonged QT interval, hypotension, and heart failure",
+    "Pulseless electrical activity with peaked T waves",
+    "Ventricular bigeminy with right bundle branch block"
+   ],
+   "answer": 2,
+   "explanation": "Printed key on the MedBank hypocalcaemia sheet. The teaching it tests is on slide 6 of the lecturer's hypocalcaemia deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 6,
+    "image": "slides/endo-l8-hypocalcemia-p6.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L8_Hypocalcemia.pdf, PDF page 6)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "medium",
+   "slide_page": 6
+  },
+  {
+   "id": "endo-l8-hypocalcemia-q03",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L8 - Hypocalcemia & Hypoparathyroidism MCQs (29), printed question 4",
+   "stem": "A 24-year-old woman presents with generalized seizures and muscle cramps. Physical examination demonstrates short stature, a round face, obesity, intellectual disability, and shortened fourth and fifth metacarpals. Laboratory testing shows hypocalcemia, hyperphosphatemia, and an elevated parathyroid hormone concentration. Which of the following conditions best fits this presentation?",
+   "options": [
+    "Vitamin D deficiency",
+    "Postsurgical hypoparathyroidism",
+    "Chronic kidney disease",
+    "Pseudohypoparathyroidism",
+    "Acute pancreatitis"
+   ],
+   "answer": 3,
+   "explanation": "Printed key on the MedBank hypocalcaemia sheet. The teaching it tests is on slide 10 of the lecturer's hypocalcaemia deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 10,
+    "image": "slides/endo-l8-hypocalcemia-p10.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L8_Hypocalcemia.pdf, PDF page 10)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "medium",
+   "slide_page": 10
+  },
+  {
+   "id": "endo-l8-hypocalcemia-q04",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L8 - Hypocalcemia & Hypoparathyroidism MCQs (29), printed question 5",
+   "stem": "Which set of findings is characteristic of hypoparathyroidism compared with other causes of hypocalcemia?",
+   "options": [
+    "Proximal muscle weakness, generalized osteomalacia, and elevated serum magnesium",
+    "Shortened fourth metacarpals, obesity, intellectual disability, and low serum phosphate",
+    "Basal ganglia calcifications, cataracts, dental abnormalities, and ectodermal manifestations",
+    "Generalized lymphadenopathy, hepatosplenomegaly, and hypercalcemic crisis",
+    "Hemolytic anemia, hyperuricemia, and acute tubulointerstitial nephritis"
+   ],
+   "answer": 2,
+   "explanation": "Printed key on the MedBank hypocalcaemia sheet. The teaching it tests is on slide 9 of the lecturer's hypocalcaemia deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 9,
+    "image": "slides/endo-l8-hypocalcemia-p9.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L8_Hypocalcemia.pdf, PDF page 9)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "medium",
+   "slide_page": 9
+  },
+  {
+   "id": "endo-l8-hypocalcemia-q05",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L8 - Hypocalcemia & Hypoparathyroidism MCQs (29), printed question 6",
+   "stem": "In the initial diagnostic evaluation of a patient presenting with hypocalcemia, what step follows drawing serum magnesium, phosphate, and parathyroid hormone after obtaining an ionized calcium level?",
+   "options": [
+    "Measure 25-hydroxyvitamin D and 1,25-dihydroxyvitamin D immediately",
+    "Start oral calcitriol and elemental calcium carbonate before checking phosphate",
+    "Initiate intravenous calcium gluconate regardless of serum calcium or symptoms",
+    "Obtain a plain radiograph of the hands and feet to assess metacarpal length",
+    "Administer magnesium if renal function is normal and magnesium is low"
+   ],
+   "answer": 4,
+   "explanation": "Printed key on the MedBank hypocalcaemia sheet. The teaching it tests is on slide 11 of the lecturer's hypocalcaemia deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 11,
+    "image": "slides/endo-l8-hypocalcemia-p11.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L8_Hypocalcemia.pdf, PDF page 11)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "medium",
+   "slide_page": 11
+  },
+  {
+   "id": "endo-l8-hypocalcemia-q06",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L8 - Hypocalcemia & Hypoparathyroidism MCQs (29), printed question 12",
+   "stem": "Which of the following reference ranges matches normal serum total calcium, ionized calcium, phosphorus, and 25-hydroxyvitamin D levels?",
+   "options": [
+    "Total calcium 4.4–5.2 mg/dL, ionized calcium 8.5–10.5 mg/dL, phosphorus 30–80 mg/dL, 25-hydroxyvitamin D 2.5–4.5 ng/mL",
+    "Total calcium 8.5–10.5 mg/dL, ionized calcium 4.4–5.2 mg/dL, phosphorus 2.5–4.5 mg/dL, 25-hydroxyvitamin D 30–80 ng/mL",
+    "Total calcium 2.5–4.5 mg/dL, ionized calcium 1.7–2.2 mg/dL, phosphorus 8.5–10.5 mg/dL, 25-hydroxyvitamin D 10–65 ng/mL",
+    "Total calcium 30–80 mg/dL, ionized calcium 10–65 mg/dL, phosphorus 4.4–5.2 mg/dL, 25-hydroxyvitamin D 1.7–2.2 ng/mL",
+    "Total calcium 10–65 mg/dL, ionized calcium 2.5–4.5 mg/dL, phosphorus 1.7–2.2 mg/dL, 25-hydroxyvitamin D 8.5–10.5 ng/mL"
+   ],
+   "answer": 1,
+   "explanation": "Printed key on the MedBank hypocalcaemia sheet. The teaching it tests is on slide 3 of the lecturer's hypocalcaemia deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 3,
+    "image": "slides/endo-l8-hypocalcemia-p3.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L8_Hypocalcemia.pdf, PDF page 3)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "medium",
+   "slide_page": 3
+  },
+  {
+   "id": "endo-l8-hypocalcemia-q07",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L8 - Hypocalcemia & Hypoparathyroidism MCQs (29), printed question 14",
+   "stem": "Which group of medications is associated with hypocalcemia due to inhibition of bone resorption?",
+   "options": [
+    "Calcitonin, phenytoin, and oral calcium carbonate",
+    "Cinacalcet, phenytoin, and calcitriol",
+    "Alfacalcidol, bisphosphonates, and magnesium sulfate",
+    "Bisphosphonates, calcitonin, and denosumab",
+    "Denosumab, cinacalcet, and 25-hydroxyvitamin D"
+   ],
+   "answer": 3,
+   "explanation": "Printed key on the MedBank hypocalcaemia sheet. The teaching it tests is on slide 5 of the lecturer's hypocalcaemia deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 5,
+    "image": "slides/endo-l8-hypocalcemia-p5.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L8_Hypocalcemia.pdf, PDF page 5)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "medium",
+   "slide_page": 5
+  },
+  {
+   "id": "endo-l8-hypocalcemia-q08",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L8 - Hypocalcemia & Hypoparathyroidism MCQs (29), printed question 17",
+   "stem": "Which combination of joint movements characterizes manifest carpal spasm?",
+   "options": [
+    "Extension of the wrist and metacarpophalangeal joints with flexion and adduction of the thumb",
+    "Flexion of the wrist and metacarpophalangeal joints with extension of the fingers and adduction of the thumb",
+    "Dorsiflexion and eversion of the ankle with hyperextension of all phalanges",
+    "Flexion of the wrist with abduction of the thumb and flexion of the interphalangeal joints",
+    "Extension of the wrist with abduction of the fingers and opposition of the fifth digit"
+   ],
+   "answer": 1,
+   "explanation": "Printed key on the MedBank hypocalcaemia sheet. The teaching it tests is on slide 7 of the lecturer's hypocalcaemia deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 7,
+    "image": "slides/endo-l8-hypocalcemia-p7.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L8_Hypocalcemia.pdf, PDF page 7)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "medium",
+   "slide_page": 7
+  },
+  {
+   "id": "endo-l8-hypocalcemia-q09",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L8 - Hypocalcemia & Hypoparathyroidism MCQs (29), printed question 19",
+   "stem": "Which clinical findings represent latent tetany rather than manifest tetany?",
+   "options": [
+    "Carpal spasm and pedal spasm",
+    "Trousseau's sign and Chvostek's sign",
+    "Laryngospasm and bronchospasm",
+    "Biliary colic and focal seizures",
+    "Hypotension and heart failure"
+   ],
+   "answer": 1,
+   "explanation": "Printed key on the MedBank hypocalcaemia sheet. The teaching it tests is on slide 8 of the lecturer's hypocalcaemia deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 8,
+    "image": "slides/endo-l8-hypocalcemia-p8.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L8_Hypocalcemia.pdf, PDF page 8)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "medium",
+   "slide_page": 8
+  },
+  {
+   "id": "endo-l8-hypocalcemia-q10",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L8 - Hypocalcemia & Hypoparathyroidism MCQs (29), printed question 21",
+   "stem": "Why is serum total calcium corrected for albumin in the diagnostic evaluation of hypocalcemia?",
+   "options": [
+    "To eliminate the need for measuring serum phosphate and magnesium",
+    "To convert total serum calcium directly into 25-hydroxyvitamin D equivalents",
+    "To distinguish primary hypoparathyroidism from pseudohypoparathyroidism",
+    "To calculate the required infusion rate of intravenous calcium gluconate",
+    "To adjust measured total calcium for variations in serum albumin concentration"
+   ],
+   "answer": 4,
+   "explanation": "Printed key on the MedBank hypocalcaemia sheet. The teaching it tests is on slide 11 of the lecturer's hypocalcaemia deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 11,
+    "image": "slides/endo-l8-hypocalcemia-p11.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L8_Hypocalcemia.pdf, PDF page 11)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "medium",
+   "slide_page": 11
+  },
+  {
+   "id": "endo-l8-hypocalcemia-q11",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L8 - Hypocalcemia & Hypoparathyroidism MCQs (29), printed question 23",
+   "stem": "During acute management of severe or acute hypocalcemia, how is the initial intravenous bolus of 10% calcium gluconate prepared and infused before starting a continuous infusion?",
+   "options": [
+    "Five 10 mL ampules of 10% calcium gluconate in 100 mL of normal saline infused over 60 minutes",
+    "Ten 10 mL ampules of 10% calcium gluconate in 500 mL of normal saline infused over 2 hours",
+    "One 10 mL ampule of 10% calcium gluconate given as a rapid undiluted push over 1 minute",
+    "Two 10 mL ampules of 10% calcium gluconate in 1,000 mL of 5% dextrose infused over 24 hours",
+    "One or two 10 mL ampules of 10 % calcium gluconate in 50 mL of 5% dextrose infused over 10 to 20 minutes"
+   ],
+   "answer": 4,
+   "explanation": "Printed key on the MedBank hypocalcaemia sheet. The teaching it tests is on slide 13 of the lecturer's hypocalcaemia deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 13,
+    "image": "slides/endo-l8-hypocalcemia-p13.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L8_Hypocalcemia.pdf, PDF page 13)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "medium",
+   "slide_page": 13
+  },
+  {
+   "id": "endo-l8-hypocalcemia-q12",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L8 - Hypocalcemia & Hypoparathyroidism MCQs (29), printed question 27",
+   "stem": "In the chronic management of hypoparathyroidism, which concomitant deficiencies must be treated?",
+   "options": [
+    "Hypomagnesemia and vitamin D deficiency",
+    "Hypermagnesemia and vitamin A excess",
+    "Iron deficiency and vitamin K deficiency",
+    "Hyponatremia and vitamin B12 deficiency",
+    "Hypokalemia and folate deficiency"
+   ],
+   "answer": 0,
+   "explanation": "Printed key on the MedBank hypocalcaemia sheet. The teaching it tests is on slide 14 of the lecturer's hypocalcaemia deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 14,
+    "image": "slides/endo-l8-hypocalcemia-p14.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L8_Hypocalcemia.pdf, PDF page 14)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "medium",
+   "slide_page": 14
+  },
+  {
+   "id": "endo-l8-hypocalcemia-q13",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which infiltrative processes does the deck list among the causes of hypoparathyroidism?",
+   "options": [
+    "Amyloid deposition and sarcoidosis only",
+    "Silicosis and asbestosis",
+    "Granulomatous infiltration, iron overload and metastases",
+    "Haemosiderosis and Wilson's disease",
+    "Fibrous replacement of the gland, as in Riedel's thyroiditis"
+   ],
+   "answer": 2,
+   "explanation": "The gland can be replaced as well as removed, and the deck's infiltration list is the one students rarely recall.",
+   "evidence": {
+    "kind": "slide",
+    "page": 4,
+    "image": "slides/endo-l8-hypocalcemia-p4.webp",
+    "note": "Causes of hypocalcaemia in the deck: hypoparathyroidism from genetic disorders, surgery, autoimmune disease, polyglandular syndrome, infiltration with granulomatous disease, iron overload or metastases, and radiation; then vitamin D deficiency or resistance, PTH resistance in pseudohypoparathyroidism, chronic kidney disease, tumour lysis, acute pancreatitis and osteoblastic metastases (deck Endo_L8_Hypocalcemia.pdf, PDF page 4)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "medium",
+   "slide_page": 4
+  },
+  {
+   "id": "endo-l8-hypocalcemia-q14",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which drug does the deck name that lowers calcium as a calcimimetic rather than by inhibiting bone resorption?",
+   "options": [
+    "Denosumab",
+    "Calcitonin",
+    "Bisphosphonate",
+    "Phenytoin",
+    "Cinacalcet"
+   ],
+   "answer": 4,
+   "explanation": "Cinacalcet makes the parathyroid sense calcium as if it were higher, so the gland secretes less; the other options act on the bone.",
+   "evidence": {
+    "kind": "slide",
+    "page": 5,
+    "image": "slides/endo-l8-hypocalcemia-p5.webp",
+    "note": "Drugs causing hypocalcaemia in the deck: inhibitors of bone resorption such as bisphosphonates, calcitonin and denosumab, cinacalcet, and phenytoin; hypomagnesaemia can reduce PTH secretion or cause PTH resistance and is therefore associated with normal, low or high PTH levels (deck Endo_L8_Hypocalcemia.pdf, PDF page 5)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "medium",
+   "slide_page": 5
+  },
+  {
+   "id": "endo-l8-hypocalcemia-q15",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "According to Dr Noaman's table, which calcium salt carries the highest proportion of elemental calcium?",
+   "options": [
+    "Calcium carbonate, at about forty per cent",
+    "Calcium gluconate, at about nine per cent",
+    "Calcium lactate, at about thirteen per cent",
+    "Calcium citrate, at about twenty-one per cent",
+    "Calcium acetate, at about twenty-five per cent"
+   ],
+   "answer": 0,
+   "explanation": "This is why a gram of calcium carbonate and a gram of gluconate are nowhere near the same dose of elemental calcium. Notice for the student: the deck's table prints gluconate 500 mg as 4.5 mg elemental, which would work out at 0.9 per cent, while the same line states 9 per cent. The correct figure is about 45 mg, which is the 9 per cent; the table has a decimal slip. The other four salts are as printed.",
+   "evidence": {
+    "kind": "slide",
+    "page": 7,
+    "image": "slides/endo-l8-hypocalcemia-noaman-p7.webp",
+    "note": "Tablet size and elemental calcium content in Dr Noaman's deck: carbonate 1250 mg giving 500 mg elemental, 40 per cent; acetate 667 mg giving 169 mg, 25 per cent; citrate 950 mg giving 200 mg, 21 per cent; lactate 325 mg giving 42 mg, 13 per cent; gluconate 500 mg giving 4.5 mg, 9 per cent (deck Endo_L8_DrNoaman.pdf, PDF page 7)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "medium",
+   "slide_page": 7
+  },
+  {
+   "id": "endo-l8-hypocalcemia-q16",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "In Dr Noaman's deck, which syndrome presents in childhood with candidiasis alongside hypoparathyroidism?",
+   "options": [
+    "Polyglandular autoimmune syndrome type II",
+    "Polyglandular autoimmune syndrome type I",
+    "DiGeorge syndrome",
+    "Kenny-Caffey syndrome",
+    "HDR syndrome"
+   ],
+   "answer": 1,
+   "explanation": "Candidiasis in a child with hypocalcaemia is the clue to the familial polyglandular syndrome.",
+   "evidence": {
+    "kind": "slide",
+    "page": 8,
+    "image": "slides/endo-l8-hypocalcemia-noaman-p8.webp",
+    "note": "Hypoparathyroidism causes in Dr Noaman's deck: destruction of the parathyroid glands by thyroid, parathyroid or radical neck surgery, transient or permanent; autoimmune destruction, which outside surgery is the commonest cause, with polyglandular autoimmune syndrome type I presenting in childhood with candidiasis; then hereditary forms (deck Endo_L8_DrNoaman.pdf, PDF page 8)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "medium",
+   "slide_page": 8
+  },
+  {
+   "id": "endo-l8-hypocalcemia-q17",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which hereditary syndrome does Dr Noaman's deck list under hypoparathyroidism with associated features?",
+   "options": [
+    "Marfan syndrome",
+    "Turner syndrome",
+    "Neurofibromatosis type 1",
+    "DiGeorge syndrome",
+    "Friedreich ataxia"
+   ],
+   "answer": 3,
+   "explanation": "DiGeorge is the one built on a developmental failure of the third and fourth pouches, which is why the parathyroids and the thymus go together.",
+   "evidence": {
+    "kind": "slide",
+    "page": 9,
+    "image": "slides/endo-l8-hypocalcemia-noaman-p9.webp",
+    "note": "Hereditary hypoparathyroidism in Dr Noaman's deck: isolated forms such as familial isolated hypoparathyroidism, autosomal dominant hypocalcaemic hypercalciuria and Bartter syndrome type V, and forms with associated features including DiGeorge syndrome, HDR syndrome, Kenny-Caffey syndrome, Sanjad-Sakati syndrome and MELAS (deck Endo_L8_DrNoaman.pdf, PDF page 9)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "medium",
+   "slide_page": 9
+  },
+  {
+   "id": "endo-l8-hypocalcemia-q18",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "What serum calcium range and urine calcium limit does Dr Noaman's deck set as the goals of chronic treatment in hypoparathyroidism?",
+   "options": [
+    "A low-normal serum calcium of 8.0 to 8.5 mg/dL, with 24-hour urinary calcium kept below 300 mg",
+    "A serum calcium of 10 to 10.5 mg/dL, with urinary calcium below 100 mg",
+    "A serum calcium of 7.0 to 7.5 mg/dL, with urinary calcium below 500 mg",
+    "A serum calcium of 9.5 to 10 mg/dL, with no limit on urinary calcium",
+    "A serum calcium of 8.5 to 9.5 mg/dL, with 24-hour urinary calcium kept below 600 mg at all times"
+   ],
+   "answer": 0,
+   "explanation": "The target is deliberately below normal, and the thiazide is there to hold calcium in and keep the urine calcium down.",
+   "evidence": {
+    "kind": "slide",
+    "page": 12,
+    "image": "slides/endo-l8-hypocalcemia-noaman-p12.webp",
+    "note": "Goals of chronic treatment in Dr Noaman's deck: relieve symptoms, raise and maintain serum calcium in the low-normal range of 8.0 to 8.5 mg/dL, and avoid hypercalciuria by keeping 24-hour urinary calcium below 300 mg, using vitamin D, a high oral calcium intake and thiazide diuretics such as hydrochlorothiazide 12.5 to 50 mg (deck Endo_L8_DrNoaman.pdf, PDF page 12)"
+   },
+   "tags": [
+    "calcium",
+    "hypocalcaemia"
+   ],
+   "difficulty": "hard",
+   "slide_page": 12
+  }
+ ]
+}
