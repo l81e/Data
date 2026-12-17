@@ -19,7 +19,8 @@
         "Bradykinesia",
         "Dyskinesia, an unintended movement",
         "Dystonia, a sustained contraction",
-        "Chorea, a flowing involuntary movement"
+        "Chorea, a flowing involuntary movement",
+        "Akinesia, the inability to initiate any movement at all"
       ],
       "answer": 0,
       "explanation": "Bradykinesia is the slowness that comes from a faulty motor program in the basal ganglia, and it is why the parkinsonian patient moves slowly and with a flexed posture. The other three are abnormal movements, not slowness.",
@@ -38,12 +39,13 @@
     {
       "id": "neuro-l8-movement-disorders-q02",
       "origin": "lecture",
-      "stem": "What does the lecturer call movements a patient makes without intending to?",
+      "stem": "Which single word does the lecturer use for the whole class of abnormal movements a patient makes without intending, when power and the pyramidal tract are intact?",
       "options": [
         "Rigidity of the limbs",
         "Dyskinesia",
         "Bradykinesia of the limbs",
-        "Athetosis"
+        "Athetosis",
+        "Spasticity, which appears only when the limb is moved passively"
       ],
       "answer": 1,
       "explanation": "Dyskinesia is the abnormal, unintended movement that appears when the motor program itself is disordered even though power and the pyramidal tract are intact.",
@@ -67,7 +69,8 @@
         "Beta-amyloid plaques",
         "Tau protein tangles",
         "Alpha-synuclein",
-        "Prion protein deposition"
+        "Prion protein deposition",
+        "Huntingtin inclusions in the caudate nucleus"
       ],
       "answer": 2,
       "explanation": "He names alpha-synuclein, deposited through dysfunction of the affected neurones, and says the detailed pathology is not what he wants students to carry away.",
@@ -91,7 +94,8 @@
         "Pesticides, herbicides and agricultural work",
         "Chronic use of beta blockers for hypertension",
         "A diet high in salt and saturated fat",
-        "Long-standing untreated high blood pressure"
+        "Long-standing untreated high blood pressure",
+        "Repeated head trauma from contact sport"
       ],
       "answer": 0,
       "explanation": "He points to pesticide and herbicide exposure and agricultural work, which is why he says the condition is seen more often in men and in farming areas, and he notes Egypt's exposure is high.",
@@ -115,7 +119,8 @@
         "Both are resting tremors and differ only in amplitude",
         "The cerebellar tremor is the resting one and the parkinsonian tremor appears with action",
         "Both are intention tremors and the difference is in the family history",
-        "The parkinsonian tremor rests; the cerebellar one comes with action and dysmetria"
+        "The parkinsonian tremor rests; the cerebellar one comes with action and dysmetria",
+        "The parkinsonian tremor is fastest at rest and slows with action"
       ],
       "answer": 3,
       "explanation": "The parkinsonian tremor is static and oscillatory at rest, rolling like beads in the hand; the cerebellar tremor comes with movement and brings dysmetria and past-pointing.",
@@ -139,7 +144,8 @@
         "It disappears when the patient is emotional",
         "It is worst in sleep and least at rest",
         "It worsens with stress and emotion and settles in sleep",
-        "It appears only when the patient is asked to hold a posture"
+        "It appears only when the patient is asked to hold a posture",
+        "It is absent in the early morning and appears only after walking"
       ],
       "answer": 2,
       "explanation": "The rest tremor increases when the patient is stressed or being watched and decreases or disappears in sleep, which is how he distinguishes it from an action tremor.",
@@ -163,7 +169,8 @@
         "Extension of the neck with the arms held out",
         "Flexed neck and upper back, proximal muscles",
         "A flexed wrist with the fingers fully extended",
-        "Trunk deviation to one side with the hip flexed"
+        "Trunk deviation to one side with the hip flexed",
+        "Extension of the trunk with the hips flexed and the head extended"
       ],
       "answer": 1,
       "explanation": "The rigidity gives the gorilla-like attitude: flexion at the neck and upper back with the proximal muscles more affected than the distal ones.",
@@ -187,7 +194,8 @@
         "A cerebellar ataxia of gait",
         "A dystonic gait disorder",
         "Loss of postural reflexes with retropulsion",
-        "A sensory ataxia caused by a peripheral neuropathy"
+        "A sensory ataxia caused by a peripheral neuropathy",
+        "Freezing of gait, where the feet stick to the floor at initiation"
       ],
       "answer": 2,
       "explanation": "Normally a small push is corrected in one step; when the postural reflexes are lost the patient keeps stepping backwards or forwards and cannot stop, which he calls retropulsion and propulsion.",
@@ -211,7 +219,8 @@
         "Wilson disease",
         "Sydenham chorea",
         "Drug-induced chorea",
-        "Huntington disease"
+        "Huntington disease",
+        "Chorea from a haemorrhage in the pons"
       ],
       "answer": 3,
       "explanation": "Huntington disease is the hereditary one he names; Sydenham and drug-induced chorea are acquired, and Wilson disease comes up in his discussion of the other causes.",
@@ -235,7 +244,8 @@
         "A sustained involuntary contraction producing an abnormal posture",
         "A brief shock-like muscle jerk that throws a limb without any warning",
         "A rhythmic tremor that disappears during sleep",
-        "A flapping tremor of the outstretched hands"
+        "A flapping tremor of the outstretched hands",
+        "A slow writhing movement that the patient can suppress for a few seconds"
       ],
       "answer": 0,
       "explanation": "Dystonia is the sustained involuntary contraction that holds a body part in an abnormal posture, unlike the brief jerk of myoclonus or the rhythm of tremor.",
