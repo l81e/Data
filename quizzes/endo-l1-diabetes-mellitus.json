@@ -19,7 +19,8 @@
         "100 mg/dL or more",
         "110 mg/dL or more",
         "140 mg/dL or more",
-        "126 mg/dL or more"
+        "126 mg/dL or more",
+        "160 mg/dL or more after an eight-hour fast"
       ],
       "answer": 3,
       "explanation": "The lecture gives 126 mg/dL as the fasting cut-off, with 200 mg/dL or more at two hours and HbA1c of 6.5% or more as the alternative routes; 100-125 is the prediabetes band.",
@@ -43,7 +44,8 @@
         "Prediabetes",
         "Normal glucose tolerance",
         "Type 2 diabetes",
-        "Impaired ketosis-prone diabetes"
+        "Impaired ketosis-prone diabetes",
+        "Latent autoimmune diabetes in adults, because of the age at presentation"
       ],
       "answer": 0,
       "explanation": "100-125 mg/dL fasting is the prediabetes band, so he is not yet diabetic; the lecturer stresses these cut-offs have to be memorised because they are what the exam asks.",
@@ -67,7 +69,8 @@
         "Insulin resistance with a compensatory rise in insulin output",
         "A single-gene mutation in a glucose-sensing transcription factor",
         "An autoimmune attack destroying the pancreatic beta cells",
-        "Placental hormones raising insulin resistance in pregnancy"
+        "Placental hormones raising insulin resistance in pregnancy",
+        "Progressive amyloid deposition in the islets with beta-cell loss"
       ],
       "answer": 2,
       "explanation": "Type 1 is an autoimmune disease: cytotoxic T cells and autoantibodies destroy the beta cells, so insulin levels fall to zero. Insulin resistance is the type 2 mechanism, and the single-gene defect is MODY.",
@@ -91,7 +94,8 @@
         "Type 1",
         "Type 2",
         "Both are equally heritable",
-        "Neither has a genetic component"
+        "Neither has a genetic component",
+        "Type 2 in South Asian populations and type 1 in European populations"
       ],
       "answer": 1,
       "explanation": "Type 2 carries the stronger genetic loading, which is why the lecturer points out that a strong family history favours type 2 while a type 1 patient usually has none. Genes set the predisposition, not the age of onset.",
@@ -115,7 +119,8 @@
         "Type 2 patients excrete the excess glucose through the kidneys more efficiently than type 1 patients do",
         "Type 1 patients are usually dehydrated at baseline",
         "Type 1 patients metabolise fat more slowly",
-        "Type 2 patients still have some insulin, which resists ketosis"
+        "Type 2 patients still have some insulin, which resists ketosis",
+        "Type 2 patients mount a weaker counter-regulatory hormone response, so ketones do not form"
       ],
       "answer": 3,
       "explanation": "Type 1 is keto-prone because insulin is effectively zero; type 2 is ketosis-resistant because residual insulin restrains ketogenesis. That is why a missed insulin dose in type 1 can end in DKA within a day.",
@@ -140,7 +145,8 @@
         "Serum C-peptide",
         "Random insulin level",
         "Islet-cell antibodies alone",
-        "HbA1c repeated after three months"
+        "HbA1c repeated after three months",
+        "Fasting lipid profile and body mass index"
       ],
       "answer": 0,
       "explanation": "C-peptide measures insulin the beta cell itself produced, so it is not confused by injected insulin; it is near zero in type 1 and low but present in type 2.",
@@ -164,7 +170,8 @@
         "It has no long-acting component",
         "It causes marked weight gain and hypoglycaemia in type 1 patients who are already insulin-sensitive",
         "Its fixed short-to-intermediate ratio removes the flexibility type 1 needs",
-        "It cannot be given more than once a day"
+        "It cannot be given more than once a day",
+        "It cannot be drawn into the same syringe as a rapid-acting insulin"
       ],
       "answer": 2,
       "explanation": "Premixed insulin is locked at a fixed ratio (about 30/70), so raising the dose for a high reading produces hypoglycaemia and lowering it produces hyperglycaemia. Type 1 needs a basal-bolus split with independent adjustment.",
@@ -189,7 +196,8 @@
         "They last 24 hours with no peak",
         "They can be injected and the patient can eat immediately, with less hypoglycaemia",
         "They are the cheapest insulin type available, which is why they are preferred in most resource-limited settings",
-        "They do not need dose adjustment around meals"
+        "They do not need dose adjustment around meals",
+        "They are given once daily at bedtime to cover the overnight rise in glucose"
       ],
       "answer": 1,
       "explanation": "Rapid analogues act within about 15 minutes, so the patient can eat straight away, which matters in Ramadan; their short action also lowers the incidence of hypoglycaemia compared with regular (crystalline) insulin.",
@@ -213,7 +221,8 @@
         "A sulfonylurea, avoided in anyone over 60 because of the risk of prolonged hypoglycaemia in that age group",
         "Pioglitazone, avoided in heart failure only",
         "A DPP-4 inhibitor, avoided in obesity",
-        "Metformin, avoided when liver or kidney function is impaired"
+        "Metformin, avoided when liver or kidney function is impaired",
+        "An SGLT2 inhibitor, avoided in anyone with recurrent urinary sepsis"
       ],
       "answer": 3,
       "explanation": "Metformin works by cutting hepatic glucose output and raising peripheral uptake; the lecturer warns that impaired liver or kidney function risks accumulation and lactic acidosis.",
@@ -237,7 +246,8 @@
         "Sulfonylureas",
         "Metformin",
         "Pioglitazone",
-        "DPP-4 inhibitors"
+        "DPP-4 inhibitors",
+        "GLP-1 receptor agonists"
       ],
       "answer": 0,
       "explanation": "Sulfonylureas close the beta-cell K-ATP channel and are the most potent oral hypoglycaemics, with an HbA1c fall of 1-2%. They have moved back in the guidelines but remain in use because they are cheap and potent.",
@@ -261,7 +271,8 @@
         "A history of peptic ulcer disease with recent bleeding",
         "Recurrent urinary tract infection",
         "Asthma",
-        "Family history of thyroid cancer"
+        "Family history of thyroid cancer",
+        "A history of recurrent kidney stones requiring lithotripsy"
       ],
       "answer": 1,
       "explanation": "SGLT2 inhibitors push glucose out in the urine, and the established risk is genital mycotic infection, roughly a threefold rise. Meta-analyses of randomised trials do not show an overall increase in urinary tract infection, so the lecturer's UTI warning is his own emphasis; the other cautions that matter are euglycaemic ketoacidosis and volume depletion.",
@@ -285,7 +296,8 @@
         "A 50 g glucose challenge at 16 weeks for every pregnant woman regardless of risk factors, repeated again at 28 weeks",
         "Fasting glucose only, repeated at 32 weeks",
         "A 75 g oral glucose tolerance test at about 26 weeks, with a single abnormal value enough to diagnose",
-        "HbA1c at the first antenatal visit only"
+        "HbA1c at the first antenatal visit only",
+        "A 100 g three-hour test at 12 weeks, needing two abnormal values"
       ],
       "answer": 2,
       "explanation": "Every pregnant woman is tested at around 26 weeks with a 75 g OGTT, and one abnormal value is now enough: fasting 92 mg/dL or more, one hour 180 or more, or two hours 153 or more.",
@@ -309,7 +321,8 @@
         "HbA1c below 7% (6.5% in pregnancy) and postprandial below 180 mg/dL",
         "HbA1c below 8% and postprandial glucose below 220 mg/dL, which is the target used for elderly patients",
         "HbA1c below 6% and fasting below 70 mg/dL",
-        "HbA1c below 7.5% and fasting below 150 mg/dL"
+        "HbA1c below 7.5% and fasting below 150 mg/dL",
+        "HbA1c below 6.5% and fasting below 90 mg/dL for every patient"
       ],
       "answer": 0,
       "explanation": "The target is HbA1c under 7%, lowered to 6.5% in pregnancy, with pre-meal glucose around 70-130 and post-meal under 180 (ideally under 140). The lecturer insists the target is explained to the patient.",
