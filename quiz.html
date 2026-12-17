@@ -317,6 +317,7 @@
     </div>
 
     <div class="qz-actions">
+      <button type="button" class="qz-btn" id="prevBtn" hidden>&#8592; Previous</button>
       <button type="button" class="qz-btn" id="skipBtn" hidden>Skip</button>
       <button type="button" class="qz-btn primary" id="nextBtn" disabled>Next question</button>
     </div>
@@ -388,7 +389,7 @@
   var el = {};
   ['viewHub','viewRun','viewResult','viewError','stageBanner','subjectTabs','quizList',
    'backBtn','runTitle','runSub','modeSelect','scopeSelect','progressBar','qCount','qSource',
-   'qStem','qOptions','feedback','verdict','explain','evidence','skipBtn','nextBtn',
+   'qStem','qOptions','feedback','verdict','explain','evidence','skipBtn','prevBtn','nextBtn',
    'resScore','resSub','resBreakdown','resReview','resReviewTitle','resMissedBtn','resAgainBtn',
    'resHomeBtn','errTitle','errBody','retryBtn'].forEach(function (id) { el[id] = document.getElementById(id); });
 
@@ -603,9 +604,11 @@
   function currentQ() { return state.order[state.pos]; }
 
   function renderQuestion() {
+    closePlayer();
     var q = currentQ();
     if (!q) return finish();
     var total = state.order.length;
+    if (el.prevBtn) el.prevBtn.hidden = state.pos === 0;
 
     el.qCount.textContent = 'Question ' + (state.pos + 1) + ' of ' + total;
     el.qSource.textContent = SOURCE_LABEL[q.origin] || 'Lecture';
@@ -677,6 +680,7 @@
     var ev = evidenceHtml(q);
     if (ev) { el.evidence.innerHTML = ev; el.evidence.hidden = false; }
     else { el.evidence.hidden = true; el.evidence.innerHTML = ''; }
+    autoMountPlayer();
   }
 
 
@@ -703,19 +707,33 @@
     };
     document.head.appendChild(s);
   }
-  function mountEmbed(btn) {
+  var embedCtl = null;
+  function closePlayer() {
+    if (embedCtl) { try { embedCtl.pause(); } catch (e) {} embedCtl = null; }
+    if (!el.evidence) return;
+    var w = el.evidence.querySelector('.qz-embed');
+    if (w) { w.innerHTML = ''; w.hidden = true; delete w.dataset.mounted; }
+  }
+  function autoMountPlayer() {
+    if (!el.evidence) return;
+    var btn = el.evidence.querySelector('.qz-embed-btn');
+    if (btn) mountPlayer(btn);
+  }
+  function mountPlayer(btn) {
     var wrap = btn.parentNode.querySelector('.qz-embed');
-    if (!wrap) return;
+    if (!wrap || wrap.dataset.mounted === '1') return;
     var url = btn.getAttribute('data-embed-url');
     var start = Number(btn.getAttribute('data-embed-start') || 0) || 0;
+    wrap.dataset.mounted = '1';
     wrap.hidden = false;
     btn.disabled = true;
-    btn.textContent = 'Loading player...';
+    btn.textContent = 'Loading player\u2026';
     ensureEmbedApi(function (api) {
       if (!api) {
         wrap.hidden = true;
+        delete wrap.dataset.mounted;
         btn.disabled = false;
-        btn.textContent = 'Player unavailable - use the timestamp link';
+        btn.textContent = 'Player unavailable \u2014 use the timestamp link';
         return;
       }
       var host = document.createElement('div');
@@ -723,17 +741,22 @@
       wrap.appendChild(host);
       var width = Math.max(240, Math.min(wrap.clientWidth || 480, 640));
       api.createController(host, { url: url, width: width, height: 152 }, function (ctl) {
+        embedCtl = ctl;
         ctl.loadEntity(url, false, start);
-        ctl.play();
+        ctl.addListener('ready', function () { try { ctl.play(); } catch (e) {} });
         btn.disabled = false;
-        btn.textContent = '\u25B6 Playing from ' + fmtTime(start);
+        btn.textContent = 'Replay from ' + fmtTime(start);
+        btn.onclick = function (e) {
+          e.preventDefault();
+          try { ctl.seek(start); ctl.play(); } catch (err) {}
+        };
       });
     });
   }
   document.addEventListener('click', function (e) {
     var t = e.target;
     var b = t && t.closest ? t.closest('.qz-embed-btn') : null;
-    if (b) { e.preventDefault(); mountEmbed(b); }
+    if (b && !b.onclick) { e.preventDefault(); mountPlayer(b); }
   });
 
   function evidenceHtml(q) {
@@ -789,6 +812,12 @@
   function nextQuestion() {
     if (state.pos >= state.order.length - 1) return finish();
     state.pos += 1;
+    renderQuestion();
+  }
+
+  function prevQuestion() {
+    if (state.pos <= 0) return;
+    state.pos -= 1;
     renderQuestion();
   }
 
@@ -855,6 +884,7 @@
   });
 
   el.nextBtn.addEventListener('click', nextQuestion);
+  if (el.prevBtn) el.prevBtn.addEventListener('click', prevQuestion);
   el.backBtn.addEventListener('click', function () {
     state.quiz = null;
     renderHub();
