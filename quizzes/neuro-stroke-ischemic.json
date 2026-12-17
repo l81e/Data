@@ -19,7 +19,8 @@
         "A global loss of function that affects the whole brain at once",
         "A focal loss in one area, with other functions spared",
         "A fluctuating loss that comes and goes over several hours",
-        "A loss that always begins with a period of unconsciousness"
+        "A loss that always begins with a period of unconsciousness",
+        "A loss that always affects the legs before the arms"
       ],
       "answer": 1,
       "explanation": "Stroke produces a focal deficit: one function in one place is lost while the rest is spared, so the patient who answers in the wrong direction is not simply confused. Global loss points elsewhere.",
@@ -43,7 +44,8 @@
         "It makes stroke unlikely and points instead to a space-occupying tumour",
         "It suggests the deficit will keep worsening steadily over the next few days",
         "It fits stroke: maximal at onset, then static or regressing",
-        "It means the patient has already passed the treatment window"
+        "It means the patient has already passed the treatment window",
+        "It means the infarct lies in the posterior circulation rather than the anterior"
       ],
       "answer": 2,
       "explanation": "Once the blood supply to a territory is cut, the loss appears at once and reaches its maximum. The patient is then static or regresses as perfusion is restored or rehabilitation begins; a deficit that keeps marching is a different picture.",
@@ -67,7 +69,8 @@
         "Weakness of the face, alongside the limbs",
         "Weakness confined to one hand, with a normal face",
         "Weakness that spares the face but affects both legs",
-        "Weakness with normal tone and normal reflexes throughout"
+        "Weakness with normal tone and normal reflexes throughout",
+        "Weakness with an extensor plantar response on the opposite side"
       ],
       "answer": 0,
       "explanation": "Including the face in the weakness is what lets the clinician place the lesion in the brain rather than lower down, using the upper motor neuron pattern. Limb-only weakness does not settle the level.",
@@ -91,7 +94,8 @@
         "The CT shows the ischaemic lesion at once and grades its size",
         "The CT measures the perfusion deficit and sets the drug dose",
         "The CT replaces the clinical examination in deciding the diagnosis",
-        "The CT excludes haemorrhage, which examination cannot"
+        "The CT excludes haemorrhage, which examination cannot",
+        "The CT confirms the time of onset from the density of the clot"
       ],
       "answer": 3,
       "explanation": "An ischaemic lesion is usually not visible on an early CT, so the scan is not there to confirm ischaemia; it is there to exclude blood, which no examination can rule out. Treating a haemorrhage as ischaemia costs the patient the time window.",
@@ -115,7 +119,8 @@
         "Every minute of delay loses neurons in tissue at risk",
         "The scan must be repeated every hour until it looks normal",
         "Treatment works equally well at any time after the onset",
-        "Time matters only because of the paperwork and handover"
+        "Time matters only because of the paperwork and handover",
+        "The scan must be done within the first hour or it cannot be interpreted"
       ],
       "answer": 0,
       "explanation": "The treatment target is the tissue around the infarct core that is still supplied by collaterals; that tissue dies as time passes, which is why every step in the pathway is timed.",
@@ -139,7 +144,8 @@
         "The core is the tissue that recovers by itself and the penumbra is dead tissue",
         "The core is dead tissue; the penumbra is threatened but still perfused",
         "Both are dead tissue and differ only in size and in how they look on the scan",
-        "The core is the area of oedema and the penumbra is the area of haemorrhage"
+        "The core is the area of oedema and the penumbra is the area of haemorrhage",
+        "The core is the area supplied by collaterals and the penumbra is the infarct"
       ],
       "answer": 1,
       "explanation": "The core has lost its supply and cannot be saved; the penumbra is under-perfused but still viable through collateral flow, and it is the tissue treatment is aimed at.",
@@ -163,7 +169,8 @@
         "Within 10 minutes of arrival at the emergency department",
         "Within 25 minutes of arrival at the emergency department",
         "Within 45 minutes of arrival at the emergency department",
-        "Within 60 minutes of arrival"
+        "Within 60 minutes of arrival",
+        "Within 90 minutes of arrival, counted from triage"
       ],
       "answer": 3,
       "explanation": "He times the pathway in stages: doctor to CT within 10 minutes, CT to decision within 25, decision to needle within 45, and door to needle within 60 minutes. Door-to-needle is the 60-minute figure.",
@@ -187,7 +194,8 @@
         "Within 90 minutes",
         "Within 4.5 hours",
         "Within 12 hours",
-        "Within 24 hours"
+        "Within 24 hours",
+        "Within 6 hours, which is also the limit for thrombectomy"
       ],
       "answer": 1,
       "explanation": "He states the injection has to be given within four and a half hours of onset, and the whole assessment, imaging and stabilisation has to happen inside that window.",
@@ -211,7 +219,8 @@
         "A gastrointestinal or urinary tract bleed, or recent surgery",
         "A previous stroke at any time in the past",
         "Treatment for high blood pressure for more than a year",
-        "A family history of ischaemic heart disease"
+        "A family history of ischaemic heart disease",
+        "A platelet count above 400 x 10^9/L"
       ],
       "answer": 0,
       "explanation": "Recent surgery and a recent gastrointestinal or urinary tract bleed are the exclusions he names in this passage, alongside current anticoagulation; he goes on to add recent head injury. A remote stroke or long-standing hypertension is not on that list.",
@@ -235,7 +244,8 @@
         "Glucose is irrelevant once the CT has excluded haemorrhage",
         "Only low glucose needs correcting; high glucose is left alone",
         "Both very high and very low glucose are corrected first",
-        "Glucose is checked only after the drug has been given"
+        "Glucose is checked only after the drug has been given",
+        "Only a glucose above 400 mg/dL needs correcting before the drug"
       ],
       "answer": 2,
       "explanation": "He checks glucose with the rest of the baseline workup and corrects it before thrombolysis. The caption I can confirm at this cue gives the high random blood sugar; he also treats a low glucose as a mimic that has to be excluded, which is why the key covers both directions.",
@@ -259,7 +269,8 @@
         "An INR above 1.7",
         "A platelet count below 300",
         "An INR below 1.0",
-        "A haemoglobin below 14"
+        "A haemoglobin below 14",
+        "An APTT ratio of 1.2 in a patient on no anticoagulant"
       ],
       "answer": 0,
       "explanation": "He walks through the anticoagulated patient: if the INR is above 1.7 thrombolysis is not allowed, because the bleeding risk is no longer acceptable.",
@@ -281,12 +292,12 @@
       "stem": "What does the lecturer describe mechanical thrombectomy as?",
       "options": [
         "A drug given after thrombolysis to dissolve the clot",
-        "An endovascular route to the clot to reopen the vessel",
+        "An endovascular route to the clot with a stent retriever and aspiration to reopen the vessel",
         "Surgery that removes the whole infarcted territory",
         "A technique that cools the brain to protect it"
       ],
       "answer": 1,
-      "explanation": "He describes going up through the femoral or radial artery to the carotid and then to the clot, using a stent retriever and aspiration to restore flow, for the patient in whom thrombolysis alone is not enough. The device detail is his; the sampled caption lines at this cue carry the endovascular route rather than the device names.",
+      "explanation": "He describes going up through the femoral or radial artery to the carotid and then to the clot, using a stent retriever and aspiration to restore flow, for the patient in whom thrombolysis alone is not enough.",
       "evidence": {
         "kind": "recording",
         "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=3325s",
@@ -307,7 +318,8 @@
         "Thrombolysis can be given up to six hours and thrombectomy up to 4.5 hours",
         "Both are limited to 4.5 hours with no exceptions",
         "Thrombolysis is limited to about 4.5 hours, while a large vessel occlusion can be taken to thrombectomy up to about six hours",
-        "Neither has any time limit once the CT is normal"
+        "Neither has any time limit once the CT is normal",
+        "Both are limited to six hours, with imaging used only to exclude haemorrhage"
       ],
       "answer": 2,
       "explanation": "Thrombolysis is the 4.5-hour treatment; for a large vessel occlusion he extends thrombectomy to about six hours, and beyond that selection depends on imaging. Current practice goes further than the lecture: thrombectomy is offered from six up to twenty-four hours in selected patients on imaging criteria (DAWN, DEFUSE-3, and the European stroke guideline), so the six-hour figure is his teaching point rather than a ceiling.",
@@ -331,7 +343,8 @@
         "The CT appearance of the infarct alone",
         "The patient's age and the family history",
         "An imaging mismatch between the dead core and the tissue still at risk",
-        "The blood pressure response to treatment"
+        "The blood pressure response to treatment",
+        "The time of day at which the symptoms were first noticed"
       ],
       "answer": 2,
       "explanation": "Beyond six hours he selects on imaging: the core against the penumbra, using diffusion and FLAIR sequences, so that only patients with salvageable tissue are taken on.",
@@ -355,7 +368,8 @@
         "Antiplatelets should be started immediately to protect the vessel",
         "Invasive lines and a urinary catheter should be avoided, and antiplatelets and anticoagulants withheld",
         "The patient should be nursed flat with a catheter in place",
-        "Heparin should be started as soon as the infusion ends"
+        "Heparin should be started as soon as the infusion ends",
+        "The patient should be sat upright and given aspirin within six hours"
       ],
       "answer": 1,
       "explanation": "Because the bleeding risk is high after thrombolysis he keeps the patient no-touch for invasive procedures such as a urinary catheter or a central line, and for the first 24 hours he gives no antiplatelet and no anticoagulant.",
@@ -379,7 +393,8 @@
         "It is never offered without a known onset",
         "It is offered to every wake-up stroke regardless of imaging",
         "Imaging can show a mismatch and allow treatment even when the onset cannot be fixed",
-        "Only thrombolysis can be used in that situation"
+        "Only thrombolysis can be used in that situation",
+        "Thrombectomy is offered only if the patient woke with symptoms less than an hour earlier"
       ],
       "answer": 2,
       "explanation": "In the wake-up stroke he does not give up on the window: an MRI showing a mismatch tells him the infarct is still small enough to treat, even though nobody knows when the weakness began.",
@@ -403,7 +418,8 @@
         "An antiplatelet from day one, with anticoagulation once imaging has excluded haemorrhagic transformation and after a delay set by infarct size",
         "Anticoagulation from day one in every patient",
         "Antiplatelet only after two weeks of rehabilitation",
-        "Secondary prevention only if a second event occurs"
+        "Secondary prevention only if a second event occurs",
+        "Antiplatelet for six weeks, then lifelong anticoagulation whatever the rhythm"
       ],
       "answer": 0,
       "explanation": "He starts an antiplatelet on day one and hunts the source at the same time, with anticoagulation reserved for the cardioembolic case. Clinical practice adds the timing he does not spell out here: anticoagulation waits until imaging has excluded haemorrhagic transformation and the delay is set by infarct size, which is why it is not started on day one in a large infarct.",
@@ -427,7 +443,8 @@
         "ECG and echocardiography",
         "Chest radiograph and spirometry",
         "EEG and lumbar puncture",
-        "Carotid duplex and fundoscopy"
+        "Carotid duplex and fundoscopy",
+        "Troponin and D-dimer"
       ],
       "answer": 0,
       "explanation": "Every stroke patient gets an ECG and an echo, because an embolus from the heart is a treatable cause and the rhythm strip alone can miss a paroxysmal source.",
@@ -451,7 +468,8 @@
         "It carries no risk once the symptoms have gone",
         "It carries a high risk of stroke within days, which is why the patient is admitted",
         "It carries risk only if the carotid is normal",
-        "It carries the same risk as a completed minor stroke, no higher"
+        "It carries the same risk as a completed minor stroke, no higher",
+        "It carries a risk only in the first hour after the symptoms resolve"
       ],
       "answer": 1,
       "explanation": "He is emphatic that a resolved deficit is not a reason to send the patient home: the risk of a stroke in the next few days is high enough that the TIA is admitted and investigated at once.",
@@ -527,7 +545,8 @@
         "The extent of the lesion",
         "The mood of onset",
         "The risk factors",
-        "The duration from symptom onset"
+        "The duration from symptom onset",
+        "Whether the patient was anticoagulated at the time of the event"
       ],
       "answer": 3,
       "explanation": "Printed key on the paper. Lecture: L1 - Stroke, slide 30.",
