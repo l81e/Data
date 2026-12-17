@@ -242,7 +242,8 @@
       "explanation": "The deck opens its classification with these four, and the rest of the deck works through them on CT and then MRI.",
       "evidence": {
         "kind": "slide",
-        "image": "slides/neuro-l12-radiology-p15.webp",
+        "page": 15,
+        "image": "slides/neuro-l12-radiology-p15b.webp",
         "note": "Types of acute brain insult: trauma, cerebrovascular (ischaemic and haemorrhagic), brain oedema, and brain space-occupying lesion primary or metastatic (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 15)"
       },
       "tags": [
@@ -265,6 +266,7 @@
       "explanation": "The deck ties the swelling to the fixed vault, which is why the same volume change that would be harmless elsewhere raises the pressure here.",
       "evidence": {
         "kind": "slide",
+        "page": 29,
         "image": "slides/neuro-l12-radiology-p29.webp",
         "note": "Brain oedema: increase in brain volume caused by increase in sodium and water content, and because the brain is encased in a rigid cranial vault, focal or generalised oedema results in intracranial hypertension (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 29)"
       },
@@ -288,6 +290,7 @@
       "explanation": "The pair is what makes the finding specific: bright alone can be shine-through, and it is the dark ADC map that confirms restricted diffusion.",
       "evidence": {
         "kind": "slide",
+        "page": 33,
         "image": "slides/neuro-l12-radiology-p33.webp",
         "note": "Diffusion imaging panels: the acute lesion is hyperintense on DWI and hypointense on the ADC map, which is what restricted diffusion looks like (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 33)"
       },
@@ -311,6 +314,7 @@
       "explanation": "The table tracks the haemoglobin state, and the acute stage is the one that looks deceptively quiet on T1 while being markedly dark on T2.",
       "evidence": {
         "kind": "slide",
+        "page": 34,
         "image": "slides/neuro-l12-radiology-p34.webp",
         "note": "Stages of haematoma evolution: hyperacute under one day with oxyhaemoglobin is isointense on T1 and bright on T2; acute one to two days with deoxyhaemoglobin is isointense on T1 and markedly dark on T2; early subacute two to seven days with intracellular methaemoglobin is bright on T1 and dark on T2; late subacute with extracellular methaemoglobin is bright on both; chronic centre with haemichromes is isointense on T1 and bright on T2, and the chronic rim with haemosiderin is dark on both (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 34)"
       },
@@ -334,6 +338,7 @@
       "explanation": "Bright on both is the late subacute signature in the deck's table, and the dark-on-both rim at the other end is haemosiderin.",
       "evidence": {
         "kind": "slide",
+        "page": 34,
         "image": "slides/neuro-l12-radiology-p34.webp",
         "note": "Stages of haematoma evolution: late subacute with extracellular methaemoglobin is bright on both T1 and T2; the chronic rim with haemosiderin is dark on both (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 34)"
       },
@@ -357,6 +362,7 @@
       "explanation": "The deck uses these to show the small vessel pattern, where the lesions are bright on FLAIR and sit in the periventricular and deep white matter.",
       "evidence": {
         "kind": "slide",
+        "page": 35,
         "image": "slides/neuro-l12-radiology-p35.webp",
         "note": "FLAIR images showing multiple hyperintense white matter lesions in periventricular and deep white matter (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 35)"
       },
@@ -380,6 +386,7 @@
       "explanation": "The deck puts the examination first and the imaging in support, which is why the imaging section follows the clinical localisation rather than replacing it.",
       "evidence": {
         "kind": "slide",
+        "page": 38,
         "image": "slides/neuro-l12-radiology-p38.webp",
         "note": "Myelopathy is a clinical diagnosis supported with proper imaging and other tests (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 38)"
       },
@@ -403,6 +410,7 @@
       "explanation": "The deck keeps plain films to alignment and to the dynamic question of instability, and leaves the cord to MRI.",
       "evidence": {
         "kind": "slide",
+        "page": 39,
         "image": "slides/neuro-l12-radiology-p39.webp",
         "note": "X-ray spine: can show abnormalities in alignment of vertebral bodies, and dynamic imaging in flexion and extension can uncover spinal column instability (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 39)"
       },
@@ -426,6 +434,7 @@
       "explanation": "The pair of views is the point: the slip appears only when the spine is moved, so a neutral film alone would miss it.",
       "evidence": {
         "kind": "slide",
+        "page": 40,
         "image": "slides/neuro-l12-radiology-p40.webp",
         "note": "Dynamic flexion and extension films with measurement of vertebral translation between flexion and extension, labelled as instability (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 40)"
       },
@@ -449,6 +458,7 @@
       "explanation": "The deck's list puts CT on bone and on the patients MRI cannot serve, and the myelogram extends it to the dura and to leaks.",
       "evidence": {
         "kind": "slide",
+        "page": 41,
         "image": "slides/neuro-l12-radiology-p41.webp",
         "note": "CT spine: bone diseases, the neurological effect in the degree of canal narrowing, use in patients with MRI-incompatible implanted devices or claustrophobia, and CT myelography for dural defects and CSF leak (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 41)"
       },
@@ -472,6 +482,7 @@
       "explanation": "The definition is the slippage itself, which is what the dynamic films then measure.",
       "evidence": {
         "kind": "slide",
+        "page": 43,
         "image": "slides/neuro-l12-radiology-p43.webp",
         "note": "Spondylolisthesis denotes the slippage of one vertebra relative to the one below (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 43)"
       },
@@ -495,6 +506,7 @@
       "explanation": "The deck gives MRI that role because the cord itself is soft tissue, which is where CT is weakest and MRI strongest.",
       "evidence": {
         "kind": "slide",
+        "page": 44,
         "image": "slides/neuro-l12-radiology-p44.webp",
         "note": "MRI spine: imaging modality of choice to evaluate spinal cord (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 44)"
       },
@@ -518,6 +530,7 @@
       "explanation": "The comparison is the deck's way of fixing which modality answers which question before it moves on to the cases.",
       "evidence": {
         "kind": "slide",
+        "page": 45,
         "image": "slides/neuro-l12-radiology-p45.webp",
         "note": "Lumbar spine MRI and CT shown side by side, the MRI for the cord and soft tissue and the CT for the bone (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 45)"
       },
@@ -541,6 +554,7 @@
       "explanation": "The bracket is there to show extent rather than a single level, which is what makes the sagittal view the working image for myelopathy.",
       "evidence": {
         "kind": "slide",
+        "page": 46,
         "image": "slides/neuro-l12-radiology-p46.webp",
         "note": "Sagittal MRI of the cervical spine with the extent of cord compression bracketed, and a lumbar example with disc material marked at the level of the stenosis (deck L12_Radiology_Neuroradiology-b7cbb3db.pdf, PDF page 46)"
       },

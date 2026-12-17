@@ -320,6 +320,7 @@
       "explanation": "The slide puts cognitive and neuropsychological assessment first, then names thyroid function and vitamin B level as the only recommended routine laboratory tests, with everything else aimed at a specific suspicion.",
       "evidence": {
         "kind": "slide",
+        "page": 15,
         "image": "slides/neuro-l11-dementia-p15.webp",
         "note": "Investigations slide: routine lab limited to thyroid functions and vitamin B level (deck L11_Dementia-8b18aa31.pdf, PDF page 15)"
       },
@@ -344,6 +345,7 @@
       "explanation": "The slide gives amyloid PET as the way to image amyloid, and a negative scan reliably excludes amyloid pathology, which is what separates Alzheimer disease from the other dementias.",
       "evidence": {
         "kind": "slide",
+        "page": 15,
         "image": "slides/neuro-l11-dementia-p15.webp",
         "note": "Imaging section: PET for amyloid, a negative scan reliably excludes amyloid pathology (deck L11_Dementia-8b18aa31.pdf, PDF page 15)"
       },
@@ -368,6 +370,7 @@
       "explanation": "The slide gives the cerebrospinal fluid in Alzheimer disease as a fall in amyloid beta 1-42 with a rise in tau; the cell and glucose patterns belong to infective and inflammatory causes, which is what the fluid is also used to exclude.",
       "evidence": {
         "kind": "slide",
+        "page": 15,
         "image": "slides/neuro-l11-dementia-p15.webp",
         "note": "CSF section: low amyloid beta 1-42 and raised tau in AD (deck L11_Dementia-8b18aa31.pdf, PDF page 15)"
       },
@@ -392,6 +395,7 @@
       "explanation": "CT and MRI are there to find the structural causes, and the slide names hippocampal atrophy as the regional atrophy that goes with Alzheimer disease.",
       "evidence": {
         "kind": "slide",
+        "page": 15,
         "image": "slides/neuro-l11-dementia-p15.webp",
         "note": "Imaging section: CT and MRI look for hydrocephalus, tumour, demyelination, vascular disease and regional atrophy, hippocampal in AD (deck L11_Dementia-8b18aa31.pdf, PDF page 15)"
       },
@@ -416,6 +420,7 @@
       "explanation": "PET and SPECT show a regional deficit in blood flow and metabolism: posterior bitemporal and biparietal in Alzheimer disease, frontal in frontotemporal dementia.",
       "evidence": {
         "kind": "slide",
+        "page": 15,
         "image": "slides/neuro-l11-dementia-p15.webp",
         "note": "PET and SPECT: posterior bitemporal and biparietal hypometabolism in AD, frontal deficit in FTD (deck L11_Dementia-8b18aa31.pdf, PDF page 15)"
       },
@@ -440,6 +445,7 @@
       "explanation": "The slide gives Alzheimer disease as the commonest cause of dementia over 65 and puts it at 60 to 80 per cent of cases in older patients.",
       "evidence": {
         "kind": "slide",
+        "page": 17,
         "image": "slides/neuro-l11-dementia-p17.webp",
         "note": "Alzheimer disease: commonest cause over 65, 60 to 80 per cent of dementia in older patients (deck L11_Dementia-8b18aa31.pdf, PDF page 17)"
       },
@@ -464,6 +470,7 @@
       "explanation": "The slide separates the two genetics: APP and presenilin 1 and 2 mutations with the rare early-onset familial form, and apolipoprotein E raising the risk of the late-onset form.",
       "evidence": {
         "kind": "slide",
+        "page": 18,
         "image": "slides/neuro-l11-dementia-p18.webp",
         "note": "Risk factors: APOE4 for late onset, APP and presenilin 1 and 2 for the rare early-onset familial form (deck L11_Dementia-8b18aa31.pdf, PDF page 18)"
       },
@@ -488,6 +495,7 @@
       "explanation": "The protective list is intellectual stimulation, regular physical exercise, regular social interaction and a Mediterranean diet, with vitamin E only under 400 mg and statins and anti-inflammatories left as questions.",
       "evidence": {
         "kind": "slide",
+        "page": 19,
         "image": "slides/neuro-l11-dementia-p19.webp",
         "note": "Protective factors: intellectual stimulation, exercise, social interaction, Mediterranean diet; vitamin E under 400 mg; statins and NSAIDs marked uncertain (deck L11_Dementia-8b18aa31.pdf, PDF page 19)"
       },
@@ -512,6 +520,7 @@
       "explanation": "APP sits across the neuron membrane; enzymes cut it into fragments, one of which is beta-amyloid, and those fragments clump outside the cell and form insoluble plaques.",
       "evidence": {
         "kind": "slide",
+        "page": 21,
         "image": "slides/neuro-l11-dementia-p21.webp",
         "note": "Beta-amyloid plaque formation: APP cut by enzymes, fragments clump outside the cell into insoluble plaques (deck L11_Dementia-8b18aa31.pdf, PDF page 21)"
       },
@@ -536,6 +545,7 @@
       "explanation": "The cascade runs from the genetic risk and age through increased amyloid beta 42 and its aggregation, then tau phosphorylation, and on to neuronal death with oxidative damage and inflammation.",
       "evidence": {
         "kind": "slide",
+        "page": 20,
         "image": "slides/neuro-l11-dementia-p20.webp",
         "note": "Neuropathology cascade: age and APOE4/APP/PS-1 mutations lead to increased Abeta42, aggregation and deposition, tau phosphorylation, neuronal death, oxidative damage and inflammation (deck L11_Dementia-8b18aa31.pdf, PDF page 20)"
       },
@@ -560,6 +570,7 @@
       "explanation": "The intermediate stage slide lists sundowning, the end-of-day worsening of cognitive and behavioural symptoms, beside the paranoid ideation and the loss of independence in housekeeping, dressing and bathing.",
       "evidence": {
         "kind": "slide",
+        "page": 29,
         "image": "slides/neuro-l11-dementia-p29.webp",
         "note": "AD intermediate stage: paranoid ideation, sun downing at the end of the day, gradual loss of independence (deck L11_Dementia-8b18aa31.pdf, PDF page 29)"
       },
@@ -584,6 +595,7 @@
       "explanation": "The treatment slide puts the cholinesterase inhibitors, donepezil, rivastigmine and galantamine, against memory, executive dysfunction and aphasia, and the glutamatergic drug memantine alongside them.",
       "evidence": {
         "kind": "slide",
+        "page": 32,
         "image": "slides/neuro-l11-dementia-p32.webp",
         "note": "Treatment table: cholinesterase inhibitors for memory, executive dysfunction and aphasia; memantine as the glutamatergic drug (deck L11_Dementia-8b18aa31.pdf, PDF page 32)"
       },
@@ -608,6 +620,7 @@
       "explanation": "The slide covers the anti-amyloid antibodies: aducanumab was approved because it clears plaques while its effect on decline was mixed and coverage limited, and lecanemab slowed decline by 27 per cent in early disease by stopping amyloid from clumping, with donanemab showing a modest effect when started early.",
       "evidence": {
         "kind": "slide",
+        "page": 33,
         "image": "slides/neuro-l11-dementia-p33.webp",
         "note": "Novel treatments: aducanumab approved for plaque removal with mixed cognitive results; lecanemab slowed decline by 27 per cent in early AD; donanemab modest (deck L11_Dementia-8b18aa31.pdf, PDF page 33)"
       },

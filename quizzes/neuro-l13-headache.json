@@ -268,6 +268,7 @@
       "explanation": "The slide puts tension-type headache as bilateral, pressing or tightening, mild to moderate, not made worse by routine activity, and without nausea, vomiting, photophobia or phonophobia. Unilateral throbbing pain with nausea is the migraine pattern.",
       "evidence": {
         "kind": "slide",
+        "page": 19,
         "image": "slides/neuro-l13-headache-p19.webp",
         "note": "TTH characteristics: bilateral pressing or tightening, mild or moderate, not aggravated by routine activity, no nausea, vomiting, photophobia or phonophobia (deck L13_Headache-06a804c8.pdf, PDF page 19)"
       },
@@ -292,6 +293,7 @@
       "explanation": "Chronic tension-type headache is defined by days rather than attacks: pain on fifteen or more days a month for more than three months. The deck's slide words it as more than fifteen attacks a month, which is the same idea loosely put, and the criterion is the day count with the three-month duration.",
       "evidence": {
         "kind": "slide",
+        "page": 19,
         "image": "slides/neuro-l13-headache-p19.webp",
         "note": "TTH clinical types: episodic infrequent under one a month, episodic frequent one to fifteen a month, chronic more than fifteen attacks a month (deck L13_Headache-06a804c8.pdf, PDF page 19)"
       },
@@ -316,6 +318,7 @@
       "explanation": "Prophylaxis on the slide is led by the tricyclics, amitriptyline, nortriptyline and protriptyline, with SSRIs, venlafaxine and mirtazapine as alternatives, and the side effects listed are constipation, drowsiness and dry mouth.",
       "evidence": {
         "kind": "slide",
+        "page": 20,
         "image": "slides/neuro-l13-headache-p20.webp",
         "note": "TTH prophylaxis: tricyclic antidepressants are the most used, with SSRIs and venlafaxine or mirtazapine as alternatives (deck L13_Headache-06a804c8.pdf, PDF page 20)"
       },
@@ -341,6 +344,7 @@
       "explanation": "The slide describes severe unilateral orbital or supraorbital pain lasting fifteen to one hundred and eighty minutes, with ipsilateral lacrimation, conjunctival injection and nasal stuffiness from parasympathetic overactivity, and restlessness with pressure over the affected side.",
       "evidence": {
         "kind": "slide",
+        "page": 21,
         "image": "slides/neuro-l13-headache-p21.webp",
         "note": "Cluster headache: severe unilateral orbital or supraorbital pain, fifteen to one hundred and eighty minutes, with parasympathetic overactivity giving lacrimation, conjunctival injection and nasal stuffiness (deck L13_Headache-06a804c8.pdf, PDF page 21)"
       },
@@ -365,6 +369,7 @@
       "explanation": "The slide gives cluster headache as commoner in males, nine to one.",
       "evidence": {
         "kind": "slide",
+        "page": 21,
         "image": "slides/neuro-l13-headache-p21.webp",
         "note": "Cluster headache: commoner in males than females, nine to one (deck L13_Headache-06a804c8.pdf, PDF page 21)"
       },
@@ -389,6 +394,7 @@
       "explanation": "The deck's position is that high-flow oxygen is the first-line way to stop an attack, and it lists subcutaneous or nasal triptans and non-invasive vagus nerve stimulation alongside it. Triptans are equally first-line in practice, so the item asks for the deck's position rather than an absolute.",
       "evidence": {
         "kind": "slide",
+        "page": 22,
         "image": "slides/neuro-l13-headache-p22.webp",
         "note": "Cluster acute treatment: high-flow oxygen at twelve to fifteen litres a minute for fifteen minutes is the gold standard, with subcutaneous or nasal triptans and non-invasive vagus nerve stimulation (deck L13_Headache-06a804c8.pdf, PDF page 22)"
       },
@@ -414,6 +420,7 @@
       "explanation": "Prevention on the slide is verapamil, with galcanezumab as the CGRP antibody and lithium reserved for chronic cluster headache when other treatments fail.",
       "evidence": {
         "kind": "slide",
+        "page": 22,
         "image": "slides/neuro-l13-headache-p22.webp",
         "note": "Cluster prevention: verapamil for maintenance, galcanezumab as a CGRP antibody, lithium when others fail (deck L13_Headache-06a804c8.pdf, PDF page 22)"
       },
@@ -439,6 +446,7 @@
       "explanation": "The transitional step on the slide is a short tapering course of prednisone, which can stop a cycle within days, or occipital nerve blocks.",
       "evidence": {
         "kind": "slide",
+        "page": 22,
         "image": "slides/neuro-l13-headache-p22.webp",
         "note": "Cluster transitional therapy: a short tapering course of prednisone or occipital nerve blocks (deck L13_Headache-06a804c8.pdf, PDF page 22)"
       },
@@ -464,6 +472,7 @@
       "explanation": "The slide defines idiopathic intracranial hypertension as chronically raised pressure of unknown cause and names papilloedema as its most important neurological manifestation, with headache in 84 per cent, pulse-synchronous tinnitus in 52 per cent, subjective visual loss in 32 per cent and horizontal diplopia in 18 per cent.",
       "evidence": {
         "kind": "slide",
+        "page": 24,
         "image": "slides/neuro-l13-headache-p24.webp",
         "note": "IIH: chronically raised intracranial pressure of unknown cause, with papilloedema as the most important neurological manifestation (deck L13_Headache-06a804c8.pdf, PDF page 24)"
       },
@@ -488,6 +497,7 @@
       "explanation": "The slide's treatment list is acetazolamide, topiramate, optic nerve fenestration and a lumboperitoneal shunt.",
       "evidence": {
         "kind": "slide",
+        "page": 24,
         "image": "slides/neuro-l13-headache-p24.webp",
         "note": "IIH treatment: acetazolamide, topiramate, optic nerve fenestration and lumboperitoneal shunt (deck L13_Headache-06a804c8.pdf, PDF page 24)"
       },
@@ -513,6 +523,7 @@
       "explanation": "The slide puts neurovascular compression behind up to ninety-five per cent of cases, most often the superior cerebellar artery or a vein at the nerve root as it leaves the brainstem, with demyelination as the other mechanism.",
       "evidence": {
         "kind": "slide",
+        "page": 27,
         "image": "slides/neuro-l13-headache-p27.webp",
         "note": "Trigeminal neuralgia pathogenesis: neurovascular compression in up to ninety-five per cent, usually the superior cerebellar artery, with demyelination also described (deck L13_Headache-06a804c8.pdf, PDF page 27)"
       },
@@ -537,6 +548,7 @@
       "explanation": "The slide describes unilateral stabbing or electric pain lasting seconds to two minutes, set off by shaving, washing the face, eating, talking or a light breeze.",
       "evidence": {
         "kind": "slide",
+        "page": 27,
         "image": "slides/neuro-l13-headache-p27.webp",
         "note": "Trigeminal neuralgia: unilateral stabbing or electric pain lasting seconds to two minutes, triggered by shaving, washing the face, eating, talking or a breeze (deck L13_Headache-06a804c8.pdf, PDF page 27)"
       },
@@ -561,6 +573,7 @@
       "explanation": "Diagnosis on the slide is clinical, and MRI with FIESTA or CISS is there to show neurovascular contact or to exclude multiple sclerosis and tumour.",
       "evidence": {
         "kind": "slide",
+        "page": 27,
         "image": "slides/neuro-l13-headache-p27.webp",
         "note": "Trigeminal neuralgia diagnosis: clinical, with MRI FIESTA or CISS to look for neurovascular contact or to rule out multiple sclerosis and tumours (deck L13_Headache-06a804c8.pdf, PDF page 27)"
       },
@@ -586,6 +599,7 @@
       "explanation": "The neuralgia slide gives gabapentin and nerve blocks for occipital neuralgia, carbamazepine for trigeminal neuralgia, and pain on swallowing as the glossopharyngeal picture.",
       "evidence": {
         "kind": "slide",
+        "page": 26,
         "image": "slides/neuro-l13-headache-p26.webp",
         "note": "Cranial neuralgias: trigeminal with carbamazepine, occipital with gabapentin and nerve blocks, glossopharyngeal with pain on swallowing (deck L13_Headache-06a804c8.pdf, PDF page 26)"
       },

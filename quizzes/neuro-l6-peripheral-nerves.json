@@ -22,6 +22,7 @@
       "explanation": "The deck separates the terms by number and distribution: one trunk is mononeuropathy, two or more isolated trunks that no single root or plexus explains is multiplex, and a diffuse symmetrical picture is polyneuropathy.",
       "evidence": {
         "kind": "slide",
+        "page": 6,
         "image": "slides/neuro-l6-peripheral-nerves-p6.webp",
         "note": "Mononeuropathy multiplex: asymmetric sensory and motor neuropathy involving two or more isolated peripheral nerves that a single root or plexus injury cannot explain, and it can appear identical to asymmetrical polyneuropathy (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 6)"
       },
@@ -45,6 +46,7 @@
       "explanation": "The deck's pattern is the same whatever the cause, which is what makes the clinical picture recognisable before the cause is known.",
       "evidence": {
         "kind": "slide",
+        "page": 15,
         "image": "slides/neuro-l6-peripheral-nerves-p15.webp",
         "note": "Clinical picture of polyneuropathy: bilateral, symmetrical, distal more than proximal, lower limbs earlier than upper limbs, ascending (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 15)"
       },
@@ -68,6 +70,7 @@
       "explanation": "The even-handed distribution across opposing muscle groups is what marks it as a nerve rather than a central lesion, and the lower motor neuron signs follow from the nerve being the damaged part.",
       "evidence": {
         "kind": "slide",
+        "page": 17,
         "image": "slides/neuro-l6-peripheral-nerves-p17.webp",
         "note": "Motor manifestations: weakness distal more than proximal, flexors equal to extensors, abductors equal to adductors, with lower motor neuron signs of wasting, weakness, hypotonia and hyporeflexia (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 17)"
       },
@@ -91,6 +94,7 @@
       "explanation": "The deck gives the two gaits separately: steppage comes from the foot drop of weakness, and stamping from the loss of position sense, where the patient has to feel the floor through the impact.",
       "evidence": {
         "kind": "slide",
+        "page": 17,
         "image": "slides/neuro-l6-peripheral-nerves-p17.webp",
         "note": "Gait: high steppage gait from weakness with foot drop, stamping gait from deep sensory loss (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 17)"
       },
@@ -114,6 +118,7 @@
       "explanation": "The sural is the one the deck names, because it is purely sensory and its loss leaves little deficit.",
       "evidence": {
         "kind": "slide",
+        "page": 18,
         "image": "slides/neuro-l6-peripheral-nerves-p18.webp",
         "note": "Investigations: EMG and nerve conduction studies, nerve biopsy usually of the sural nerve, then tests to find the cause including blood sugar, collagen vascular screens and creatinine, with genetic testing for hereditary types (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 18)"
       },
@@ -137,6 +142,7 @@
       "explanation": "The deck attaches C. jejuni to the axonal pure motor form specifically, which is the link the ganglioside antibodies later explain.",
       "evidence": {
         "kind": "slide",
+        "page": 19,
         "image": "slides/neuro-l6-peripheral-nerves-p19.webp",
         "note": "Aetiology: preceding respiratory or gastrointestinal viral infection in 50 per cent, C. jejuni from stool cultures preceding the pure motor axonal form (AMAN), post-vaccination after swine influenza vaccine, and lymphoma (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 19)"
       },
@@ -160,6 +166,7 @@
       "explanation": "The deck's account is molecular mimicry: the infecting organism carries antigens close enough to the gangliosides that the antibody raised against it attacks the nerve.",
       "evidence": {
         "kind": "slide",
+        "page": 20,
         "image": "slides/neuro-l6-peripheral-nerves-p20.webp",
         "note": "Pathogenesis: post-infectious and immune-mediated, with antibodies cross-reacting with gangliosides such as GM1 and GD1b by molecular mimicry, cytokines raising blood-nerve barrier permeability, and complement and macrophages producing demyelination or axonal damage (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 20)"
       },
@@ -183,6 +190,7 @@
       "explanation": "The deck's four features together are the diagnosis at the bedside: symmetrical, ascending, areflexic, and tetraparetic, with the preceding event in the weeks before.",
       "evidence": {
         "kind": "slide",
+        "page": 22,
         "image": "slides/neuro-l6-peripheral-nerves-p22.webp",
         "note": "Clinical picture: relatively ascending symmetrical areflexic tetraparesis, with a preceding viral respiratory or gastrointestinal infection, surgery or immunisation one to four weeks before in two thirds, and weakness progressing over one day to four weeks (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 22)"
       },
@@ -206,6 +214,7 @@
       "explanation": "The deck puts facial palsy first, which is why a symmetrical facial diplegia with areflexia should raise the diagnosis.",
       "evidence": {
         "kind": "slide",
+        "page": 23,
         "image": "slides/neuro-l6-peripheral-nerves-p23.webp",
         "note": "Cranial nerve lesions in 50 per cent, the commonest bilateral facial paralysis, second the bulbar and masticatory muscles, ocular nerves rarely, papilloedema rare (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 23)"
       },
@@ -229,6 +238,7 @@
       "explanation": "The quarter figure is why the deck puts ICU admission and respiratory monitoring at the centre of management.",
       "evidence": {
         "kind": "slide",
+        "page": 24,
         "image": "slides/neuro-l6-peripheral-nerves-p24.webp",
         "note": "Severe respiratory affection in 25 per cent, with orthopnoea and tachypnoea; autonomic dysfunction with arrhythmias, blood pressure and pulse abnormalities, flushing, anhydrosis and paralytic ileus (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 24)"
       },
@@ -252,6 +262,7 @@
       "explanation": "The name describes exactly that split between the protein and the cell count, and the deck's caveat is that the first few days can be normal, so a normal tap early does not exclude it.",
       "evidence": {
         "kind": "slide",
+        "page": 26,
         "image": "slides/neuro-l6-peripheral-nerves-p26.webp",
         "note": "CSF: protein markedly increased up to 2 g/L against a normal of 20 to 40 mg, with normal or mildly increased cells, called cytoalbuminous dissociation, and it may be normal in the first few days (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 26)"
       },
@@ -275,6 +286,7 @@
       "explanation": "The deck gives both the indication and the window, and the window is the part that gets missed: after two weeks the exchange does nothing.",
       "evidence": {
         "kind": "slide",
+        "page": 27,
         "image": "slides/neuro-l6-peripheral-nerves-p27.webp",
         "note": "Treatment: plasma exchange shortens the course and reduces the need for ventilation, indicated for inability to walk and for respiratory or bulbar involvement, started in the first week and of no value after two weeks; intravenous immunoglobulin 0.4 g/kg/day for five days; corticosteroids of no benefit (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 27)"
       },
@@ -298,6 +310,7 @@
       "explanation": "The deck's discriminator is time: more than two months of progression points to the chronic form, and the treatment follows, with steroids first rather than the exchange and immunoglobulin used in the acute form.",
       "evidence": {
         "kind": "slide",
+        "page": 29,
         "image": "slides/neuro-l6-peripheral-nerves-p29.webp",
         "note": "CIDP: acquired immune-mediated neuropathy of nerves and roots, relapsing-remitting or progressive, symmetric proximal and distal weakness, onset over more than two months, preceding infection infrequently reported, treated with oral corticosteroids and immunosuppressants, plasma exchange or immunoglobulin in resistant cases (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 29)"
       },
@@ -321,6 +334,7 @@
       "explanation": "The deck splits the two pains: the burning takes duloxetine, carbamazepine or gabapentin, and the aching takes amitriptyline.",
       "evidence": {
         "kind": "slide",
+        "page": 34,
         "image": "slides/neuro-l6-peripheral-nerves-p34.webp",
         "note": "Treatment of diabetic neuropathy: proper control of diabetes, duloxetine, carbamazepine or gabapentin for burning pain, amitriptyline for aching pain, vitamins B1, B6 and B12, vasodilators, physiotherapy (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 34)"
       },
@@ -344,6 +358,7 @@
       "explanation": "The foot deformity is part of the picture the deck builds, along with the inverted champagne bottle leg and the early loss of vibration sense.",
       "evidence": {
         "kind": "slide",
+        "page": 35,
         "image": "slides/neuro-l6-peripheral-nerves-p35.webp",
         "note": "Charcot-Marie-Tooth: inherited polyneuropathy in the first two decades, weakness and wasting from the feet with high arches and hammer toes, peroneal weakness giving the inverted champagne bottle appearance, areflexia at the ankles, loss of vibration sense early, pes cavus and kyphoscoliosis (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 35)"
       },
@@ -367,6 +382,7 @@
       "explanation": "The order is what the deck uses to make the diagnosis, with the bulbar palsy and the lost accommodation coming before the generalised neuropathy.",
       "evidence": {
         "kind": "slide",
+        "page": 38,
         "image": "slides/neuro-l6-peripheral-nerves-p38.webp",
         "note": "Diphtheritic neuropathy: true bulbar palsy within a few days, then paralysis of accommodation with blurred near vision, then a generalised sensorimotor polyneuropathy and diaphragmatic paralysis (deck L6_Peripheral_Nerves_compressed-ee55c0b2.pdf, PDF page 38)"
       },
@@ -390,6 +406,7 @@
       "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 29.",
       "evidence": {
         "kind": "slide",
+        "page": 29,
         "image": "slides/neuro-l6-peripheral-nerves-p29.webp",
         "note": "awaiting the slide block; render this page and crop to the teaching"
       },
@@ -414,6 +431,7 @@
       "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 16.",
       "evidence": {
         "kind": "slide",
+        "page": 16,
         "image": "slides/neuro-l6-peripheral-nerves-p16.webp",
         "note": "awaiting the slide block; render this page and crop to the teaching"
       },
@@ -438,6 +456,7 @@
       "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 13.",
       "evidence": {
         "kind": "slide",
+        "page": 13,
         "image": "slides/neuro-l6-peripheral-nerves-p13.webp",
         "note": "awaiting the slide block; render this page and crop to the teaching"
       },
@@ -462,6 +481,7 @@
       "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 19.",
       "evidence": {
         "kind": "slide",
+        "page": 19,
         "image": "slides/neuro-l6-peripheral-nerves-p19.webp",
         "note": "awaiting the slide block; render this page and crop to the teaching"
       },
@@ -486,6 +506,7 @@
       "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 17.",
       "evidence": {
         "kind": "slide",
+        "page": 17,
         "image": "slides/neuro-l6-peripheral-nerves-p17.webp",
         "note": "awaiting the slide block; render this page and crop to the teaching"
       },
@@ -510,6 +531,7 @@
       "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 31.",
       "evidence": {
         "kind": "slide",
+        "page": 31,
         "image": "slides/neuro-l6-peripheral-nerves-p31.webp",
         "note": "awaiting the slide block; render this page and crop to the teaching"
       },
@@ -534,6 +556,7 @@
       "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 31.",
       "evidence": {
         "kind": "slide",
+        "page": 31,
         "image": "slides/neuro-l6-peripheral-nerves-p31.webp",
         "note": "awaiting the slide block; render this page and crop to the teaching"
       },
@@ -558,6 +581,7 @@
       "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 29.",
       "evidence": {
         "kind": "slide",
+        "page": 29,
         "image": "slides/neuro-l6-peripheral-nerves-p29.webp",
         "note": "awaiting the slide block; render this page and crop to the teaching"
       },
@@ -582,6 +606,7 @@
       "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 35.",
       "evidence": {
         "kind": "slide",
+        "page": 35,
         "image": "slides/neuro-l6-peripheral-nerves-p35.webp",
         "note": "awaiting the slide block; render this page and crop to the teaching"
       },
@@ -606,6 +631,7 @@
       "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 31.",
       "evidence": {
         "kind": "slide",
+        "page": 31,
         "image": "slides/neuro-l6-peripheral-nerves-p31.webp",
         "note": "awaiting the slide block; render this page and crop to the teaching"
       },
@@ -630,6 +656,7 @@
       "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 26.",
       "evidence": {
         "kind": "slide",
+        "page": 26,
         "image": "slides/neuro-l6-peripheral-nerves-p26.webp",
         "note": "awaiting the slide block; render this page and crop to the teaching"
       },
@@ -654,6 +681,7 @@
       "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 31.",
       "evidence": {
         "kind": "slide",
+        "page": 31,
         "image": "slides/neuro-l6-peripheral-nerves-p31.webp",
         "note": "awaiting the slide block; render this page and crop to the teaching"
       },
@@ -678,6 +706,7 @@
       "explanation": "Printed key on the paper. Teaching is on the Diseases of the Peripheral Nerves deck, slide 16.",
       "evidence": {
         "kind": "slide",
+        "page": 16,
         "image": "slides/neuro-l6-peripheral-nerves-p16.webp",
         "note": "awaiting the slide block; render this page and crop to the teaching"
       },
