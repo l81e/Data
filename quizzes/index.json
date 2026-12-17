@@ -20,7 +20,7 @@
    "quiz_id": "cardio-l2-ischemic-heart-disease",
    "subject": "Cardiology",
    "lecture_no": 2,
-   "title": "L2 - Ischaemic Heart Disease",
+   "title": "Ischaemic Heart Disease",
    "question_count": 20,
    "origins": {
     "bank": 15,
@@ -33,7 +33,7 @@
    "quiz_id": "cardio-l3-acute-coronary-syndrome",
    "subject": "Cardiology",
    "lecture_no": 3,
-   "title": "L3 - Acute Coronary Syndrome",
+   "title": "Acute Coronary Syndrome",
    "question_count": 19,
    "origins": {
     "bank": 13,
@@ -46,7 +46,7 @@
    "quiz_id": "cardio-l4-hypertension",
    "subject": "Cardiology",
    "lecture_no": 4,
-   "title": "L4 - Hypertension",
+   "title": "Hypertension",
    "question_count": 20,
    "origins": {
     "bank": 14,
@@ -59,7 +59,7 @@
    "quiz_id": "cardio-l5-heart-failure",
    "subject": "Cardiology",
    "lecture_no": 5,
-   "title": "L5 - Heart Failure",
+   "title": "Heart Failure",
    "question_count": 17,
    "origins": {
     "bank": 13,
@@ -84,7 +84,7 @@
    "quiz_id": "cardio-l7-aortic-pulmonary-valve-disease",
    "subject": "Cardiology",
    "lecture_no": 7,
-   "title": "L7 - Aortic and Pulmonary Valve Disease",
+   "title": "Aortic and Pulmonary Valve Disease",
    "question_count": 17,
    "origins": {
     "bank": 14,
@@ -97,7 +97,7 @@
    "quiz_id": "cardio-l8-mitral-tricuspid-valve-disease",
    "subject": "Cardiology",
    "lecture_no": 8,
-   "title": "L8 - Mitral and Tricuspid Valve Disease",
+   "title": "Mitral and Tricuspid Valve Disease",
    "question_count": 19,
    "origins": {
     "bank": 14,
@@ -110,7 +110,7 @@
    "quiz_id": "cardio-l9-arrhythmia",
    "subject": "Cardiology",
    "lecture_no": 9,
-   "title": "L9 - Arrhythmia",
+   "title": "Arrhythmia",
    "question_count": 19,
    "origins": {
     "bank": 14,
@@ -135,7 +135,7 @@
    "quiz_id": "endo-l2-chronic-complications",
    "subject": "Endocrinology",
    "lecture_no": 2,
-   "title": "L2 - Chronic Complications of Diabetes Mellitus",
+   "title": "Chronic Complications of Diabetes Mellitus",
    "question_count": 30,
    "origins": {
     "bank": 14,
@@ -148,7 +148,7 @@
    "quiz_id": "endo-l3-acute-complications",
    "subject": "Endocrinology",
    "lecture_no": 3,
-   "title": "L3 - Acute Complications of Diabetes Mellitus",
+   "title": "Acute Complications of Diabetes Mellitus",
    "question_count": 29,
    "origins": {
     "bank": 13,
@@ -161,7 +161,7 @@
    "quiz_id": "endo-l4-obesity-dyslipidemia",
    "subject": "Endocrinology",
    "lecture_no": 4,
-   "title": "L4 - Obesity and Dyslipidaemia",
+   "title": "Obesity and Dyslipidaemia",
    "question_count": 26,
    "origins": {
     "bank": 10,
@@ -174,7 +174,7 @@
    "quiz_id": "endo-l5-thyrotoxicosis-graves",
    "subject": "Endocrinology",
    "lecture_no": 5,
-   "title": "L5 - Thyrotoxicosis and Graves' Disease",
+   "title": "Thyrotoxicosis and Graves' Disease",
    "question_count": 27,
    "origins": {
     "bank": 10,
@@ -187,7 +187,7 @@
    "quiz_id": "endo-l6-hypothyroidism",
    "subject": "Endocrinology",
    "lecture_no": 6,
-   "title": "L6 - Hypothyroidism",
+   "title": "Hypothyroidism",
    "question_count": 22,
    "origins": {
     "bank": 12,
@@ -200,7 +200,7 @@
    "quiz_id": "endo-l8-hypocalcemia",
    "subject": "Endocrinology",
    "lecture_no": 8,
-   "title": "L8 - Hypocalcaemia and Hypoparathyroidism",
+   "title": "Hypocalcaemia and Hypoparathyroidism",
    "question_count": 18,
    "origins": {
     "bank": 12,
@@ -213,7 +213,7 @@
    "quiz_id": "endo-l9-suprarenal-disorders",
    "subject": "Endocrinology",
    "lecture_no": 9,
-   "title": "L9 - Suprarenal Gland Disorders",
+   "title": "Suprarenal Gland Disorders",
    "question_count": 17,
    "origins": {
     "bank": 12,
@@ -251,7 +251,7 @@
    "quiz_id": "neuro-l2-stroke",
    "subject": "Neurology",
    "lecture_no": 2,
-   "title": "L2 - Stroke (haemorrhagic): lecturer's deck with past-paper questions",
+   "title": "Stroke (haemorrhagic)",
    "question_count": 22,
    "origins": {
     "lecture": 13,
@@ -264,7 +264,7 @@
    "quiz_id": "neuro-l3-multiple-sclerosis",
    "subject": "Neurology",
    "lecture_no": 3,
-   "title": "L3 - Multiple Sclerosis: lecturer's deck with past-paper questions",
+   "title": "Multiple Sclerosis",
    "question_count": 19,
    "origins": {
     "lecture": 12,
@@ -277,7 +277,7 @@
    "quiz_id": "neuro-l4-epilepsy",
    "subject": "Neurology",
    "lecture_no": 4,
-   "title": "L4 - Epilepsy: lecturer's deck with past-paper questions",
+   "title": "Epilepsy",
    "question_count": 23,
    "origins": {
     "past-exam": 11,
@@ -316,7 +316,7 @@
    "quiz_id": "neuro-l7-muscles-and-nmj",
    "subject": "Neurology",
    "lecture_no": 7,
-   "title": "L7 - Diseases of the Muscles and Neuromuscular Junction: lecturer's deck with past-paper questions",
+   "title": "Diseases of the Muscles and Neuromuscular Junction",
    "question_count": 19,
    "origins": {
     "past-exam": 7,
