@@ -1,8 +1,8 @@
 {
   "schema": "mb-quiz-index/1",
-  "generated_at": "2026-12-17T00:00:05.053Z",
-  "quiz_count": 5,
-  "question_count": 63,
+  "generated_at": "2026-12-17T00:36:23.610Z",
+  "quiz_count": 10,
+  "question_count": 111,
   "quizzes": [
     {
       "quiz_id": "cardio-l1-pericardial-diseases",
@@ -53,6 +53,30 @@
       "file": "endo-l11-pituitary-disorders-acromegaly.json"
     },
     {
+      "quiz_id": "neuro-stroke-ischemic",
+      "subject": "Neurology",
+      "lecture_no": null,
+      "title": "Stroke (ischemic) - student-channel recording, partial coverage",
+      "question_count": 10,
+      "origins": {
+        "lecture": 10
+      },
+      "has_recording": true,
+      "file": "neuro-stroke-ischemic.json"
+    },
+    {
+      "quiz_id": "neuro-l2-introduction-2",
+      "subject": "Neurology",
+      "lecture_no": 2,
+      "title": "Introduction 2",
+      "question_count": 11,
+      "origins": {
+        "lecture": 11
+      },
+      "has_recording": true,
+      "file": "neuro-l2-introduction-2.json"
+    },
+    {
       "quiz_id": "neuro-l9-infections-of-the-nervous-system",
       "subject": "Neurology",
       "lecture_no": 9,
@@ -63,7 +87,43 @@
       },
       "has_recording": true,
       "file": "neuro-l9-infections-of-the-nervous-system.json"
+    },
+    {
+      "quiz_id": "neuro-l11-dementia",
+      "subject": "Neurology",
+      "lecture_no": 11,
+      "title": "Dementia (partial coverage: first 25 minutes)",
+      "question_count": 9,
+      "origins": {
+        "lecture": 9
+      },
+      "has_recording": true,
+      "file": "neuro-l11-dementia.json"
+    },
+    {
+      "quiz_id": "neuro-l12-radiology",
+      "subject": "Neurology",
+      "lecture_no": 12,
+      "title": "Radiology in Neurology (partial coverage: first 13 minutes)",
+      "question_count": 9,
+      "origins": {
+        "lecture": 9
+      },
+      "has_recording": true,
+      "file": "neuro-l12-radiology.json"
+    },
+    {
+      "quiz_id": "neuro-l13-headache",
+      "subject": "Neurology",
+      "lecture_no": 13,
+      "title": "Headache (partial coverage: first 27 minutes)",
+      "question_count": 9,
+      "origins": {
+        "lecture": 9
+      },
+      "has_recording": true,
+      "file": "neuro-l13-headache.json"
     }
   ],
-  "batch_note": "First batch: five lectures. The rest of the lectures and the past-paper mix are still being prepared."
+  "batch_note": "Two batches: five lectures reviewed and live, five more Neurology lectures now added. The rest of the lectures and the past-paper mix are still being prepared."
 }

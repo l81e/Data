@@ -1,0 +1,222 @@
+{
+  "schema": "mb-quiz-student/1",
+  "quiz_id": "neuro-l13-headache",
+  "subject": "Neurology",
+  "lecture": {
+    "lecture_no": 13,
+    "title": "Headache (partial coverage: first 27 minutes)",
+    "recording": {
+      "provider": "spotify",
+      "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH"
+    }
+  },
+  "questions": [
+    {
+      "id": "neuro-l13-headache-q01",
+      "origin": "lecture",
+      "stem": "Why does a headache hurt, according to the lecturer's opening?",
+      "options": [
+        "Because the brain parenchyma itself becomes inflamed and swollen during the attack",
+        "Because pain-sensitive structures inside the cranium are irritated",
+        "Because the cerebral ventricles dilate and stretch the brain",
+        "Because the scalp muscles are held tense"
+      ],
+      "answer": 1,
+      "explanation": "He starts from the structures: some are pain-sensitive and some are not, and irritation of the sensitive ones is what registers as head pain.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=34",
+        "start_s": 33,
+        "end_s": 39
+      },
+      "tags": [
+        "definition"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l13-headache-q02",
+      "origin": "lecture",
+      "stem": "Which of these does the lecturer describe as the least pain-sensitive?",
+      "options": [
+        "The skin and subcutaneous tissue",
+        "The extracranial arteries",
+        "The brain parenchyma itself",
+        "The intracranial arteries"
+      ],
+      "answer": 2,
+      "explanation": "The parenchyma is not what hurts; the sensitive structures are the skin, subcutaneous tissue, muscle, extracranial arteries, the external periosteum and, extremely, the intracranial arteries.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=469",
+        "start_s": 468,
+        "end_s": 472
+      },
+      "tags": [
+        "definition"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q03",
+      "origin": "lecture",
+      "stem": "Which list does the lecturer give as the primary headaches?",
+      "options": [
+        "Tension-type, migraine and cluster headache",
+        "Sinusitis, glaucoma, dental pain and cervical spondylosis of the neck",
+        "Subarachnoid haemorrhage, meningitis, tumour and stroke",
+        "Hypertensive crisis, pre-eclampsia, anaemia and fever"
+      ],
+      "answer": 0,
+      "explanation": "Tension-type and migraine are the two common primary headaches, with cluster as the severe one students must recognise. Trigeminal neuralgia is a cranial neuralgia rather than a primary headache, and the other lists are secondary causes.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=188",
+        "start_s": 187,
+        "end_s": 191
+      },
+      "tags": [
+        "classification"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l13-headache-q04",
+      "origin": "lecture",
+      "stem": "Which practical response does the lecturer use to separate tension-type headache from migraine?",
+      "options": [
+        "Vomiting alongside the pain",
+        "Response to simple analgesics such as paracetamol or ibuprofen",
+        "A family history of migraine in the patient's mother, father or sister",
+        "The time of day at which the pain begins"
+      ],
+      "answer": 1,
+      "explanation": "If a simple analgesic settles it, he treats it as tension-type; migraine needs a specific painkiller, which is the practical dividing line he draws.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=395",
+        "start_s": 394,
+        "end_s": 398
+      },
+      "tags": [
+        "tension-type"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q05",
+      "origin": "lecture",
+      "stem": "Which peptide does the lecturer name as the target of the newer migraine drugs?",
+      "options": [
+        "Substance P, released from the trigeminal nerve endings",
+        "Neurokinin A, released together with substance P",
+        "Calcitonin gene-related peptide",
+        "Serotonin, which falls during the attack"
+      ],
+      "answer": 2,
+      "explanation": "Trigeminal activation releases vasoactive peptides, and the calcitonin gene-related peptide is the one with new antagonist drugs built against it. He mentions substance P and neurokinin in the same cascade but not as the new target.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=615",
+        "start_s": 614,
+        "end_s": 623
+      },
+      "tags": [
+        "migraine"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "neuro-l13-headache-q06",
+      "origin": "lecture",
+      "stem": "In the lecturer's account of migraine, what does the rise and then fall of serotonin produce?",
+      "options": [
+        "Vasodilation first, then vasoconstriction",
+        "A steady fall in cerebral blood flow throughout the attack",
+        "No change in vessel calibre at any stage",
+        "Vasoconstriction first, then vasodilation"
+      ],
+      "answer": 3,
+      "explanation": "Serotonin rises and constricts, which he ties to the aura, then falls and dilates, which he ties to the throbbing headache. The triptans work as serotonin receptor agonists at that step. Current models of migraine centre on trigeminovascular activation, CGRP and cortical spreading depression rather than the older vascular theory he is describing.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=664",
+        "start_s": 663,
+        "end_s": 684
+      },
+      "tags": [
+        "migraine"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q07",
+      "origin": "lecture",
+      "stem": "Which drug class does the lecturer call the migraine-specific treatment?",
+      "options": [
+        "Triptans, which are serotonin receptor agonists",
+        "Simple analgesics such as paracetamol or ibuprofen",
+        "Beta blockers taken during the attack itself",
+        "Ergotamine combined with a steroid"
+      ],
+      "answer": 0,
+      "explanation": "Triptans are the specific treatment because they act as serotonin receptor agonists at the vasodilation step. Simple analgesics belong to the tension-type story.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=701",
+        "start_s": 700,
+        "end_s": 706
+      },
+      "tags": [
+        "migraine"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l13-headache-q08",
+      "origin": "lecture",
+      "stem": "Which headache feature makes the lecturer worry about a structural cause?",
+      "options": [
+        "A headache that settles completely with paracetamol",
+        "A headache with photophobia and vomiting in a young woman with a long migraine history",
+        "A progressive headache in someone with no previous history of headaches",
+        "A headache that returns with each menstrual period"
+      ],
+      "answer": 2,
+      "explanation": "He lists the red flags as a persistent headache that does not settle, a progressive course, and a first severe headache in someone who never had headaches, especially at an older age.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=780",
+        "start_s": 780,
+        "end_s": 784
+      },
+      "tags": [
+        "red flags"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-q09",
+      "origin": "lecture",
+      "stem": "A patient arrives with a headache and hemiplegia. What does the lecturer insist on first?",
+      "options": [
+        "Treat it as hemiplegic migraine and observe the patient",
+        "Reassure the patient that the weakness will settle on its own",
+        "Wait for the attack to resolve before arranging any imaging of the brain",
+        "Exclude a structural brain lesion before calling it hemiplegic migraine"
+      ],
+      "answer": 3,
+      "explanation": "Hemiplegic migraine can mimic stroke, and he is explicit that the lesion has to be excluded first; only then can the attack be read as migraine.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=1224",
+        "start_s": 1223,
+        "end_s": 1227
+      },
+      "tags": [
+        "red flags"
+      ],
+      "difficulty": "medium"
+    }
+  ]
+}

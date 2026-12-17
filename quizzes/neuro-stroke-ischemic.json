@@ -1,0 +1,255 @@
+{
+  "schema": "mb-quiz-student/1",
+  "quiz_id": "neuro-stroke-ischemic",
+  "subject": "Neurology",
+  "lecture": {
+    "lecture_no": null,
+    "title": "Stroke (ischemic) - student-channel recording, partial coverage",
+    "recording": {
+      "provider": "youtube",
+      "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ"
+    }
+  },
+  "questions": [
+    {
+      "id": "neuro-stroke-ischemic-q01",
+      "origin": "lecture",
+      "stem": "What kind of loss of function does the lecturer use to separate stroke from a general confusional state?",
+      "options": [
+        "A global loss of function that affects the whole brain at once",
+        "A focal loss in one area, with other functions spared",
+        "A fluctuating loss that comes and goes over several hours",
+        "A loss that always begins with a period of unconsciousness"
+      ],
+      "answer": 1,
+      "explanation": "Stroke produces a focal deficit: one function in one place is lost while the rest is spared, so the patient who answers in the wrong direction is not simply confused. Global loss points elsewhere.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=276s",
+        "start_s": 276,
+        "end_s": 286,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "focal deficit"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q02",
+      "origin": "lecture",
+      "stem": "A patient's deficit is worst at the moment of onset and has not progressed since. How does the lecturer use that?",
+      "options": [
+        "It makes stroke unlikely and points instead to a space-occupying tumour",
+        "It suggests the deficit will keep worsening steadily over the next few days",
+        "It fits stroke: maximal at onset, then static or regressing",
+        "It means the patient has already passed the treatment window"
+      ],
+      "answer": 2,
+      "explanation": "Once the blood supply to a territory is cut, the loss appears at once and reaches its maximum. The patient is then static or regresses as perfusion is restored or rehabilitation begins; a deficit that keeps marching is a different picture.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=2060s",
+        "start_s": 2060,
+        "end_s": 2070,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "onset"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q03",
+      "origin": "lecture",
+      "stem": "Which finding does the lecturer stress must be included in the weakness so the lesion can be placed above the brainstem?",
+      "options": [
+        "Weakness of the face, alongside the limbs",
+        "Weakness confined to one hand, with a normal face",
+        "Weakness that spares the face but affects both legs",
+        "Weakness with normal tone and normal reflexes throughout"
+      ],
+      "answer": 0,
+      "explanation": "Including the face in the weakness is what lets the clinician place the lesion in the brain rather than lower down, using the upper motor neuron pattern. Limb-only weakness does not settle the level.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=2111s",
+        "start_s": 2111,
+        "end_s": 2121,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "localisation"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q04",
+      "origin": "lecture",
+      "stem": "Why does the lecturer insist on a CT brain before any stroke treatment is given?",
+      "options": [
+        "The CT shows the ischaemic lesion at once and grades its size",
+        "The CT measures the perfusion deficit and sets the drug dose",
+        "The CT replaces the clinical examination in deciding the diagnosis",
+        "The CT excludes haemorrhage, which examination cannot"
+      ],
+      "answer": 3,
+      "explanation": "An ischaemic lesion is usually not visible on an early CT, so the scan is not there to confirm ischaemia; it is there to exclude blood, which no examination can rule out. Treating a haemorrhage as ischaemia costs the patient the time window.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=2444s",
+        "start_s": 2444,
+        "end_s": 2454,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "imaging"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q05",
+      "origin": "lecture",
+      "stem": "What does the lecturer mean by time is brain?",
+      "options": [
+        "Every minute of delay loses neurons in tissue at risk",
+        "The scan must be repeated every hour until it looks normal",
+        "Treatment works equally well at any time after the onset",
+        "Time matters only because of the paperwork and handover"
+      ],
+      "answer": 0,
+      "explanation": "The treatment target is the tissue around the infarct core that is still supplied by collaterals; that tissue dies as time passes, which is why every step in the pathway is timed.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=2796s",
+        "start_s": 2796,
+        "end_s": 2806,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "time window"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q06",
+      "origin": "lecture",
+      "stem": "How does the lecturer distinguish the core of an infarct from the penumbra?",
+      "options": [
+        "The core is the tissue that recovers by itself and the penumbra is dead tissue",
+        "The core is dead tissue; the penumbra is threatened but still perfused",
+        "Both are dead tissue and differ only in size and in how they look on the scan",
+        "The core is the area of oedema and the penumbra is the area of haemorrhage"
+      ],
+      "answer": 1,
+      "explanation": "The core has lost its supply and cannot be saved; the penumbra is under-perfused but still viable through collateral flow, and it is the tissue treatment is aimed at.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=2838s",
+        "start_s": 2838,
+        "end_s": 2848,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "pathophysiology"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q07",
+      "origin": "lecture",
+      "stem": "What door-to-needle target does the lecturer give for the thrombolysis pathway?",
+      "options": [
+        "Within 10 minutes of arrival at the emergency department",
+        "Within 25 minutes of arrival at the emergency department",
+        "Within 45 minutes of arrival at the emergency department",
+        "Within 60 minutes of arrival"
+      ],
+      "answer": 3,
+      "explanation": "He times the pathway in stages: doctor to CT within 10 minutes, CT to decision within 25, decision to needle within 45, and door to needle within 60 minutes. Door-to-needle is the 60-minute figure.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=3049s",
+        "start_s": 3049,
+        "end_s": 3059,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "pathway"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q08",
+      "origin": "lecture",
+      "stem": "Within what interval from symptom onset does the lecturer say thrombolysis has to be given?",
+      "options": [
+        "Within 90 minutes",
+        "Within 4.5 hours",
+        "Within 12 hours",
+        "Within 24 hours"
+      ],
+      "answer": 1,
+      "explanation": "He states the injection has to be given within four and a half hours of onset, and the whole assessment, imaging and stabilisation has to happen inside that window.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=3065s",
+        "start_s": 3065,
+        "end_s": 3075,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "thrombolysis"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q09",
+      "origin": "lecture",
+      "stem": "Which history does the lecturer list among the things that can exclude a patient from thrombolysis?",
+      "options": [
+        "A gastrointestinal or urinary tract bleed, or recent surgery",
+        "A previous stroke at any time in the past",
+        "Treatment for high blood pressure for more than a year",
+        "A family history of ischaemic heart disease"
+      ],
+      "answer": 0,
+      "explanation": "Recent surgery and a recent gastrointestinal or urinary tract bleed are the exclusions he names in this passage, alongside current anticoagulation; he goes on to add recent head injury. A remote stroke or long-standing hypertension is not on that list.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=3222s",
+        "start_s": 3222,
+        "end_s": 3232,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "contraindications"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q10",
+      "origin": "lecture",
+      "stem": "Before thrombolysis, what does the lecturer say about the patient's glucose?",
+      "options": [
+        "Glucose is irrelevant once the CT has excluded haemorrhage",
+        "Only low glucose needs correcting; high glucose is left alone",
+        "Both very high and very low glucose are corrected first",
+        "Glucose is checked only after the drug has been given"
+      ],
+      "answer": 2,
+      "explanation": "He checks glucose with the rest of the baseline workup and corrects it before thrombolysis. The caption I can confirm at this cue gives the high random blood sugar; he also treats a low glucose as a mimic that has to be excluded, which is why the key covers both directions.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=3254s",
+        "start_s": 3254,
+        "end_s": 3268,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "mimics"
+      ],
+      "difficulty": "medium"
+    }
+  ]
+}

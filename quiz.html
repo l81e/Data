@@ -47,13 +47,18 @@
     position:sticky;top:0;z-index:20;
     display:flex;align-items:center;justify-content:space-between;gap:12px;
     padding:12px max(16px,env(safe-area-inset-left)) 12px max(16px,env(safe-area-inset-right));
-    background:color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter:blur(12px);
+    background:var(--bg);
     border-bottom:1px solid var(--line-soft);
   }
-  .qz-brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-0.01em;}
-  .qz-brand img{width:28px;height:28px;border-radius:8px;object-fit:cover;}
-  .qz-brand small{display:block;font-weight:500;font-size:11px;color:var(--text-faint);letter-spacing:0.06em;text-transform:uppercase;}
+  .qz-brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-0.01em;flex:0 0 auto;min-width:0;}
+  .qz-brand img{height:28px;width:auto;display:block;}
+  html[data-theme="light"] .qz-brand img,
+  html[data-theme="champagne"] .qz-brand img{filter:invert(1) hue-rotate(180deg);}
+  .qz-brand small{display:block;font-weight:600;font-size:11px;color:var(--text-faint);letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;}
+  @media (max-width:560px){
+    .qz-brand img{height:24px;}
+    .qz-brand small{display:none;}
+  }
   .qz-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
   .qz-nav a{
     font-size:13px;font-weight:600;text-decoration:none;color:var(--text-dim);
@@ -181,6 +186,10 @@
   .qz-explain{padding:14px 16px;font-size:14.5px;color:var(--text);}
   .qz-evidence{margin:0 16px 16px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line-soft);}
   .qz-evidence[hidden]{display:none;}
+  .qz-embed{margin:10px 0 0;}
+  .qz-embed iframe{border:0;border-radius:12px;display:block;}
+  .qz-embed-btn{margin-top:10px;padding:8px 14px;border-radius:999px;border:1px solid var(--line-soft);background:var(--panel,#141414);color:inherit;font:inherit;cursor:pointer;}
+  .qz-embed-btn[disabled]{opacity:.6;cursor:default;}
   .qz-ev-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--text-faint);margin-bottom:8px;}
   .qz-ev-link{
     display:inline-flex;align-items:center;gap:7px;
@@ -245,8 +254,8 @@
 
 <header class="qz-header">
   <a class="qz-brand" href="index.html">
-    <img src="IMG_3083.png" alt="" onerror="this.style.display='none';" />
-    <span>MedicineBank<small>Lecture Quizzes</small></span>
+    <img src="IMG_3083.png" alt="MedicineBank" class="qz-logo" onerror="this.style.display='none';" />
+    <small>Lecture Quizzes</small>
   </a>
   <nav class="qz-nav" aria-label="Site">
     <a href="index.html">Curriculum</a>
@@ -670,6 +679,63 @@
     else { el.evidence.hidden = true; el.evidence.innerHTML = ''; }
   }
 
+
+  /* ---------------- spotify embed (loaded only when asked) ---------------- */
+  function isSpotify(u) { try { return /(^|\.)spotify\.com$/.test(new URL(u).hostname); } catch (e) { return false; } }
+  var embedApi = null, embedLoading = false, embedWaiters = [];
+  function ensureEmbedApi(cb) {
+    if (embedApi) return cb(embedApi);
+    embedWaiters.push(cb);
+    if (embedLoading) return;
+    embedLoading = true;
+    window.onSpotifyIframeApiReady = function (api) {
+      embedApi = api;
+      var w = embedWaiters.splice(0);
+      w.forEach(function (f) { try { f(api); } catch (e) {} });
+    };
+    var s = document.createElement('script');
+    s.src = 'https://open.spotify.com/embed/iframe-api/v1';
+    s.async = true;
+    s.onerror = function () {
+      embedLoading = false;
+      var w = embedWaiters.splice(0);
+      w.forEach(function (f) { try { f(null); } catch (e) {} });
+    };
+    document.head.appendChild(s);
+  }
+  function mountEmbed(btn) {
+    var wrap = btn.parentNode.querySelector('.qz-embed');
+    if (!wrap) return;
+    var url = btn.getAttribute('data-embed-url');
+    var start = Number(btn.getAttribute('data-embed-start') || 0) || 0;
+    wrap.hidden = false;
+    btn.disabled = true;
+    btn.textContent = 'Loading player...';
+    ensureEmbedApi(function (api) {
+      if (!api) {
+        wrap.hidden = true;
+        btn.disabled = false;
+        btn.textContent = 'Player unavailable - use the timestamp link';
+        return;
+      }
+      var host = document.createElement('div');
+      wrap.innerHTML = '';
+      wrap.appendChild(host);
+      var width = Math.max(240, Math.min(wrap.clientWidth || 480, 640));
+      api.createController(host, { url: url, width: width, height: 152 }, function (ctl) {
+        ctl.loadEntity(url, false, start);
+        ctl.play();
+        btn.disabled = false;
+        btn.textContent = '\u25B6 Playing from ' + fmtTime(start);
+      });
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var b = t && t.closest ? t.closest('.qz-embed-btn') : null;
+    if (b) { e.preventDefault(); mountEmbed(b); }
+  });
+
   function evidenceHtml(q) {
     var ev = q.evidence || {};
     var quiz = state.quiz || {};
@@ -688,6 +754,10 @@
       var url = isHttp(ev.url) ? ev.url : (rec && isHttp(rec.url) && ev.start_s != null ? timestampedUrl(rec.url, ev.start_s) : '');
       if (url) {
         parts.push('<a class="qz-ev-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">&#9654; Play from ' + esc(fmtTime(ev.start_s)) + '</a>');
+        if (isSpotify(url) && ev.start_s != null) {
+          parts.push('<div class="qz-embed" hidden></div>');
+          parts.push('<button class="qz-embed-btn" type="button" data-embed-url="' + esc(url) + '" data-embed-start="' + esc(String(Number(ev.start_s) || 0)) + '">&#9654; Listen here from ' + esc(fmtTime(ev.start_s)) + '</button>');
+        }
         if (ev.end_s != null && Number(ev.end_s) > Number(ev.start_s)) {
           parts.push('<div class="qz-ev-meta" style="margin-top:8px;">Passage quoted: ' + esc(fmtTime(ev.start_s)) + ' - ' + esc(fmtTime(ev.end_s)) + '</div>');
         }
