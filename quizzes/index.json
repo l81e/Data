@@ -1,6 +1,6 @@
 {
   "schema": "mb-quiz-index/1",
-  "generated_at": "2026-12-17T01:27:38.576Z",
+  "generated_at": "2026-12-17T01:42:02.351Z",
   "quiz_count": 12,
   "question_count": 158,
   "quizzes": [
@@ -156,5 +156,5 @@
       "file": "neuro-l13-headache.json"
     }
   ],
-  "batch_note": "Three batches: twelve lectures, with past-paper items beside the lecture ones where the paper covers the same teaching. The rest of the lectures are still being prepared."
+  "batch_note": "Three batches: twelve lectures, every question with five options, past-paper items beside the lecture ones where the paper covers the same teaching."
 }
