@@ -830,8 +830,9 @@
       if (meta.length) parts.push('<div class="qz-ev-meta">' + meta.join(' &middot; ') + '</div>');
     } else if (kind === 'slide') {
       var lecNo = ev.lecture_no != null ? ev.lecture_no : lecture.lecture_no;
+      var slideNo = ev.slide != null ? ev.slide : ev.page;
       var cap = (lecNo != null ? 'Lecture ' + esc(String(lecNo)) : 'Lecture') +
-        (ev.slide != null ? ' \u00b7 Slide ' + esc(String(ev.slide)) : '');
+        (slideNo != null ? ' \u00b7 Slide ' + esc(String(slideNo)) : '');
       if (isHttp(ev.image) || /^slides\//.test(String(ev.image || ''))) {
         parts.push('<figure class="qz-slide">' +
           '<button type="button" class="qz-slide-open" data-slide-src="' + esc(ev.image) + '" data-slide-cap="' + cap + '" aria-label="Open the slide larger">' +

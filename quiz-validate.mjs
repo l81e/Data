@@ -203,12 +203,15 @@ export function validateQuiz(quiz, file) {
       if (ev.slide != null && (!Number.isInteger(ev.slide) || ev.slide < 1)) E(`${tag}: evidence.slide must be a positive integer`);
 
       if (kind === 'slide') {
-        if (!ev.image || typeof ev.image !== 'string') E(`${tag}: slide evidence needs evidence.image`);
-        else {
+        const pageNo = ev.slide != null ? ev.slide : ev.page;
+        if (!ev.image || typeof ev.image !== 'string') {
+          if (!ev.note) E(`${tag}: slide evidence needs evidence.image, or a note naming the deck and page`);
+          else W(`${tag}: slide evidence has no image (caption and note only)`);
+        } else {
           if (!/^slides\/[a-z0-9][a-z0-9._-]*\.(webp|png|jpg)$/i.test(ev.image)) E(`${tag}: evidence.image must be a slides/ path ending .webp, .png or .jpg`);
           if (String(ev.image).startsWith('/')) E(`${tag}: evidence.image must be relative to the site root`);
         }
-        if (!Number.isInteger(ev.slide) || ev.slide < 1) E(`${tag}: slide evidence needs evidence.slide (the slide number)`);
+        if (!Number.isInteger(pageNo) || pageNo < 1) E(`${tag}: slide evidence needs a slide or page number`);
         const lecNo = ev.lecture_no != null ? ev.lecture_no : (quiz.lecture && quiz.lecture.lecture_no);
         if (lecNo == null) E(`${tag}: slide evidence needs a lecture number (evidence.lecture_no or lecture.lecture_no)`);
         if (ev.url || ev.start_s != null) E(`${tag}: a question has either a recording cue or a slide, not both`);
