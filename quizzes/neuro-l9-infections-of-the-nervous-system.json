@@ -352,6 +352,84 @@
         "prophylaxis"
       ],
       "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l9-infections-of-the-nervous-system-pp-s-244",
+      "origin": "past-exam",
+      "stem": "A patient presented with severe headache, chills, myalgia, and stiff neck, physical findings reveal positive Kernig's and Brudzinski's signs, fever, photophobia, petechial rash, and mental status changes. What is the most likely diagnosis",
+      "options": [
+        "Temporal arteritis",
+        "Meningitis",
+        "Cervical spine disorder",
+        "Trigeminal neuralgia",
+        "Optic neuritis"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Lecture: L9 - Infections of the Nervous System, slide 6.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/0RFaqT0kLd98adjZTBs7v0?t=491",
+        "start_s": 491,
+        "end_s": 501,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 39, printed number 2",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l9-infections-of-the-nervous-system-pp-s-245",
+      "origin": "past-exam",
+      "stem": "Which of the following is characteristic for meningitis:",
+      "options": [
+        "Headache, vomiting and papilledema",
+        "Neck stiffness, photophobia, nausea, vomiting, kernig's sign",
+        "nausea, vomiting, phonophobia, photophobia and unilateral pulsatile headache",
+        "Transient focal weakness or loss of consciousness typically less than 10 minutes",
+        "Focal unaware seizure progressing to focal to bilateral motor tonic-clonic seizure"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Lecture: L9 - Infections of the Nervous System, slide 6.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/0RFaqT0kLd98adjZTBs7v0?t=491",
+        "start_s": 491,
+        "end_s": 501,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 39, printed number 3",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l9-infections-of-the-nervous-system-pp-s-40",
+      "origin": "past-exam",
+      "stem": "The most common manifestation of CNS tuberculosis is:",
+      "options": [
+        "Encephalitis",
+        "Meningitis",
+        "Myelitis",
+        "Peripheral neuropathy",
+        "Brain abscess"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Lecture: L9 - Infections of the Nervous System, slide 15.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/0RFaqT0kLd98adjZTBs7v0?t=1322",
+        "start_s": 1322,
+        "end_s": 1332,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "F2, page 7, printed number 118",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
     }
   ]
 }
