@@ -1,0 +1,744 @@
+{
+ "schema": "mb-quiz/1",
+ "quiz_id": "endo-l5-thyrotoxicosis-graves",
+ "status": "staged",
+ "subject": "Endocrinology",
+ "lecture": {
+  "lecture_no": 5,
+  "title": "L5 - Thyrotoxicosis and Graves' Disease",
+  "recording": null,
+  "transcript": null
+ },
+ "source_note": "MIXED QUIZ: TEN BANK ITEMS KEPT AS PRINTED PLUS SEVENTEEN DECK ITEMS. Nothing here is cited to audio. The lecture half is written from the lecturer's thyrotoxicosis and Graves deck and carries its slide page; the bank half is taken from the MedBank thyrotoxicosis and Graves question sheet published on the lecture page, with each item's printed stem, printed options and printed key kept exactly as they appear there. Together they cover the terminology, the aetiology from Graves through hashitoxicosis, the iodine and hCG-mediated causes and ectopic tissue, the presentation by system including the apathetic elderly picture, the diagnosis with uptake scanning and antibodies, beta blockade, thionamides and their complications, radioiodine and its contraindications, surgery, the mechanism and clinical manifestations of Graves' disease including pretibial myxoedema, ophthalmopathy and acropachy, subclinical thyrotoxicosis, thyroid storm and its scoring and treatment, and thyroid eye disease from risk factors to treatment.",
+ "questions": [
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q01",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18), printed question 1",
+   "stem": "A 34-year-old woman presents with persistent vomiting, heat intolerance, and palpitations during early pregnancy. Serum TSH is suppressed and free T4 is elevated, and her symptoms are attributed to human chorionic gonadotropin (hCG)- mediated hyperthyroidism. Which of the following conditions shares this same underlying hormone-mediated mechanism?",
+   "options": [
+    "Struma ovarii",
+    "Hydatidiform mole",
+    "Hashitoxicosis",
+    "De Quervain's thyroiditis",
+    "Toxic adenoma"
+   ],
+   "answer": 1,
+   "explanation": "Printed key on the MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18) sheet. The teaching it tests is on slide 6 of the lecturer's deck. The deck's hCG-mediated group is hyperemesis gravidarum, gestational thyrotoxicosis, hydatidiform mole, choriocarcinoma and testicular germ cell tumours (deck page 6).",
+   "evidence": {
+    "kind": "slide",
+    "page": 6,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p6.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 6)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 6
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q02",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18), printed question 2",
+   "stem": "Which of the following best distinguishes thyrotoxicosis from hyperthyroidism in clinical terminology?",
+   "options": [
+    "Thyrotoxicosis indicates excess thyroid hormones from any source, whereas hyperthyroidism denotes overproduction by the thyroid gland.",
+    "Thyrotoxicosis refers strictly to autoimmune thyroid overactivity, whereas hyperthyroidism includes ectopic hormone sources.",
+    "Thyrotoxicosis requires elevated free T4 and T3 with low TSH, whereas hyperthyroidism describes elevated TSH with high free T4.",
+    "Thyrotoxicosis implies permanent hormone excess, whereas hyperthyroidism is always transient and followed by hypothyroidism.",
+    "Thyrotoxicosis describes peripheral tissue responsiveness to thyroid hormone, whereas hyperthyroidism refers to pituitary stimulation."
+   ],
+   "answer": 0,
+   "explanation": "Printed key on the MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18) sheet. The teaching it tests is on slide 3 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 3,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p3.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 3)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 3
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q03",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18), printed question 3",
+   "stem": "An 81-year-old man is evaluated for progressive weakness, asthenia, anorexia, and constipation over several months, with newly detected atrial fibrillation and a normal heart rate. Which of the following clinical patterns best accounts for this presentation?",
+   "options": [
+    "Thyroid storm precipitated by underlying conduction disease",
+    "Apathetic presentation of thyrotoxicosis in an older adult",
+    "Subacute granulomatous thyroiditis with systemic decompensation",
+    "Factitious thyrotoxicosis with masked sympathetic signs",
+    "TSH-mediated thyrotoxicosis with autonomic failure"
+   ],
+   "answer": 1,
+   "explanation": "Printed key on the MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18) sheet. The teaching it tests is on slide 18 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 18,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p18.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 18)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 18
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q04",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18), printed question 5",
+   "stem": "A patient with signs and symptoms of hyperthyroidism has a low serum TSH level and elevated free T4. Radioactive iodine uptake and thyroid scan demonstrate low uptake. Which of the following etiologies aligns with this diagnostic result?",
+   "options": [
+    "Graves' disease",
+    "Toxic multinodular goiter",
+    "Solitary toxic adenoma",
+    "Subacute thyroiditis",
+    "TSH-secreting pituitary adenoma"
+   ],
+   "answer": 3,
+   "explanation": "Printed key on the MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18) sheet. The teaching it tests is on slide 29 of the lecturer's deck. The deck gives diffuse increased uptake for Graves' disease and points to thyroiditis as the transient, low-uptake cause (deck pages 6 and 29).",
+   "evidence": {
+    "kind": "slide",
+    "page": 29,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p29.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 29)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 29
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q05",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18), printed question 6",
+   "stem": "Which adverse effect profile is associated with thionamide antithyroid therapy?",
+   "options": [
+    "Agranulocytosis, hepatotoxicity, and pancreatitis",
+    "Hypoparathyroidism, hypocalcemia, and recurrent laryngeal nerve injury",
+    "Exacerbation of moderate-to-severe thyroid eye disease and lactation contraindication",
+    "Sudden cardiovascular collapse and hyperpyrexia above 41°C",
+    "Pretibial myxedema, clubbing, and osteolytic bone lesions"
+   ],
+   "answer": 0,
+   "explanation": "Printed key on the MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18) sheet. The teaching it tests is on slide 21 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 21,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p21.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 21)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 21
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q06",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18), printed question 7",
+   "stem": "A 42-year-old woman with Graves' disease presents with a diffuse, firm goiter, gritty eye discomfort, and proptosis measuring 4 mm above normal with inconstant diplopia. She smokes one pack of cigarettes daily. Which of the following treatment decisions is most appropriate for her hyperthyroidism and eye disease?",
+   "options": [
+    "Avoid radioiodine therapy and counsel smoking cessation",
+    "Administer radioiodine therapy immediately as preferred definitive treatment",
+    "Perform orbital decompression surgery during active eye inflammation",
+    "Withhold beta blockers until radioactive iodine uptake is completed",
+    "Treat solely with systemic glucocorticoids without addressing thyroid hormone levels"
+   ],
+   "answer": 0,
+   "explanation": "Printed key on the MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18) sheet. The teaching it tests is on slide 42 of the lecturer's deck. The deck's eye disease pages say radioiodine increases thyroid eye disease, that smoking is a risk factor, and that active disease is treated with steroid while surgery is for severe inactive disease (deck pages 37 and 42).",
+   "evidence": {
+    "kind": "slide",
+    "page": 42,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p42.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 42)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 42
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q07",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18), printed question 8",
+   "stem": "Which triad defines thyroid acropachy in a patient with Graves' disease?",
+   "options": [
+    "Lid lag, staring look, and fine hand tremor",
+    "Pretibial myxedema, diffuse goiter, and atrial fibrillation",
+    "Clubbing, ophthalmopathy, and pretibial myxedema",
+    "Proptosis, periorbital edema, and corneal ulceration",
+    "Agranulocytosis, hepatotoxicity, and pancreatitis"
+   ],
+   "answer": 2,
+   "explanation": "Printed key on the MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18) sheet. The teaching it tests is on slide 25 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 25,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p25.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 25)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 25
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q08",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18), printed question 10",
+   "stem": "A 29-year-old man with longstanding untreated Graves' disease is admitted after an acute infection with a temperature of 104.2°F (40.1°C), heart rate of 144 beats/min, atrial fibrillation, bibasilar rales, and delirium. Based on the Burch-Wartofsky Point Scale, how is this clinical presentation classified?",
+   "options": [
+    "Thyroid storm unlikely",
+    "Impending thyroid storm",
+    "Thyroid storm",
+    "Subclinical thyrotoxicosis",
+    "Mild Graves' orbitopathy"
+   ],
+   "answer": 2,
+   "explanation": "Printed key on the MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18) sheet. The teaching it tests is on slide 34 of the lecturer's deck.",
+   "evidence": {
+    "kind": "slide",
+    "page": 34,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p34.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 34)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 34
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q09",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18), printed question 11",
+   "stem": "In the acute management of thyroid storm, why is potassium iodide administered 1 hour after an antithyroid drug rather than simultaneously or before it?",
+   "options": [
+    "To prevent cholestyramine from binding the antithyroid drug in the gastrointestinal tract",
+    "To avoid providing excess substrate for thyroid hormone synthesis before synthesis is blocked",
+    "To reduce the risk of propranolol-induced bronchospasm and hypotension",
+    "To allow hydrocortisone to reverse hepatic failure first",
+    "To enhance peripheral conversion of T4 to T3 prior to beta blockade"
+   ],
+   "answer": 1,
+   "explanation": "Printed key on the MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18) sheet. The teaching it tests is on slide 34 of the lecturer's deck. The sequencing itself is the sheet's own; the deck's storm pages cover the diagnosis and scoring rather than the iodide order (deck page 34).",
+   "evidence": {
+    "kind": "slide",
+    "page": 34,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p34.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 34)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 34
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q10",
+   "origin": "bank",
+   "attribution": "MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18), printed question 12",
+   "stem": "When is therapeutic plasmapheresis indicated in the management of thyroid storm?",
+   "options": [
+    "As initial monotherapy prior to starting beta blockers or antithyroid drugs",
+    "For all patients with a Burch-Wartofsky score between 25 and 44",
+    "To replace definitive surgery in patients with a 90 g obstructive goiter",
+    "Whenever a patient has mild agitation and a heart rate of 112 beats/min",
+    "When severe symptoms fail to improve with first-line therapies within 24–48 hours"
+   ],
+   "answer": 4,
+   "explanation": "Printed key on the MedBank Endocrinology L5 - Thyrotoxicosis and Graves MCQs (18) sheet. The teaching it tests is on slide 34 of the lecturer's deck. Plasmapheresis is the sheet's own; the deck's storm pages cover the diagnosis and scoring (deck page 34).",
+   "evidence": {
+    "kind": "slide",
+    "page": 34,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p34.webp",
+    "note": "Bank item kept as printed; the teaching it tests is on this slide (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 34)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 34
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q11",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which does the deck call the most common cause of hyperthyroidism?",
+   "options": [
+    "Toxic multinodular goitre",
+    "Subacute thyroiditis",
+    "Graves' disease",
+    "Iodine-induced hyperthyroidism",
+    "Factitious ingestion of thyroxine"
+   ],
+   "answer": 2,
+   "explanation": "The deck's aetiology list is long, and Graves sits at the top of it.",
+   "evidence": {
+    "kind": "slide",
+    "page": 4,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p4.webp",
+    "note": "Graves' disease is an autoimmune disease and the most common cause of hyperthyroidism; hashitoxicosis is an autoimmune disease that presents initially with hyperthyroidism before hypothyroidism develops (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 4)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "easy",
+   "slide_page": 4
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q12",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "What does the deck say happens in hashitoxicosis?",
+   "options": [
+    "Hyperthyroidism at first, followed by hypothyroidism as lymphocytes infiltrate the gland",
+    "Hypothyroidism at first, followed by permanent hyperthyroidism",
+    "Hyperthyroidism that resolves without ever changing to hypothyroidism at any later stage",
+    "A single episode of painful thyroiditis with no change in function",
+    "Hyperthyroidism only in the postpartum period, resolving within weeks"
+   ],
+   "answer": 0,
+   "explanation": "The name carries the story: the hashimoto phase follows the toxic phase in the same gland.",
+   "evidence": {
+    "kind": "slide",
+    "page": 4,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p4.webp",
+    "note": "Hashitoxicosis is an autoimmune disease presenting initially with hyperthyroidism, followed by the development of hypothyroidism due to infiltration of the gland with lymphocytes (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 4)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 4
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q13",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which cause of thyrotoxicosis does the deck call ectopic, with functioning thyroid tissue in an ovarian neoplasm?",
+   "options": [
+    "Hydatidiform mole",
+    "Choriocarcinoma",
+    "Testicular germ cell tumour",
+    "Factitious thyroxine ingestion",
+    "Struma ovarii"
+   ],
+   "answer": 4,
+   "explanation": "The other three options are the HCG-mediated causes, which act through the receptor rather than by making hormone themselves.",
+   "evidence": {
+    "kind": "slide",
+    "page": 7,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p7.webp",
+    "note": "Ectopic thyrotoxicosis: struma ovarii, in which functioning thyroid tissue is present in an ovarian neoplasm; TSH-mediated hyperthyroidism is a rare separate form (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 7)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 7
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q14",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which drug does the deck name as an example of iodine-induced hyperthyroidism?",
+   "options": [
+    "Carbimazole",
+    "Amiodarone",
+    "Propylthiouracil",
+    "Levothyroxine",
+    "Propranolol"
+   ],
+   "answer": 1,
+   "explanation": "Two of the other options are treatments for hyperthyroidism, which is the trap; the iodine load is what the deck is pointing at.",
+   "evidence": {
+    "kind": "slide",
+    "page": 5,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p5.webp",
+    "note": "Iodine-induced hyperthyroidism develops after an iodine load, for example after contrast agents or iodine-rich drugs such as amiodarone (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 5)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 5
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q15",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "In which cause of thyrotoxicosis does the deck describe the thyroid as painful and tender?",
+   "options": [
+    "Graves' disease",
+    "Toxic multinodular goitre with autonomous functioning nodules",
+    "Toxic adenoma",
+    "Subacute granulomatous thyroiditis",
+    "Hashitoxicosis"
+   ],
+   "answer": 3,
+   "explanation": "Pain in the neck is the bedside clue that separates thyroiditis from the autoimmune and nodular causes.",
+   "evidence": {
+    "kind": "slide",
+    "page": 17,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p17.webp",
+    "note": "The thyroid is enlarged as a goitre in Graves' disease, toxic multinodular goitre and toxic adenoma, and it is painful and tender in subacute granulomatous thyroiditis (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 17)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 17
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q16",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "What does the deck call the nail change of thyrotoxicosis?",
+   "options": [
+    "Onycholysis, or Plummer's nails",
+    "Koilonychia, or spoon nails",
+    "Leukonychia, or white nails",
+    "Clubbing of the nail bed",
+    "Beau's lines running across the nail plate after illness"
+   ],
+   "answer": 0,
+   "explanation": "Plummer's name is used for this nail sign and also for the toxic nodular goitre, which is a separate association to keep apart.",
+   "evidence": {
+    "kind": "slide",
+    "page": 8,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p8.webp",
+    "note": "Skin signs of thyrotoxicosis in the deck: warm smooth skin with excessive sweating, onycholysis, which is loosening of the nails from the nail bed and is called Plummer's nails, pruritus and hives, and thinning of the hair (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 8)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 8
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q17",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which cardiac complication does the deck link to systemic embolization in thyrotoxicosis?",
+   "options": [
+    "Ventricular tachycardia",
+    "Complete heart block",
+    "Aortic stenosis",
+    "Atrial fibrillation",
+    "Pericardial effusion"
+   ],
+   "answer": 3,
+   "explanation": "The emboli come from the fibrillating atrium, which is why anticoagulation is the question that follows.",
+   "evidence": {
+    "kind": "slide",
+    "page": 11,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p11.webp",
+    "note": "Cardiovascular signs of thyrotoxicosis in the deck: tachycardia and palpitation, a widened pulse pressure with systolic hypertension, high output congestive heart failure, atrial fibrillation with its sequelae of systemic embolization, and other abnormalities including mitral valve prolapse (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 11)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "easy",
+   "slide_page": 11
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q18",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which lipid change does the deck give in thyrotoxicosis?",
+   "options": [
+    "High serum total and HDL cholesterol",
+    "High LDL with normal triglycerides",
+    "Low serum total and HDL cholesterol",
+    "Low triglycerides with high HDL",
+    "No change in any lipid fraction"
+   ],
+   "answer": 2,
+   "explanation": "Both the total and the HDL fraction fall, so this is not the familiar atherogenic pattern.",
+   "evidence": {
+    "kind": "slide",
+    "page": 12,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p12.webp",
+    "note": "Metabolic features of thyrotoxicosis in the deck: heat intolerance, osteoporosis and hypercalcaemia, weight loss in spite of a good appetite, low serum total and HDL cholesterol, and hyperglycaemia with impaired glucose tolerance (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 12)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 12
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q19",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which genital finding does the deck list in men with thyrotoxicosis?",
+   "options": [
+    "Testicular atrophy with azoospermia",
+    "Priapism",
+    "Hydrocele",
+    "Prostatic enlargement with acute urinary retention requiring catheterisation",
+    "Gynaecomastia, reduced libido and erectile dysfunction"
+   ],
+   "answer": 4,
+   "explanation": "Gynaecomastia in a thyrotoxic man comes from the oestrogen effect of the excess hormone at the periphery.",
+   "evidence": {
+    "kind": "slide",
+    "page": 15,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p15.webp",
+    "note": "Genitourinary features of thyrotoxicosis in the deck: urinary frequency and nocturia, oligomenorrhoea and anovulatory infertility in women with amenorrhoea in severe disease, and in men gynaecomastia, reduced libido and erectile dysfunction (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 15)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 15
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q20",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "When does the deck say beta-blockers can be started in thyrotoxicosis?",
+   "options": [
+    "Only after radioiodine has been given",
+    "Before a definitive diagnosis of the cause has been obtained",
+    "Only after the free T4 and free T3 have both returned to normal on a thionamide",
+    "Only in thyroid storm",
+    "Only in patients who cannot take thionamides"
+   ],
+   "answer": 1,
+   "explanation": "The symptoms are what is being treated, and they do not wait for the antibody result.",
+   "evidence": {
+    "kind": "slide",
+    "page": 20,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p20.webp",
+    "note": "Symptomatic treatment with beta-blockers covers palpitations, tremor, anxiety and heat intolerance, and can be started even before a definitive diagnosis as to the aetiology of the thyrotoxicosis; examples are propranolol, atenolol and metoprolol (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 20)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 20
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q21",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which two contraindications to radioiodine does the deck give?",
+   "options": [
+    "Pregnancy or lactation, and moderate to severe thyroid eye disease",
+    "Age over sixty, and a goitre larger than eighty grams with compressive symptoms",
+    "Atrial fibrillation, and a low serum TSH",
+    "Previous thionamide use, and mild eye disease",
+    "Hypercalcaemia, and osteoporosis"
+   ],
+   "answer": 0,
+   "explanation": "The eye disease is the contraindication that surprises students, and the deck returns to it when it discusses how radioiodine worsens orbitopathy.",
+   "evidence": {
+    "kind": "slide",
+    "page": 22,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p22.webp",
+    "note": "Radioiodine is indicated in Graves' disease, toxic adenoma and toxic multinodular goitre, and is contraindicated in pregnant or lactating women and in patients with moderate to severe thyroid eye disease (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 22)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 22
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q22",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which of these does the deck list as an indication for thyroid surgery in thyrotoxicosis?",
+   "options": [
+    "A goitre of any size in a patient over fifty",
+    "Mild thyroid eye disease that is inactive",
+    "A preference for surgery over any drug treatment",
+    "A single suppressed TSH with normal free hormones, with no goitre and no eye disease present at any stage",
+    "A goitre of eighty grams or more, or one causing upper airway obstruction or severe dysphagia"
+   ],
+   "answer": 4,
+   "explanation": "The deck's threshold is weight and compression, not appearance.",
+   "evidence": {
+    "kind": "slide",
+    "page": 23,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p23.webp",
+    "note": "Indications for surgery in thyrotoxicosis: very large goitres of 80 g or more, a goitre causing upper airway obstruction or severe dysphagia, coexisting thyroid malignancy or coexisting non-functioning suspicious nodules, and coexisting hyperparathyroidism (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 23)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 23
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q23",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "What is the mechanism of Graves' disease, as the deck gives it?",
+   "options": [
+    "Antibodies destroy the thyroid gland, releasing stored hormone in a single burst at the outset of the illness",
+    "Autoantibodies bind the thyrotropin receptor and stimulate growth and hormone overproduction",
+    "A somatic mutation makes a nodule secrete hormone independently of TSH",
+    "Excess iodine substrate drives hormone synthesis directly",
+    "Pituitary adenoma secretes excess TSH"
+   ],
+   "answer": 1,
+   "explanation": "The antibody mimics TSH, which is why the gland grows and the hormone rises together.",
+   "evidence": {
+    "kind": "slide",
+    "page": 24,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p24.webp",
+    "note": "Graves' disease is caused by autoantibodies that bind to the thyrotropin receptor, stimulating growth of the thyroid and overproduction of thyroid hormone, in addition to the general manifestations of thyrotoxicosis (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 24)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 24
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q24",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "How does the deck describe pretibial myxoedema?",
+   "options": [
+    "Flat brown macules over both shins",
+    "Pitting oedema of the ankles without skin change",
+    "Ulcerated plaques with purulent discharge",
+    "Raised, violaceous, orange-peel-textured plaques",
+    "Subcutaneous nodules along the tibial crest"
+   ],
+   "answer": 3,
+   "explanation": "The orange-peel texture and the violaceous colour are the two descriptors the deck gives.",
+   "evidence": {
+    "kind": "slide",
+    "page": 25,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p25.webp",
+    "note": "Graves' disease specifics in the deck: associated autoimmune diseases; skin changes of pretibial myxoedema, described as raised, violaceous, orange-peel-textured plaques, with clubbing and thyroid acropachy; and Graves' ophthalmopathy (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 25)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 25
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q25",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "How does the deck define subclinical thyrotoxicosis?",
+   "options": [
+    "Raised free T4 and T3 with a normal TSH",
+    "Normal free T4 and T3 with a raised TSH",
+    "Normal serum free T4 and T3 with a subnormal TSH",
+    "Raised free T4 alone with a normal free T3 and a normal TSH",
+    "Low free T4 and T3 with a low TSH"
+   ],
+   "answer": 2,
+   "explanation": "The biochemistry is the definition: the hormones are normal and only the TSH has moved.",
+   "evidence": {
+    "kind": "slide",
+    "page": 31,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p31.webp",
+    "note": "Subclinical thyrotoxicosis: normal serum free T4 and T3 with a subnormal TSH, associated with an increased risk of atrial fibrillation, coronary heart disease and heart failure, osteoporosis, and possible progression to overt hyperthyroidism (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 31)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 31
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q26",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which risk factors for thyroid eye disease does the deck give?",
+   "options": [
+    "Smoking, radioiodine therapy and a high TSH-receptor antibody titre",
+    "Female sex alone, with no other factor",
+    "Hypothyroidism and a low antibody titre, both of which protect the eye",
+    "Beta-blocker use and a large goitre",
+    "Thionamide use and iodine deficiency"
+   ],
+   "answer": 0,
+   "explanation": "Sex is a risk for having the disease, while the three listed here are the risks for it being worse.",
+   "evidence": {
+    "kind": "slide",
+    "page": 37,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p37.webp",
+    "note": "Risk factors for thyroid eye disease in the deck: it is common in females but severe in males, and smoking, radioiodine therapy and a high TSH-receptor antibody titre are the risks; treatment of the hyperthyroidism may be medical or surgical, radioiodine increases the eye disease, and smoking should stop (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 37)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 37
+  },
+  {
+   "id": "endo-l5-thyrotoxicosis-graves-q27",
+   "origin": "lecture",
+   "attribution": null,
+   "stem": "Which precipitants of thyroid storm does the deck give?",
+   "options": [
+    "Beta-blocker use, a low iodine intake and hypocalcaemia, none of which precipitates a storm",
+    "Pregnancy alone, with no other trigger",
+    "Thionamide overdose and hypocalcaemia",
+    "Cold exposure and fasting",
+    "Infection, surgery, trauma, an acute iodine load such as amiodarone, or parturition"
+   ],
+   "answer": 4,
+   "explanation": "Thyroid storm is a rare life-threatening condition with severe manifestations of thyrotoxicosis; the risk factor is longstanding untreated hyperthyroidism such as Graves' disease, toxic multinodular goitre or a solitary toxic adenoma, and the deck's precipitants are an acute event: thyroid or non-thyroidal surgery, trauma, infection, an acute iodine load including amiodarone, or parturition.",
+   "evidence": {
+    "kind": "slide",
+    "page": 32,
+    "image": "slides/endo-l5-thyrotoxicosis-graves-p32.webp",
+    "note": "Thyroid storm: definition, risk factors and the acute events that precipitate it (deck Endo_L5_Thyrotoxicosis_Graves.pdf, PDF page 32)"
+   },
+   "tags": [
+    "thyroid",
+    "thyrotoxicosis"
+   ],
+   "difficulty": "medium",
+   "slide_page": 32
+  }
+ ]
+}

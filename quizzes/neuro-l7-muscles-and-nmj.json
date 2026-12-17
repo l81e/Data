@@ -1,0 +1,504 @@
+{
+  "schema": "mb-quiz/1",
+  "quiz_id": "neuro-l7-muscles-and-nmj",
+  "status": "staged",
+  "subject": "Neurology",
+  "lecture": {
+    "lecture_no": 7,
+    "title": "L7 - Diseases of the Muscles and Neuromuscular Junction: lecturer's deck with past-paper questions",
+    "recording": null,
+    "transcript": null
+  },
+  "source_note": "DECK-BUILT QUIZ WITH PAST-PAPER QUESTIONS, NOT A RECORDING QUIZ. Nothing here is cited to audio. Twelve lecture items are written from the lecturer's muscles and neuromuscular junction deck and each carries its slide page, covering the definition and classification of myopathy, the EMG picture, Duchenne and Becker dystrophy, Emery-Dreifuss, facioscapulohumeral dystrophy, the diagnosis of myotonic dystrophy, the thymus and antibody figures in myasthenia gravis, its antibody testing order, and the difference between a myasthenic and a cholinergic crisis. Seven items are past-paper questions kept as printed with their paper, page and printed number.",
+  "questions": [
+    {
+      "id": "neuro-l7-muscles-and-nmj-q01",
+      "origin": "past-exam",
+      "attribution": "Paper F4, page 1, printed number 4",
+      "stem": "Sphincteric affection and sensory manifestation are against the diagnosis of:",
+      "options": [
+        "Myelopathy",
+        "Neuropathy",
+        "Radiculo-neuritis",
+        "Myopathy",
+        "Brain stem lesion"
+      ],
+      "answer": 3,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Muscles and Neuromuscular Junction deck, slide 6.",
+      "evidence": {
+        "kind": "slide",
+        "page": 6,
+        "image": "slides/neuro-l7-muscles-and-nmj-p6.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L7_Muscles_NMJ.pdf, PDF page 6)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-74",
+      "slide_page": 6
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q02",
+      "origin": "past-exam",
+      "attribution": "Dr Helmy bank, page 34, printed number 1",
+      "stem": "In myasthenia gravis, the defect is:",
+      "options": [
+        "Presynaptic in calcium channels",
+        "Presynaptic acetylcholine vesicles",
+        "Post synaptic with acetylcholine receptors antibodies",
+        "Post synaptic affecting potassium channels",
+        "In the microtubules"
+      ],
+      "answer": 2,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Muscles and Neuromuscular Junction deck, slide 31.",
+      "evidence": {
+        "kind": "slide",
+        "page": 31,
+        "image": "slides/neuro-l7-muscles-and-nmj-p31.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L7_Muscles_NMJ.pdf, PDF page 31)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-221",
+      "slide_page": 31
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q03",
+      "origin": "past-exam",
+      "attribution": "Dr Helmy bank, page 34, printed number 2",
+      "stem": "Difficulty in ascending upstairs & getting up from deep chair is an early presentation of:",
+      "options": [
+        "Polyneuropathy",
+        "Myopathy",
+        "Pyramidal dysfunction",
+        "Chorea",
+        "Dystonia"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Muscles and Neuromuscular Junction deck, slide 5.",
+      "evidence": {
+        "kind": "slide",
+        "page": 5,
+        "image": "slides/neuro-l7-muscles-and-nmj-p5.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L7_Muscles_NMJ.pdf, PDF page 5)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-222",
+      "slide_page": 5
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q04",
+      "origin": "past-exam",
+      "attribution": "Dr Helmy bank, page 34, printed number 5",
+      "stem": "Descending muscle weakness with diurnal variation is typical for:",
+      "options": [
+        "Guillain Barre syndrome",
+        "Chronic inflammatory demyelinating polyradiculoneuropathy",
+        "Myasthenia gravis",
+        "Transient ischemic attack",
+        "Generalized motor tonic clonic seizure"
+      ],
+      "answer": 2,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Muscles and Neuromuscular Junction deck, slide 33.",
+      "evidence": {
+        "kind": "slide",
+        "page": 33,
+        "image": "slides/neuro-l7-muscles-and-nmj-p33.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L7_Muscles_NMJ.pdf, PDF page 33)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-225",
+      "slide_page": 33
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q05",
+      "origin": "past-exam",
+      "attribution": "Dr Helmy bank, page 35, printed number 6",
+      "stem": "Which of the following is not characteristic for myasthenia gravis muscle weakness:",
+      "options": [
+        "Fatigable muscle weakness",
+        "Diurnal variation",
+        "Starts in the lower limb",
+        "Ocular muscle weakness",
+        "Spontaneous remission and relapse"
+      ],
+      "answer": 2,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Muscles and Neuromuscular Junction deck, slide 33.",
+      "evidence": {
+        "kind": "slide",
+        "page": 33,
+        "image": "slides/neuro-l7-muscles-and-nmj-p33.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L7_Muscles_NMJ.pdf, PDF page 33)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-226",
+      "slide_page": 33
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q06",
+      "origin": "past-exam",
+      "attribution": "Dr Helmy bank, page 35, printed number 7",
+      "stem": "The typical gait of patient with muscle disease is:",
+      "options": [
+        "High steppage gait",
+        "Waddling gait",
+        "Scissoring gait",
+        "Slow shuffling gait",
+        "Circumduction gait"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Muscles and Neuromuscular Junction deck, slide 5.",
+      "evidence": {
+        "kind": "slide",
+        "page": 5,
+        "image": "slides/neuro-l7-muscles-and-nmj-p5.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L7_Muscles_NMJ.pdf, PDF page 5)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-227",
+      "slide_page": 5
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q07",
+      "origin": "past-exam",
+      "attribution": "Dr Helmy bank, page 35, printed number 10",
+      "stem": "Difficulty to open your hand after making a fist is due to:",
+      "options": [
+        "Myotonia",
+        "Dystonia",
+        "Dystrophy",
+        "Dysdiadochokinesia",
+        "Akinesia"
+      ],
+      "answer": 0,
+      "explanation": "Printed key on the paper. Teaching is on the Diseases of the Muscles and Neuromuscular Junction deck, slide 18.",
+      "evidence": {
+        "kind": "slide",
+        "page": 18,
+        "image": "slides/neuro-l7-muscles-and-nmj-p18.webp",
+        "note": "Past-paper item; the teaching it tests is on this slide (deck L7_Muscles_NMJ.pdf, PDF page 18)."
+      },
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium",
+      "paper_id": "S-230",
+      "slide_page": 18
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q08",
+      "origin": "lecture",
+      "stem": "What does the deck call a myopathy?",
+      "options": [
+        "A systemic disorder selectively affecting the skeletal muscles",
+        "A disorder of the peripheral nerves, with sensory loss, wasting and areflexia",
+        "A disorder of the neuromuscular junction, with fatigable weakness and normal sensation",
+        "A disorder of the anterior horn cells, with fasciculation, cramp and wasting",
+        "A disorder of the corticospinal tracts, with spasticity and brisk reflexes throughout"
+      ],
+      "answer": 0,
+      "explanation": "The word selectively carries the definition: the muscle is the target, which is why sensation, sphincters and reflexes are spared.",
+      "evidence": {
+        "kind": "slide",
+        "page": 2,
+        "image": "slides/neuro-l7-muscles-and-nmj-p2.webp",
+        "note": "Myopathy: a systemic disorder selectively affecting the skeletal muscles (deck L7_Muscles_NMJ.pdf, PDF page 2)"
+      },
+      "tags": [
+        "muscle",
+        "neuromuscular junction"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q09",
+      "origin": "lecture",
+      "stem": "How does the deck classify the causes of myopathy?",
+      "options": [
+        "Infective, neoplastic and vascular, with no hereditary group at all",
+        "Hereditary, inflammatory or autoimmune, and endocrine",
+        "Traumatic, toxic and metabolic, with no inflammatory group at all",
+        "Demyelinating, axonal and mixed, which are the nerve patterns",
+        "Congenital, degenerative and iatrogenic, in that order of frequency"
+      ],
+      "answer": 1,
+      "explanation": "The deck's three groups map onto the three families of disease it then works through.",
+      "evidence": {
+        "kind": "slide",
+        "page": 3,
+        "image": "slides/neuro-l7-muscles-and-nmj-p3.webp",
+        "note": "Aetiological classification of myopathy: hereditary, as in the muscular dystrophies; inflammatory or autoimmune, as in polymyositis and dermatomyositis; and endocrine (deck L7_Muscles_NMJ.pdf, PDF page 3)"
+      },
+      "tags": [
+        "muscle",
+        "neuromuscular junction"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q10",
+      "origin": "lecture",
+      "stem": "Which investigation does the deck use to show myopathic change on EMG?",
+      "options": [
+        "Large amplitude, long duration potentials, with nerve conduction slowed throughout",
+        "Fibrillation potentials with a conduction block across the affected segment",
+        "Small amplitude, short duration potentials, with nerve conduction normal early",
+        "Normal potentials with a decrement on repetitive stimulation at three hertz",
+        "Absent sensory action potentials with motor conduction preserved"
+      ],
+      "answer": 2,
+      "explanation": "The myopathic motor unit is small and brief, which is the opposite of the large long potentials of a neuropathic process.",
+      "evidence": {
+        "kind": "slide",
+        "page": 7,
+        "image": "slides/neuro-l7-muscles-and-nmj-p7.webp",
+        "note": "Investigations of myopathy: plasma CK raised in muscular dystrophies, inflammatory myopathies and ischaemic necrosis; nerve conduction normal early; EMG showing myopathic change of small amplitude and short duration; genetic analysis, muscle biopsy, MRI and ultrasound (deck L7_Muscles_NMJ.pdf, PDF page 7)"
+      },
+      "tags": [
+        "muscle",
+        "neuromuscular junction"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q11",
+      "origin": "lecture",
+      "stem": "Which pattern does the deck give for Duchenne muscular dystrophy?",
+      "options": [
+        "Autosomal dominant, in boys and girls alike, starting in the face and scapula by the age of twenty",
+        "X-linked at Xq28, with early contractures and cardiac disease but walking preserved",
+        "Autosomal recessive, with onset in the teens and slow progression beyond thirty",
+        "X-linked recessive at Xp21, in boys from two to five, starting in the pelvic girdle",
+        "Mitochondrial, with ptosis and ophthalmoplegia from infancy and a raised lactate"
+      ],
+      "answer": 3,
+      "explanation": "The gene locus, the age, the girdle it starts in and the age of losing walking are the four the deck gives.",
+      "evidence": {
+        "kind": "slide",
+        "page": 10,
+        "image": "slides/neuro-l7-muscles-and-nmj-p10.webp",
+        "note": "Duchenne muscular dystrophy: X-linked recessive on Xp21, affecting boys from early childhood at two to five years, starting in the pelvic girdle then the shoulder, rapidly progressive with loss of walking by twelve (deck L7_Muscles_NMJ.pdf, PDF page 10)"
+      },
+      "tags": [
+        "muscle",
+        "neuromuscular junction"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q12",
+      "origin": "lecture",
+      "stem": "What does the deck give as the usual cause of death in Duchenne dystrophy?",
+      "options": [
+        "Renal failure from myoglobinuria in the second decade",
+        "Aspiration from bulbar palsy in the first year of life",
+        "Intracerebral haemorrhage from long-standing hypertension",
+        "Sepsis from recurrent chest infection alone, with no cardiac involvement at any stage",
+        "Respiratory problems, cardiomyopathy and arrhythmias, mostly by about twenty"
+      ],
+      "answer": 4,
+      "explanation": "The deck puts the respiratory and cardiac causes together, which is why both are monitored in these boys.",
+      "evidence": {
+        "kind": "slide",
+        "page": 11,
+        "image": "slides/neuro-l7-muscles-and-nmj-p11.webp",
+        "note": "Duchenne: pseudohypertrophy of the calves, deltoid and infraspinatus, with skeletal deformity, cramps, cardiomyopathy and contractures; death usually from respiratory problems, cardiomyopathy and arrhythmias, mostly around twenty years (deck L7_Muscles_NMJ.pdf, PDF page 11)"
+      },
+      "tags": [
+        "muscle",
+        "neuromuscular junction"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q13",
+      "origin": "lecture",
+      "stem": "How does the deck separate Becker from Duchenne dystrophy?",
+      "options": [
+        "Onset from five to twenty-five, a slower course, and walking still possible beyond sixteen",
+        "Earlier onset, a faster course, and walking lost before the patient has reached the age of ten years",
+        "The same course, distinguished only by the genetic locus involved",
+        "Facial and scapular onset, with cardiac involvement rare in both",
+        "Early contractures with cardiac disease, and walking preserved throughout"
+      ],
+      "answer": 0,
+      "explanation": "Becker is the milder allele of the same gene, and the deck separates it on age, speed, walking and the heart.",
+      "evidence": {
+        "kind": "slide",
+        "page": 12,
+        "image": "slides/neuro-l7-muscles-and-nmj-p12.webp",
+        "note": "Becker: the second most common form, onset from five to twenty-five years, mild and slowly progressive with walking beyond sixteen, pseudohypertrophy and cramps, no skeletal deformity or mental subnormality, and less cardiac affection (deck L7_Muscles_NMJ.pdf, PDF page 12)"
+      },
+      "tags": [
+        "muscle",
+        "neuromuscular junction"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q14",
+      "origin": "lecture",
+      "stem": "Which features does the deck give for Emery-Dreifuss dystrophy?",
+      "options": [
+        "Autosomal dominant with facial and scapular weakness, and the heart completely spared throughout life",
+        "X-linked at Xq28 with emerin, humero-peroneal weakness, early contractures and cardiac disease",
+        "X-linked at Xp21 with pelvic girdle onset and loss of walking by twelve",
+        "Autosomal recessive with cataracts and myotonia from birth",
+        "Mitochondrial with ptosis, ophthalmoplegia and lactic acidosis"
+      ],
+      "answer": 1,
+      "explanation": "The trio of humero-peroneal weakness, contractures and cardiac disease is what the deck uses to recognise it, and the contractures come early.",
+      "evidence": {
+        "kind": "slide",
+        "page": 15,
+        "image": "slides/neuro-l7-muscles-and-nmj-p15.webp",
+        "note": "Emery-Dreifuss dystrophy: X-linked at Xq28 with emerin, five to fifteen years, slowly progressive, humero-peroneal with early contractures, cardiac abnormalities, modestly raised CK, confirmed by genetic testing (deck L7_Muscles_NMJ.pdf, PDF page 15)"
+      },
+      "tags": [
+        "muscle",
+        "neuromuscular junction"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q15",
+      "origin": "lecture",
+      "stem": "Which pattern does the deck give for facioscapulohumeral dystrophy?",
+      "options": [
+        "X-linked recessive, in boys only, with pelvic girdle onset and cardiac disease at once",
+        "Autosomal recessive, with onset in infancy and cataracts",
+        "Autosomal dominant, with onset after fifty and the heart always involved",
+        "Autosomal dominant, both sexes, facial and scapular weakness by twenty to thirty",
+        "Maternal inheritance, with ptosis and external ophthalmoplegia from birth"
+      ],
+      "answer": 3,
+      "explanation": "The name is the distribution, and the deck adds the inheritance and the sparing of the heart.",
+      "evidence": {
+        "kind": "slide",
+        "page": 17,
+        "image": "slides/neuro-l7-muscles-and-nmj-p17.webp",
+        "note": "Facioscapulohumeral dystrophy: autosomal dominant, both sexes affected, progressive weakness of facial, scapular and upper arm muscles by twenty to thirty years, cardiac involvement rare, modest CK rise, confirmed by genetic testing (deck L7_Muscles_NMJ.pdf, PDF page 17)"
+      },
+      "tags": [
+        "muscle",
+        "neuromuscular junction"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q16",
+      "origin": "lecture",
+      "stem": "What does the deck call the gold standard for diagnosing myotonic dystrophy?",
+      "options": [
+        "Muscle biopsy, looking at the fibre type and the inclusions",
+        "Serum creatinine kinase, repeated after exercise",
+        "Electromyography, showing myopathic motor units",
+        "Slit-lamp examination of the lens for cataracts",
+        "Genetic testing"
+      ],
+      "answer": 4,
+      "explanation": "The deck names genetic testing as the gold standard and keeps the others as support, including the slit lamp for the cataracts.",
+      "evidence": {
+        "kind": "slide",
+        "page": 20,
+        "image": "slides/neuro-l7-muscles-and-nmj-p20.webp",
+        "note": "Diagnosis of myotonic dystrophy: clinical, confirmed by genetic testing as the gold standard, with EMG, a raised CK in both types, muscle biopsy, slit-lamp examination for posterior subcapsular cataracts and an ECG for conduction defects (deck L7_Muscles_NMJ.pdf, PDF page 20)"
+      },
+      "tags": [
+        "muscle",
+        "neuromuscular junction"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q17",
+      "origin": "lecture",
+      "stem": "Which figures does the deck give for the thymus and the antibodies in myasthenia gravis?",
+      "options": [
+        "Eighty per cent have thymic disease, and eighty to ninety per cent receptor antibodies",
+        "Twenty per cent have thymic disease, and thirty per cent receptor antibodies",
+        "Fifty per cent have thymic disease, and fifty per cent MuSK antibodies",
+        "Eighty per cent have thymic disease, and ten per cent receptor antibodies",
+        "Ten per cent have thymic disease, and ninety per cent have antibodies to calcium channels"
+      ],
+      "answer": 0,
+      "explanation": "Both figures are in the eighties, which is why the chest imaging and the antibody test are the two investigations that matter.",
+      "evidence": {
+        "kind": "slide",
+        "page": 32,
+        "image": "slides/neuro-l7-muscles-and-nmj-p32.webp",
+        "note": "Myasthenia gravis: the thymus is believed to be the site of antibody production, with 80 per cent having thymic hyperplasia or tumour and 80 to 90 per cent having autoantibodies directed at the acetylcholine receptor (deck L7_Muscles_NMJ.pdf, PDF page 32)"
+      },
+      "tags": [
+        "muscle",
+        "neuromuscular junction"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q18",
+      "origin": "lecture",
+      "stem": "In which order does the deck test for antibodies in myasthenia gravis?",
+      "options": [
+        "The MuSK antibody first, then the receptor antibody if that is negative",
+        "Calcium channel antibodies first, then the receptor antibody if negative",
+        "Anti-Jo antibodies first, then the receptor antibody if negative",
+        "The receptor antibody first, then MuSK if that is negative",
+        "Both receptor and MuSK antibodies at the same time, always"
+      ],
+      "answer": 3,
+      "explanation": "The deck's order is the receptor antibody first and MuSK only when that comes back negative, which is the sequence that catches the seronegative group.",
+      "evidence": {
+        "kind": "slide",
+        "page": 39,
+        "image": "slides/neuro-l7-muscles-and-nmj-p39.webp",
+        "note": "Diagnosis of MG: history and examination, AChR antibody test with MuSK antibody if that is negative, bedside tensilon testing, muscle biopsy, repetitive nerve stimulation, single fibre EMG, and CT or MRI of the chest for thymoma (deck L7_Muscles_NMJ.pdf, PDF page 39)"
+      },
+      "tags": [
+        "muscle",
+        "neuromuscular junction"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l7-muscles-and-nmj-q19",
+      "origin": "lecture",
+      "stem": "How does the deck separate a myasthenic crisis from a cholinergic crisis?",
+      "options": [
+        "The myasthenic crisis comes from over-treatment, with hypersecretions, a low blood pressure and flaccid paralysis, and the cholinergic from under-treatment with weakness",
+        "Both present with the same signs, and only the drug level tells them apart",
+        "The cholinergic crisis comes from under-treatment, with weakness and a high blood pressure",
+        "The cholinergic crisis presents with weakness alone, and the myasthenic with hypersecretions",
+        "Myasthenic from under-treatment, with weakness and high blood pressure; cholinergic from over-treatment, with flaccid paralysis, low pressure and secretions"
+      ],
+      "answer": 4,
+      "explanation": "The blood pressure and the secretions are the bedside discriminators, and the treatment is opposite: give the drug in one, stop it and give atropine in the other.",
+      "evidence": {
+        "kind": "slide",
+        "page": 44,
+        "image": "slides/neuro-l7-muscles-and-nmj-p44.webp",
+        "note": "Myasthenic crisis, from under-medication: severe generalised weakness and respiratory failure with hypertension, a medical emergency needing ventilation, treated with anticholinesterase, plasma exchange or IVIG. Cholinergic crisis, from over-medication: muscles stop responding, giving flaccid paralysis, respiratory failure and low blood pressure with hypersecretions and hypermotility, treated by stopping the anticholinesterase and giving atropine, then plasma exchange or IVIG (deck L7_Muscles_NMJ.pdf, PDF page 44)"
+      },
+      "tags": [
+        "muscle",
+        "neuromuscular junction"
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}
