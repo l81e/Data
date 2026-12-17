@@ -19,7 +19,8 @@
         "Encephalitis affects the brain parenchyma, meningitis the meninges",
         "Encephalitis raises the CSF protein more than meningitis does",
         "Neck stiffness is what separates meningitis from encephalitis",
-        "Meningitis spares the brain and affects only the spinal cord"
+        "Meningitis spares the brain and affects only the spinal cord",
+        "Encephalitis is always bacterial and meningitis always viral"
       ],
       "answer": 0,
       "explanation": "The distinction the lecturer draws is anatomical: encephalitis is inflammation within the parenchyma, meningitis is inflammation of the meninges. Protein and cell counts differ in practice, but they are not what defines the two.",
@@ -44,7 +45,8 @@
         "It proves that the cause is tuberculosis and justifies starting anti-tuberculous therapy",
         "It is diagnostic of a functional disorder and needs no further investigation",
         "The infection has been excluded, so treatment can be stopped and the patient discharged",
-        "Encephalitis is a diagnosis of exclusion"
+        "Encephalitis is a diagnosis of exclusion",
+        "It means the CSF was taken after antibiotics, so the result can be disregarded"
       ],
       "answer": 3,
       "explanation": "Bacterial meningitis is evident on investigation, but encephalitis is not: the CSF, bloods and even the MRI can all be normal. That is why the lecturer calls it a diagnosis of exclusion.",
@@ -68,7 +70,8 @@
         "Wait for the CSF result before starting any treatment at all",
         "Start empirical antiviral treatment at once",
         "Repeat the MRI in 24 hours before deciding whether to treat",
-        "Treat only if the temperature is above 38.5 C and the patient is drowsy"
+        "Treat only if the temperature is above 38.5 C and the patient is drowsy",
+        "Start antibiotics alone and add an antiviral only if the CSF protein is raised"
       ],
       "answer": 1,
       "explanation": "For suspected viral encephalitis the lecturer starts empirical antiviral treatment as soon as it is suspected, without waiting for confirmation. This is encephalitis-specific: a picture suggesting bacterial meningitis is treated with empirical antibiotics, so the drug follows the syndrome, not a blanket 'CNS infection' rule.",
@@ -93,7 +96,8 @@
         "Normal white cell count with a high glucose and a normal protein",
         "Lymphocytosis with a normal protein and a normal glucose, as in viral illness",
         "High glucose with a normal protein and no cells at all",
-        "Neutrophilic pleocytosis, high protein, low glucose"
+        "Neutrophilic pleocytosis, high protein, low glucose",
+        "Lymphocytosis with a markedly raised protein and a low glucose, as in tuberculous meningitis"
       ],
       "answer": 3,
       "explanation": "Bacterial meningitis gives a markedly raised white count that is neutrophilic, with high protein and low sugar. The lecturer says this pattern is unmistakable and pushes straight to culture and empirical antibiotics.",
@@ -117,7 +121,8 @@
         "Discharge home on oral antibiotics once the first intravenous dose has been given",
         "Routine admission to the nearest ward with no special isolation precautions",
         "Home isolation of the patient alone, with the family continuing normal contact",
-        "Immediate isolation and transfer"
+        "Immediate isolation and transfer",
+        "Notify public health and keep the patient in a side room, with no transfer"
       ],
       "answer": 3,
       "explanation": "Meningitis cannot be managed on an ordinary ward: the lecturer says the patient is isolated and transferred at once because the risk of transmission is very high, unlike encephalitis which can be admitted normally.",
@@ -142,7 +147,8 @@
         "A ten-day course of oral amoxicillin for every household contact",
         "A five-day course of azithromycin for every adult contact",
         "Chemoprophylaxis with rifampicin",
-        "A full ten-day course of intravenous benzylpenicillin for the whole household"
+        "A full ten-day course of intravenous benzylpenicillin for the whole household",
+        "A single dose of intramuscular ceftriaxone for the patient only, with nothing for contacts"
       ],
       "answer": 2,
       "explanation": "Close contacts of meningococcal meningitis need chemoprophylaxis, and the lecturer names rifampicin; current guidance also accepts single-dose ciprofloxacin or ceftriaxone as alternatives, but a macrolide course and oral amoxicillin are not regimens for this. His mention of a sulfonamide is older wording, since sulfadiazine is no longer standard. Prophylaxis is pathogen- and exposure-specific, not routine for every cause of meningitis.",
@@ -166,7 +172,8 @@
         "To reduce meningeal inflammation and adhesions, and so limit hydrocephalus",
         "To treat the bacterial organism directly, so the antibiotic course can be shortened",
         "To prevent seizures in every patient regardless of the organism involved",
-        "To shorten the total antibiotic course and reduce the length of stay"
+        "To shorten the total antibiotic course and reduce the length of stay",
+        "To reduce the risk of a Jarisch-Herxheimer reaction during the first antibiotic dose"
       ],
       "answer": 0,
       "explanation": "His stated rationale is to damp meningeal inflammation and the adhesions that lead to obstructive hydrocephalus. Current guidance puts the dose at dexamethasone 10 mg four times daily for four days and the trial benefit at fewer neurological sequelae and less hearing loss, with lower mortality in pneumococcal disease.",
@@ -191,7 +198,8 @@
         "Wait for the culture result, then use one targeted antibiotic at the standard dose",
         "Start a single agent at a low dose and escalate it later according to the clinical response",
         "Start a penetrating combination at a good dose, before the CSF result",
-        "Give oral antibiotics until the lumbar puncture has been done and the CSF analysed"
+        "Give oral antibiotics until the lumbar puncture has been done and the CSF analysed",
+        "A single high-dose agent started once the Gram stain result is available"
       ],
       "answer": 2,
       "explanation": "Treatment starts early and empirically: a combination that penetrates the blood-brain barrier, at a proper dose, with no delay for investigations. Losing half an hour costs the patient a lot.",
@@ -215,7 +223,8 @@
         "The posterior column, causing sensory ataxia",
         "The corticospinal tract, causing spastic weakness and extensor plantar responses",
         "The spinothalamic tract, causing loss of pain and temperature sensation below the lesion",
-        "The anterior horn cells, causing flaccid paralysis with wasting in the legs"
+        "The anterior horn cells, causing flaccid paralysis with wasting in the legs",
+        "The dorsal root ganglion, causing a radicular band of numbness"
       ],
       "answer": 0,
       "explanation": "Tabes dorsalis hits the posterior columns, so deep sensation and proprioception go, giving sensory ataxia; the lecturer ties this to the gracile and cuneate pathways.",
@@ -239,7 +248,8 @@
         "Oral amoxicillin for two weeks with no parenteral therapy at all",
         "Rifampicin, isoniazid, ethambutol and streptomycin",
         "Intravenous aqueous crystalline penicillin G for 10-14 days, or ceftriaxone if penicillin-allergic",
-        "A single dose of intramuscular benzathine penicillin, then review in a year"
+        "A single dose of intramuscular benzathine penicillin, then review in a year",
+        "Intramuscular procaine penicillin daily for three days, then oral penicillin for a week"
       ],
       "answer": 2,
       "explanation": "Neurosyphilis is treated with intravenous aqueous crystalline penicillin G for 10-14 days, with ceftriaxone as the alternative in penicillin allergy. Steroids are not standard here; they are considered only for ocular or otosyphilis and are not of proven benefit, so the lecturer's mention of them is recorded as his wording, not the recommendation.",
@@ -263,7 +273,8 @@
         "Herpes simplex encephalitis affecting the temporal lobes",
         "Tuberculous meningitis",
         "Acute poliomyelitis with anterior horn cell involvement",
-        "Generalised tetanus with trismus and risus sardonicus"
+        "Generalised tetanus with trismus and risus sardonicus",
+        "Cryptococcal meningitis in an immunocompetent adult"
       ],
       "answer": 1,
       "explanation": "The lecturer describes TB as a chronic basal meningitis: it inflames the base of the skull and picks off the cranial nerves that run there, which is why a basal pattern with cranial nerve palsy points to TB rather than to a cortical process. Hydrocephalus is part of the same picture.",
@@ -288,7 +299,8 @@
         "Tuberculosis of the vertebral body, with paraparesis",
         "A viral inflammation confined to the grey matter of the spinal cord",
         "A tuberculous abscess inside a cerebral hemisphere, usually frontal",
-        "A syphilitic aneurysm of the ascending aorta with aortic regurgitation"
+        "A syphilitic aneurysm of the ascending aorta with aortic regurgitation",
+        "A tuberculous abscess in the epidural space with no bone involvement"
       ],
       "answer": 0,
       "explanation": "Pott's disease is tuberculosis of the vertebra itself, so the patient presents with a vertebral lesion and paraparesis rather than with meningitis.",
@@ -313,7 +325,8 @@
         "It replaces the need for CSF analysis in every patient with a suspected infection",
         "It can show temporal lobe changes, and is not only an epilepsy test",
         "It measures the intracranial pressure directly and replaces lumbar puncture",
-        "It confirms which bacterial organism is responsible for the infection"
+        "It confirms which bacterial organism is responsible for the infection",
+        "It measures cerebral blood flow and so grades the severity of the infection"
       ],
       "answer": 1,
       "explanation": "The lecturer stresses that the EEG is more than an epilepsy test: it shows abnormal activity by lobe, and in encephalitis it can demonstrate temporal lobe changes.",
@@ -337,7 +350,8 @@
         "Rabies vaccine plus rabies immunoglobulin",
         "Tetanus toxoid only, since rabies cannot be prevented after a bite",
         "Antibiotics alone, with a review appointment one week later",
-        "Nothing unless the animal is caught and confirmed to be rabid"
+        "Nothing unless the animal is caught and confirmed to be rabid",
+        "Immunoglobulin alone, with the vaccine deferred until day 28"
       ],
       "answer": 0,
       "explanation": "The lecturer's answer is vaccine plus immunoglobulin, not one or the other. For a category III bite, current guidance adds immediate thorough wound washing with soap and water for about 15 minutes before the vaccine and immunoglobulin are given.",
