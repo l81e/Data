@@ -217,6 +217,84 @@
         "classification"
       ],
       "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l11-dementia-pp-s-60",
+      "origin": "past-exam",
+      "stem": "Gradual progressive memory impairment is the hallmark for diagnosis of:",
+      "options": [
+        "Delirium",
+        "Dementia",
+        "Coma",
+        "Ataxia",
+        "Epilepsy"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Lecture: L11 - Dementia, slide 7.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=109",
+        "start_s": 109,
+        "end_s": 119,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "F3, page 6, printed number 111",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-pp-s-91",
+      "origin": "past-exam",
+      "stem": "Visual agnosia is:",
+      "options": [
+        "Difficulty in seeing far objects",
+        "Inability to see near objects",
+        "Inability to recognize objects despite normal retina & optic nerve",
+        "Bitemporal hemianopia",
+        "Resulting from optic radiation lesion"
+      ],
+      "answer": 2,
+      "explanation": "Printed key on the paper. Lecture: L11 - Dementia, slide 6.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=563",
+        "start_s": 563,
+        "end_s": 573,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 3, printed number 6",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l11-dementia-pp-s-268",
+      "origin": "past-exam",
+      "stem": "Non-treatable dementia is:",
+      "options": [
+        "NPH",
+        "Alcohol",
+        "Fronto-temporal dementia",
+        "Metabolic",
+        "Depression (pseudodementia)"
+      ],
+      "answer": 2,
+      "explanation": "Printed key on the paper. Lecture: L11 - Dementia, slide 12.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/2q7LMewQY6EsWPELIb4I2A?t=1481",
+        "start_s": 1481,
+        "end_s": 1491,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 45, printed number 14",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
     }
   ]
 }
