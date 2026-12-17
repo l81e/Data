@@ -1,211 +1,217 @@
 {
- "schema": "mb-quiz-student/1",
- "quiz_id": "neuro-l5-spinal-cord",
- "subject": "Neurology",
- "lecture": {
-  "lecture_no": 5,
-  "title": "Diseases of the Spinal Cord - student-channel recording, full-length coverage",
-  "recording": {
-   "provider": "youtube",
-   "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw"
-  }
- },
- "questions": [
-  {
-   "id": "neuro-l5-spinal-cord-q01",
-   "origin": "lecture",
-   "stem": "Which tract carries deep sensation and which carries pain and temperature in the cord?",
-   "options": [
-    "The dorsal columns carry pain and temperature, and the anterolateral tract carries deep sensation",
-    "The dorsal columns carry deep sensation, the anterolateral tract pain and temperature",
-    "Both are carried in the dorsal columns of the cord",
-    "Both are carried in the anterolateral tract of the cord"
-   ],
-   "answer": 1,
-   "explanation": "The dorsal columns (gracile and cuneate) carry deep sensation, and the anterolateral, spinothalamic tract carries pain and temperature. He builds the rest of the localisation on that split.",
-   "evidence": {
-    "kind": "recording",
-    "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw&t=663s",
-    "start_s": 663,
-    "end_s": 673,
-    "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
-   },
-   "tags": [
-    "tracts"
-   ],
-   "difficulty": "easy"
+  "schema": "mb-quiz-student/1",
+  "quiz_id": "neuro-l5-spinal-cord",
+  "subject": "Neurology",
+  "lecture": {
+    "lecture_no": 5,
+    "title": "Diseases of the Spinal Cord - student-channel recording, full-length coverage",
+    "recording": {
+      "provider": "youtube",
+      "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw"
+    }
   },
-  {
-   "id": "neuro-l5-spinal-cord-q02",
-   "origin": "lecture",
-   "stem": "Within the dorsal columns, which fibres lie most medially?",
-   "options": [
-    "Cervical",
-    "Thoracic segments",
-    "Lumbar segments",
-    "Sacral segments"
-   ],
-   "answer": 3,
-   "explanation": "Lamination runs sacral most medial and cervical most lateral: the fibres that enter lowest sit closest to the midline in the gracile fasciculus, and the cervical and upper thoracic fibres lie lateral in the cuneate fasciculus. He reads the order out at 10:37 and corrects himself at 10:45 to 10:54.",
-   "evidence": {
-    "kind": "recording",
-    "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw&t=637s",
-    "start_s": 637,
-    "end_s": 654,
-    "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
-   },
-   "tags": [
-    "anatomy"
-   ],
-   "difficulty": "medium"
-  },
-  {
-   "id": "neuro-l5-spinal-cord-q03",
-   "origin": "lecture",
-   "stem": "What happens to the bladder in an acute cord lesion?",
-   "options": [
-    "Retention, with sensation lost and the sphincter closed",
-    "Immediate incontinence with an empty bladder",
-    "Normal voiding with a reduced stream",
-    "Frequency of micturition without retention"
-   ],
-   "answer": 0,
-   "explanation": "In the acute lesion the patient does not feel the bladder filling and the sphincter stays shut, so urine is retained; there is no contraction and no automatic emptying either.",
-   "evidence": {
-    "kind": "recording",
-    "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw&t=2978s",
-    "start_s": 2978,
-    "end_s": 2988,
-    "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
-   },
-   "tags": [
-    "bladder"
-   ],
-   "difficulty": "medium"
-  },
-  {
-   "id": "neuro-l5-spinal-cord-q04",
-   "origin": "lecture",
-   "stem": "How does the lecturer confirm retention at the bedside?",
-   "options": [
-    "By asking the patient about the strength of the stream",
-    "By measuring the residual volume only after a week",
-    "By arranging an intravenous pyelogram of the urinary tract",
-    "Catheter drainage of a large volume, or ultrasound"
-   ],
-   "answer": 3,
-   "explanation": "A catheter that drains a large volume in one go, or ultrasound showing a full bladder, is the short proof of retention.",
-   "evidence": {
-    "kind": "recording",
-    "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw&t=2993s",
-    "start_s": 2993,
-    "end_s": 3003,
-    "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
-   },
-   "tags": [
-    "bladder"
-   ],
-   "difficulty": "medium"
-  },
-  {
-   "id": "neuro-l5-spinal-cord-q05",
-   "origin": "lecture",
-   "stem": "How does the bladder behave when a cord lesion develops gradually?",
-   "options": [
-    "It retains urine with no sensation at all",
-    "It empties normally until the late stage of the disease",
-    "Sphincter control is lost gradually, so incontinence develops",
-    "It becomes spastic and empties only by reflex contraction"
-   ],
-   "answer": 2,
-   "explanation": "With a gradual lesion the sphincter control is lost bit by bit rather than at once, so the patient drifts into incontinence instead of presenting with a silent full bladder.",
-   "evidence": {
-    "kind": "recording",
-    "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw&t=3012s",
-    "start_s": 3012,
-    "end_s": 3022,
-    "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
-   },
-   "tags": [
-    "bladder"
-   ],
-   "difficulty": "medium"
-  },
-  {
-   "id": "neuro-l5-spinal-cord-q06",
-   "origin": "lecture",
-   "stem": "Which feature does the lecturer attach to extramedullary lesions?",
-   "options": [
-    "Radicular pain at the level of the lesion",
-    "Sparing of the sacral segments until late in the course",
-    "Dissociated sensory loss in a cape distribution",
-    "Weakness that begins in the legs and ascends"
-   ],
-   "answer": 0,
-   "explanation": "Extramedullary lesions start outside the cord and irritate the roots, so radicular pain at the level is the opening feature he describes.",
-   "evidence": {
-    "kind": "recording",
-    "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw&t=3062s",
-    "start_s": 3062,
-    "end_s": 3072,
-    "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
-   },
-   "tags": [
-    "localisation"
-   ],
-   "difficulty": "hard"
-  },
-  {
-   "id": "neuro-l5-spinal-cord-pp-s-199",
-   "origin": "past-exam",
-   "stem": "What it the pattern of sensory loss in intramedullary lesion of spinal cord:",
-   "options": [
-    "Jacket sensory loss",
-    "Socks and glove hypoesthesia",
-    "Macula anesthetic patchy hypoesthesia",
-    "Radicular sensory loss",
-    "Crossed Hemihypoesthesia"
-   ],
-   "answer": 0,
-   "explanation": "Printed key on the paper. Lecture: L5 - Diseases of the Spinal Cord, slide 14.",
-   "evidence": {
-    "kind": "recording",
-    "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw&t=468s",
-    "start_s": 468,
-    "end_s": 478,
-    "note": "Past-paper item matched to the lecture recording at this second."
-   },
-   "attribution": "Dr Helmy bank, page 28, printed number 15",
-   "tags": [
-    "past paper"
-   ],
-   "difficulty": "medium"
-  },
-  {
-   "id": "neuro-l5-spinal-cord-pp-s-42",
-   "origin": "past-exam",
-   "stem": "A 34-years-old female presented with sudden onset of severe low back pain with bilateral radiating leg pain & numbness associated with urine incontinence. Which one of the following explains this presentation?",
-   "options": [
-    "Lumbar spondylosis",
-    "Lumbar disc prolapse",
-    "Nonspecific low back pain",
-    "Osteoporosis",
-    "Psychogenic back pain"
-   ],
-   "answer": 1,
-   "explanation": "Printed key on the paper. Lecture: L5 - Diseases of the Spinal Cord, slide 27.",
-   "evidence": {
-    "kind": "recording",
-    "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw&t=2157s",
-    "start_s": 2157,
-    "end_s": 2167,
-    "note": "Past-paper item matched to the lecture recording at this second."
-   },
-   "attribution": "F2, page 7, printed number 120",
-   "tags": [
-    "past paper"
-   ],
-   "difficulty": "medium"
-  }
- ]
+  "questions": [
+    {
+      "id": "neuro-l5-spinal-cord-q01",
+      "origin": "lecture",
+      "stem": "Which tract carries deep sensation and which carries pain and temperature in the cord?",
+      "options": [
+        "The dorsal columns carry pain and temperature, and the anterolateral tract carries deep sensation",
+        "The dorsal columns carry deep sensation, the anterolateral tract pain and temperature",
+        "Both are carried in the dorsal columns of the cord",
+        "Both are carried in the anterolateral tract of the cord",
+        "The dorsal columns carry deep sensation and the corticospinal tract carries pain"
+      ],
+      "answer": 1,
+      "explanation": "The dorsal columns (gracile and cuneate) carry deep sensation, and the anterolateral, spinothalamic tract carries pain and temperature. He builds the rest of the localisation on that split.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw&t=663s",
+        "start_s": 663,
+        "end_s": 673,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "tracts"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l5-spinal-cord-q02",
+      "origin": "lecture",
+      "stem": "Within the dorsal columns, which fibres lie most medially?",
+      "options": [
+        "Cervical",
+        "Thoracic segments",
+        "Lumbar segments",
+        "Sacral segments",
+        "The fibres are arranged at random, so no segment lies medially"
+      ],
+      "answer": 3,
+      "explanation": "In the dorsal columns the lamination runs sacral and lumbar most medial in the gracile fasciculus, cervical most lateral in the cuneate. The lecturer gives the order the other way round at first and corrects himself later in the recording.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw&t=645s",
+        "start_s": 645,
+        "end_s": 654,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "anatomy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l5-spinal-cord-q03",
+      "origin": "lecture",
+      "stem": "What happens to the bladder in an acute cord lesion?",
+      "options": [
+        "Retention, with sensation lost and the sphincter closed",
+        "Immediate incontinence with an empty bladder",
+        "Normal voiding with a reduced stream",
+        "Frequency of micturition without retention",
+        "Retention with sensation preserved and a relaxed sphincter"
+      ],
+      "answer": 0,
+      "explanation": "In the acute lesion the patient does not feel the bladder filling and the sphincter stays shut, so urine is retained; there is no contraction and no automatic emptying either.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw&t=2978s",
+        "start_s": 2978,
+        "end_s": 2988,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "bladder"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l5-spinal-cord-q04",
+      "origin": "lecture",
+      "stem": "How does the lecturer confirm retention at the bedside?",
+      "options": [
+        "By asking the patient about the strength of the stream",
+        "By measuring the residual volume only after a week",
+        "By arranging an intravenous pyelogram of the urinary tract",
+        "Catheter drainage of a large volume, or ultrasound",
+        "A bladder scan after voiding that shows a residual below 50 mL"
+      ],
+      "answer": 3,
+      "explanation": "A catheter that drains a large volume in one go, or ultrasound showing a full bladder, is the short proof of retention.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw&t=2993s",
+        "start_s": 2993,
+        "end_s": 3003,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "bladder"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l5-spinal-cord-q05",
+      "origin": "lecture",
+      "stem": "How does the bladder behave when a cord lesion develops gradually?",
+      "options": [
+        "It retains urine with no sensation at all",
+        "It empties normally until the late stage of the disease",
+        "Sphincter control is lost gradually, so incontinence develops",
+        "It becomes spastic and empties only by reflex contraction",
+        "It empties only when the patient strains, with a constant dribble"
+      ],
+      "answer": 2,
+      "explanation": "With a gradual lesion the sphincter control is lost bit by bit rather than at once, so the patient drifts into incontinence instead of presenting with a silent full bladder.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw&t=3012s",
+        "start_s": 3012,
+        "end_s": 3022,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "bladder"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l5-spinal-cord-q06",
+      "origin": "lecture",
+      "stem": "Which feature does the lecturer attach to extramedullary lesions?",
+      "options": [
+        "Radicular pain at the level of the lesion",
+        "Sparing of the sacral segments until late in the course",
+        "Dissociated sensory loss in a cape distribution",
+        "Weakness that begins in the legs and ascends",
+        "Early loss of vibration and position sense in the feet"
+      ],
+      "answer": 0,
+      "explanation": "Extramedullary lesions start outside the cord and irritate the roots, so radicular pain at the level is the opening feature he describes.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw&t=3062s",
+        "start_s": 3062,
+        "end_s": 3072,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "localisation"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "neuro-l5-spinal-cord-pp-s-199",
+      "origin": "past-exam",
+      "stem": "What it the pattern of sensory loss in intramedullary lesion of spinal cord:",
+      "options": [
+        "Jacket sensory loss",
+        "Socks and glove hypoesthesia",
+        "Macula anesthetic patchy hypoesthesia",
+        "Radicular sensory loss",
+        "Crossed Hemihypoesthesia"
+      ],
+      "answer": 0,
+      "explanation": "Printed key on the paper. Lecture: L5 - Diseases of the Spinal Cord, slide 14.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw&t=468s",
+        "start_s": 468,
+        "end_s": 478,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 28, printed number 15",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l5-spinal-cord-pp-s-42",
+      "origin": "past-exam",
+      "stem": "A 34-years-old female presented with sudden onset of severe low back pain with bilateral radiating leg pain & numbness associated with urine incontinence. Which one of the following explains this presentation?",
+      "options": [
+        "Lumbar spondylosis",
+        "Lumbar disc prolapse",
+        "Nonspecific low back pain",
+        "Osteoporosis",
+        "Psychogenic back pain"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Lecture: L5 - Diseases of the Spinal Cord, slide 27.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=61BGQGAS3Yw&t=2157s",
+        "start_s": 2157,
+        "end_s": 2167,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "F2, page 7, printed number 120",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    }
+  ]
 }

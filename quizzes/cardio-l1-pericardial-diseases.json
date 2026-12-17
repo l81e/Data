@@ -19,7 +19,8 @@
         "Worse with cough, deep inspiration and lying down, eased by sitting up or leaning forward",
         "Worse with exertion and relieved within minutes by rest",
         "Worse on swallowing and radiating to the interscapular region",
-        "Constant and unaffected by position, breathing or coughing"
+        "Constant and unaffected by position, breathing or coughing",
+        "Sharp pain that radiates down the left arm and is reproduced by pressing on the chest wall"
       ],
       "answer": 0,
       "explanation": "The lecturer makes this the key discriminator: inflammatory pericardial pain is tied to respiration and position (worse with cough, deep inspiration and lying flat, better on sitting or leaning forward), while ischaemic pain is tied to effort.",
@@ -43,7 +44,8 @@
         "Uraemia",
         "Post-myocardial-infarction pericarditis",
         "Viral infection",
-        "Neoplastic infiltration"
+        "Neoplastic infiltration",
+        "Bacterial infection, most often pneumococcal"
       ],
       "answer": 2,
       "explanation": "Infectious causes dominate, and among them viral infection is the single most common cause; post-MI, neoplastic, radiation and autoimmune causes are the non-infectious minority.",
@@ -67,7 +69,8 @@
         "Colchicine",
         "Ibuprofen or another non-aspirin NSAID",
         "Aspirin at anti-inflammatory dose",
-        "Bed rest with gradual mobilisation and a graded return to activity over two weeks"
+        "Bed rest with gradual mobilisation and a graded return to activity over two weeks",
+        "Anticoagulation with low molecular weight heparin until the effusion clears"
       ],
       "answer": 1,
       "explanation": "In post-MI pericarditis the lecturer avoids non-aspirin NSAIDs; the current rationale is that they impair scar formation and healing. Aspirin plus colchicine is the preferred anti-inflammatory route in this group.",
@@ -92,7 +95,8 @@
         "One week",
         "Two weeks",
         "One month",
-        "Two to three months"
+        "Two to three months",
+        "Until the CRP returns to normal, usually five to seven days"
       ],
       "answer": 3,
       "explanation": "Colchicine is given as an anti-inflammatory add-on for at least two months and up to three months, alongside treatment of the underlying cause.",
@@ -116,7 +120,8 @@
         "The pericarditis has resolved and the patient can go home",
         "The rub is simply intermittent and carries no meaning",
         "A pericardial effusion has started to form, separating the two layers",
-        "It indicates progression to constrictive pericarditis"
+        "It indicates progression to constrictive pericarditis",
+        "The rub has been replaced by a pericardial knock, which confirms tamponade"
       ],
       "answer": 2,
       "explanation": "The rub comes from the two inflamed layers rubbing together; once fluid separates them the rub fades. Losing the rub therefore prompts an echo to look for effusion rather than reassurance.",
@@ -141,7 +146,8 @@
         "Widespread concave ST elevation with PR depression",
         "ST elevation confined to two contiguous leads with a convex shape, as in a territorial infarct",
         "Peaked T waves with a short QT interval and a normal ST segment",
-        "Deep symmetrical T inversion in the anterior leads only"
+        "Deep symmetrical T inversion in the anterior leads only",
+        "ST depression in the inferior leads with reciprocal elevation in aVR"
       ],
       "answer": 0,
       "explanation": "Pericarditis gives universal ST elevation across all leads and the elevation is concave (saddle-shaped); coronary occlusion elevates in a territory and is convex.",
@@ -165,7 +171,8 @@
         "By a single confirmatory test once the chest pain is typical",
         "By cardiac MRI, which is the gold standard",
         "By a rise in inflammatory markers alone",
-        "By exclusion, after the other causes of chest pain are ruled out"
+        "By exclusion, after the other causes of chest pain are ruled out",
+        "By the response to a trial of high-dose aspirin over 48 hours"
       ],
       "answer": 3,
       "explanation": "There is no gold-standard test for pericarditis; the diagnosis is made by exclusion, using the pain pattern plus the supportive signs (rub, ECG) and ruling out ischaemic and aortic causes.",
@@ -189,7 +196,8 @@
         "A thickened, calcified pericardium",
         "Nothing abnormal in about 99% of cases",
         "A small effusion in almost every patient",
-        "Regional wall motion abnormality"
+        "Regional wall motion abnormality",
+        "Diastolic collapse of the right atrium in uncomplicated cases"
       ],
       "answer": 1,
       "explanation": "The echo is done to exclude or detect an effusion, not to confirm pericarditis: in the great majority of uncomplicated cases it looks normal.",
@@ -213,7 +221,8 @@
         "Aortic stenosis",
         "Left-sided heart failure",
         "Right-sided heart failure",
-        "Mitral regurgitation"
+        "Mitral regurgitation",
+        "Systemic hypertension with left ventricular hypertrophy"
       ],
       "answer": 2,
       "explanation": "Effusion belongs to systemic congestion: right heart failure (with liver cell failure and renal failure) raises hydrostatic pressure and fluid transudates into the pericardial space. Left heart failure produces pulmonary congestion instead.",
@@ -237,7 +246,8 @@
         "The volume of fluid together with the rate at which it accumulated",
         "The patient's age and body surface area",
         "The presence or absence of a friction rub",
-        "The serum inflammatory markers at presentation"
+        "The serum inflammatory markers at presentation",
+        "The position of the effusion, whether circumferential or loculated"
       ],
       "answer": 0,
       "explanation": "Symptoms depend on how much fluid there is and how fast it collected: a slow accumulation lets the pericardium stretch and stay asymptomatic, while a rapid small collection can tamponade.",
@@ -261,7 +271,8 @@
         "Fever, friction rub and ST elevation",
         "Pulsus paradoxus, pericardial knock and ascites",
         "Hypertension, bradycardia and clear lungs",
-        "Hypotension, raised jugular venous pressure and distant heart sounds"
+        "Hypotension, raised jugular venous pressure and distant heart sounds",
+        "Hypotension, tachycardia and a raised pulmonary capillary wedge pressure"
       ],
       "answer": 3,
       "explanation": "Beck's triad is hypotension, distended neck veins and muffled heart sounds. The lecturer calls tamponade a cardiac emergency and pairs the triad with the mechanism: the right atrium and ventricle cannot fill.",
@@ -285,7 +296,8 @@
         "Transthoracic echocardiography",
         "Cardiac CT or MRI",
         "Chest radiograph",
-        "Right heart catheterisation"
+        "Right heart catheterisation",
+        "Transoesophageal echocardiography with Doppler tissue imaging"
       ],
       "answer": 1,
       "explanation": "Echo and plain films only suggest the diagnosis; CT or MRI measures pericardial thickness and shows calcification, which is why the lecturer calls it the gold standard. A normal pericardium is up to 2 mm.",
@@ -309,7 +321,8 @@
         "A rise in jugular venous pressure on inspiration",
         "A fall in systolic pressure of more than 10 mmHg on inspiration",
         "A pericardial knock in early diastole",
-        "Pulsus alternans on the arterial trace"
+        "Pulsus alternans on the arterial trace",
+        "A diastolic sound heard at the left sternal edge after deep inspiration"
       ],
       "answer": 0,
       "explanation": "Normally the neck veins empty on inspiration; in constriction the venous pressure rises with inspiration. That paradoxical rise is Kussmaul's sign, and the pericardial knock is listed separately as an added sound.",

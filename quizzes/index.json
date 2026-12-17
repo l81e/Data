@@ -1,8 +1,8 @@
 {
   "schema": "mb-quiz-index/1",
-  "generated_at": "2026-12-17T01:27:38.576Z",
-  "quiz_count": 12,
-  "question_count": 158,
+  "generated_at": "2026-12-17T02:00:53.691Z",
+  "quiz_count": 13,
+  "question_count": 244,
   "quizzes": [
     {
       "quiz_id": "cardio-l1-pericardial-diseases",
@@ -79,6 +79,19 @@
       "file": "neuro-l5-spinal-cord.json"
     },
     {
+      "quiz_id": "neuro-l6-peripheral-nerves",
+      "subject": "Neurology",
+      "lecture_no": 6,
+      "title": "Diseases of the Peripheral Nerves - lecturer's deck with past-paper questions, no recording",
+      "question_count": 29,
+      "origins": {
+        "lecture": 16,
+        "past-exam": 13
+      },
+      "has_recording": false,
+      "file": "neuro-l6-peripheral-nerves.json"
+    },
+    {
       "quiz_id": "neuro-l8-movement-disorders",
       "subject": "Neurology",
       "lecture_no": 8,
@@ -108,10 +121,10 @@
       "quiz_id": "neuro-l10-coma",
       "subject": "Neurology",
       "lecture_no": 10,
-      "title": "Coma (partial coverage: first 6 minutes)",
-      "question_count": 5,
+      "title": "Coma - recording to 6 minutes, remainder from the lecturer's deck",
+      "question_count": 21,
       "origins": {
-        "lecture": 4,
+        "lecture": 20,
         "past-exam": 1
       },
       "has_recording": true,
@@ -121,10 +134,10 @@
       "quiz_id": "neuro-l11-dementia",
       "subject": "Neurology",
       "lecture_no": 11,
-      "title": "Dementia (partial coverage: first 25 minutes)",
-      "question_count": 12,
+      "title": "Dementia - recording to 25 minutes, remainder from the lecturer's deck",
+      "question_count": 25,
       "origins": {
-        "lecture": 9,
+        "lecture": 22,
         "past-exam": 3
       },
       "has_recording": true,
@@ -134,10 +147,10 @@
       "quiz_id": "neuro-l12-radiology",
       "subject": "Neurology",
       "lecture_no": 12,
-      "title": "Radiology in Neurology (partial coverage: first 13 minutes)",
-      "question_count": 9,
+      "title": "Radiology in Neurology - recording to 13 minutes, remainder from the lecturer's deck",
+      "question_count": 23,
       "origins": {
-        "lecture": 9
+        "lecture": 23
       },
       "has_recording": true,
       "file": "neuro-l12-radiology.json"
@@ -146,15 +159,15 @@
       "quiz_id": "neuro-l13-headache",
       "subject": "Neurology",
       "lecture_no": 13,
-      "title": "Headache (partial coverage: first 27 minutes)",
-      "question_count": 10,
+      "title": "Headache - recording to 27 minutes, remainder from the lecturer's deck",
+      "question_count": 24,
       "origins": {
-        "lecture": 9,
+        "lecture": 23,
         "past-exam": 1
       },
       "has_recording": true,
       "file": "neuro-l13-headache.json"
     }
   ],
-  "batch_note": "Three batches: twelve lectures, with past-paper items beside the lecture ones where the paper covers the same teaching. The rest of the lectures are still being prepared."
+  "batch_note": "Thirteen lectures, every question with five options. Where the recording stops early the rest comes from the lecturer's deck, and each such question shows the deck page it rests on."
 }

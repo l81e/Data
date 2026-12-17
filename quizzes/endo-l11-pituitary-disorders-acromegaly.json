@@ -19,7 +19,8 @@
         "Gigantism is caused by a hypothalamic tumour and acromegaly by a pituitary tumour",
         "Gigantism is growth hormone excess before epiphyseal closure, acromegaly after it",
         "Gigantism affects the soft tissues only and acromegaly the bones only",
-        "Gigantism is the childhood form of the same disease and resolves at puberty"
+        "Gigantism is the childhood form of the same disease and resolves at puberty",
+        "Gigantism comes from a macroadenoma and acromegaly from a microadenoma"
       ],
       "answer": 1,
       "explanation": "Same hormone, different timing: excess growth hormone while the growth plates are open gives tall stature (gigantism); after closure it thickens bones and soft tissue instead (acromegaly).",
@@ -43,7 +44,8 @@
         "Somatotroph adenoma",
         "Corticotroph adenoma",
         "Thyrotroph adenoma",
-        "Prolactinoma"
+        "Prolactinoma",
+        "Gonadotroph adenoma"
       ],
       "answer": 3,
       "explanation": "The lecturer makes this a point of emphasis: acromegaly is usually a somatotroph adenoma, but the most common functioning pituitary adenoma overall is the prolactinoma.",
@@ -67,7 +69,8 @@
         "More than 10 mm, and acromegaly is usually a macroadenoma",
         "More than 5 mm, and acromegaly is usually a microadenoma",
         "More than 20 mm, and acromegaly is usually a microadenoma",
-        "Any adenoma that secretes hormone is by definition a macroadenoma"
+        "Any adenoma that secretes hormone is by definition a macroadenoma",
+        "More than 15 mm, and acromegaly is usually a microadenoma"
       ],
       "answer": 0,
       "explanation": "Over 10 mm (1 cm) is a macroadenoma. Acromegaly usually presents with a macroadenoma, which is why it shows on MRI and causes pressure effects, unlike Cushing disease where a microadenoma is typical.",
@@ -91,7 +94,8 @@
         "A random growth hormone level",
         "A fasting insulin level",
         "Serum IGF-1",
-        "Serum prolactin"
+        "Serum prolactin",
+        "A 24-hour urinary growth hormone collection"
       ],
       "answer": 2,
       "explanation": "IGF-1 is stable in plasma because growth hormone drives the liver to make it, so it can be used for diagnosis; a random growth hormone is useless because secretion is pulsatile.",
@@ -115,7 +119,8 @@
         "Failure of growth hormone to suppress during an oral glucose tolerance test",
         "A rise in growth hormone after an oral glucose load",
         "A fall in IGF-1 after fasting for 24 hours",
-        "A growth hormone level above 10 ng/mL at midnight"
+        "A growth hormone level above 10 ng/mL at midnight",
+        "A paradoxical rise in growth hormone after thyrotropin-releasing hormone"
       ],
       "answer": 0,
       "explanation": "Glucose normally suppresses growth hormone. In acromegaly it fails to suppress during the 75 g oral glucose tolerance test, and a pituitary MRI then locates the adenoma.",
@@ -139,7 +144,8 @@
         "It is too expensive to measure routinely",
         "It falls in the morning and rises in the evening predictably",
         "It is bound to carrier proteins and cannot be assayed",
-        "Secretion is pulsatile, so a single sample cannot be interpreted"
+        "Secretion is pulsatile, so a single sample cannot be interpreted",
+        "It is degraded in the sample tube unless frozen within a minute of the draw"
       ],
       "answer": 3,
       "explanation": "Growth hormone comes in pulses and is highest at night, so one reading tells you nothing. That is why the diagnosis rests on IGF-1 and on failure to suppress during the glucose test.",
@@ -163,7 +169,8 @@
         "Acromegaly, diabetes and hypothyroidism",
         "Acromegaly, hyperthyroidism and Cushing syndrome",
         "Diabetes, hyperparathyroidism and prolactinoma",
-        "Hypothyroidism, Addison disease and acromegaly"
+        "Hypothyroidism, Addison disease and acromegaly",
+        "Diabetes, obesity and rheumatoid arthritis"
       ],
       "answer": 0,
       "explanation": "The lecturer names acromegaly, diabetes and hypothyroidism as the endocrine causes of carpal tunnel syndrome, and adds that it appears in pregnancy and rheumatoid arthritis too.",
@@ -187,7 +194,8 @@
         "Central depression of the respiratory drive by growth hormone",
         "Restrictive lung disease from kyphoscoliosis",
         "Soft tissue overgrowth narrowing the pharynx",
-        "Left ventricular hypertrophy with pulmonary oedema"
+        "Left ventricular hypertrophy with pulmonary oedema",
+        "Nocturnal airway collapse from myxoedematous thickening of the vocal cords"
       ],
       "answer": 2,
       "explanation": "The tongue, pharynx and soft tissues enlarge and obstruct the airway at night; the lecturer lists it among the causes of death in acromegaly, along with cardiac and cancer complications.",
@@ -211,7 +219,8 @@
         "Colorectal carcinoma",
         "Nasopharyngeal carcinoma",
         "Hepatocellular carcinoma",
-        "Multiple myeloma"
+        "Multiple myeloma",
+        "Papillary thyroid carcinoma"
       ],
       "answer": 0,
       "explanation": "The lecturer states that acromegaly raises cancer risk and singles out colorectal carcinoma, which is why he lists colonoscopy among the investigations. That is his teaching: the 2023 Acromegaly Consensus did not agree on colonoscopy for every patient, and a recent case-control found more colonic polyps without a significant rise in colorectal cancer, so the claim is presented as the lecture's position.",
@@ -235,7 +244,8 @@
         "Dopamine agonist first, as in prolactinoma",
         "Radiotherapy first in every patient",
         "Somatostatin analogue first in every patient",
-        "Surgery, usually transsphenoidal, unlike prolactinoma which starts medically"
+        "Surgery, usually transsphenoidal, unlike prolactinoma which starts medically",
+        "Surgery first, but only after a trial of a growth hormone receptor antagonist"
       ],
       "answer": 3,
       "explanation": "The lecturer contrasts the two: prolactinoma starts with medical treatment, acromegaly with surgery, most often by the transsphenoidal route. Radiotherapy is for residual or inoperable disease.",
@@ -259,7 +269,8 @@
         "A somatostatin analogue that shrinks the adenoma",
         "A growth hormone receptor antagonist that does not act on the tumour",
         "A dopamine agonist that lowers both growth hormone and prolactin",
-        "A radiotherapy implant placed into the sella"
+        "A radiotherapy implant placed into the sella",
+        "A growth hormone analogue that lowers IGF-1 by negative feedback on the pituitary"
       ],
       "answer": 1,
       "explanation": "Pegvisomant blocks the growth hormone receptor and so removes the metabolic effects, but it has no action on the tumour itself, unlike dopamine agonists and somatostatin analogues.",

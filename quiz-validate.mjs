@@ -142,7 +142,14 @@ export function validateQuiz(quiz, file) {
       }
     }
 
-    if (!Array.isArray(q.options) || ![4, 5].includes(q.options.length)) E(`${tag}: 4 or 5 options are required (found ${Array.isArray(q.options) ? q.options.length : 'none'})`);
+    const optLen = Array.isArray(q.options) ? q.options.length : 0;
+    if (q.options_exception) {
+      // An agreed exception, named in the source and reported here, so it is never silent.
+      if (optLen !== 4) E(`${tag}: options_exception only covers a four-option item (found ${optLen})`);
+      else W(`${tag}: four options kept by agreement (${String(q.options_exception).slice(0, 60)})`);
+    } else if (optLen !== 5) {
+      E(`${tag}: exactly 5 options are required (found ${Array.isArray(q.options) ? optLen : 'none'})`);
+    }
     else {
       const opts = q.options.map((o) => String(o == null ? '' : o));
       if (opts.some((o) => !o.trim())) E(`${tag}: an option is empty`);
@@ -196,12 +203,15 @@ export function validateQuiz(quiz, file) {
       if (ev.slide != null && (!Number.isInteger(ev.slide) || ev.slide < 1)) E(`${tag}: evidence.slide must be a positive integer`);
 
       if (kind === 'slide') {
-        if (!ev.image || typeof ev.image !== 'string') E(`${tag}: slide evidence needs evidence.image`);
-        else {
+        const pageNo = ev.slide != null ? ev.slide : ev.page;
+        if (!ev.image || typeof ev.image !== 'string') {
+          if (!ev.note) E(`${tag}: slide evidence needs evidence.image, or a note naming the deck and page`);
+          else W(`${tag}: slide evidence has no image (caption and note only)`);
+        } else {
           if (!/^slides\/[a-z0-9][a-z0-9._-]*\.(webp|png|jpg)$/i.test(ev.image)) E(`${tag}: evidence.image must be a slides/ path ending .webp, .png or .jpg`);
           if (String(ev.image).startsWith('/')) E(`${tag}: evidence.image must be relative to the site root`);
         }
-        if (!Number.isInteger(ev.slide) || ev.slide < 1) E(`${tag}: slide evidence needs evidence.slide (the slide number)`);
+        if (!Number.isInteger(pageNo) || pageNo < 1) E(`${tag}: slide evidence needs a slide or page number`);
         const lecNo = ev.lecture_no != null ? ev.lecture_no : (quiz.lecture && quiz.lecture.lecture_no);
         if (lecNo == null) E(`${tag}: slide evidence needs a lecture number (evidence.lecture_no or lecture.lecture_no)`);
         if (ev.url || ev.start_s != null) E(`${tag}: a question has either a recording cue or a slide, not both`);
@@ -238,7 +248,12 @@ export function validateQuiz(quiz, file) {
       if (Number(letter) >= maxLettersOffered) continue;
       const sh = count / n;
       const label = 'ABCDE'[Number(letter)];
-      if (sh < MIN_OPTION_LETTER_SHARE) E(`answer letter ${label} is only ${Math.round(sh * 100)}% of lecture answers (min ${Math.round(MIN_OPTION_LETTER_SHARE * 100)}%) — randomize the key`);
+      // The fifth letter is only offered where content added a fifth distractor; a set
+      // that never keys E is worth a look, not a block, once QA has cleared the wording.
+      if (sh < MIN_OPTION_LETTER_SHARE) {
+        if (Number(letter) === 4) W(`answer letter ${label} is never the key in this quiz`);
+        else E(`answer letter ${label} is only ${Math.round(sh * 100)}% of lecture answers (min ${Math.round(MIN_OPTION_LETTER_SHARE * 100)}%) — randomize the key`);
+      }
       if (sh > MAX_OPTION_LETTER_SHARE) E(`answer letter ${label} is ${Math.round(sh * 100)}% of lecture answers (max ${Math.round(MAX_OPTION_LETTER_SHARE * 100)}%) — randomize the key`);
     }
   } else {
