@@ -3,8 +3,8 @@
   "quiz_id": "neuro-stroke-ischemic",
   "subject": "Neurology",
   "lecture": {
-    "lecture_no": null,
-    "title": "Stroke (ischemic) - student-channel recording, partial coverage",
+    "lecture_no": 1,
+    "title": "Stroke (ischemic) - student-channel recording, full-length coverage",
     "recording": {
       "provider": "youtube",
       "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ"
@@ -248,6 +248,351 @@
       },
       "tags": [
         "mimics"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q11",
+      "origin": "lecture",
+      "stem": "Which laboratory result does the lecturer give as a bar to thrombolysis in a patient on warfarin?",
+      "options": [
+        "An INR above 1.7",
+        "A platelet count below 300",
+        "An INR below 1.0",
+        "A haemoglobin below 14"
+      ],
+      "answer": 0,
+      "explanation": "He walks through the anticoagulated patient: if the INR is above 1.7 thrombolysis is not allowed, because the bleeding risk is no longer acceptable.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=3309s",
+        "start_s": 3309,
+        "end_s": 3319,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "thrombolysis"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q12",
+      "origin": "lecture",
+      "stem": "What does the lecturer describe mechanical thrombectomy as?",
+      "options": [
+        "A drug given after thrombolysis to dissolve the clot",
+        "An endovascular route to the clot to reopen the vessel",
+        "Surgery that removes the whole infarcted territory",
+        "A technique that cools the brain to protect it"
+      ],
+      "answer": 1,
+      "explanation": "He describes going up through the femoral or radial artery to the carotid and then to the clot, using a stent retriever and aspiration to restore flow, for the patient in whom thrombolysis alone is not enough. The device detail is his; the sampled caption lines at this cue carry the endovascular route rather than the device names.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=3325s",
+        "start_s": 3325,
+        "end_s": 3335,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "thrombectomy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q13",
+      "origin": "lecture",
+      "stem": "How does the lecturer frame the time window for mechanical thrombectomy against that for thrombolysis?",
+      "options": [
+        "Thrombolysis can be given up to six hours and thrombectomy up to 4.5 hours",
+        "Both are limited to 4.5 hours with no exceptions",
+        "Thrombolysis is limited to about 4.5 hours, while a large vessel occlusion can be taken to thrombectomy up to about six hours",
+        "Neither has any time limit once the CT is normal"
+      ],
+      "answer": 2,
+      "explanation": "Thrombolysis is the 4.5-hour treatment; for a large vessel occlusion he extends thrombectomy to about six hours, and beyond that selection depends on imaging. Current practice goes further than the lecture: thrombectomy is offered from six up to twenty-four hours in selected patients on imaging criteria (DAWN, DEFUSE-3, and the European stroke guideline), so the six-hour figure is his teaching point rather than a ceiling.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=3764s",
+        "start_s": 3764,
+        "end_s": 3774,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "thrombectomy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q14",
+      "origin": "lecture",
+      "stem": "What does the lecturer use to decide on treatment after six hours from onset?",
+      "options": [
+        "The CT appearance of the infarct alone",
+        "The patient's age and the family history",
+        "An imaging mismatch between the dead core and the tissue still at risk",
+        "The blood pressure response to treatment"
+      ],
+      "answer": 2,
+      "explanation": "Beyond six hours he selects on imaging: the core against the penumbra, using diffusion and FLAIR sequences, so that only patients with salvageable tissue are taken on.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=3795s",
+        "start_s": 3795,
+        "end_s": 3805,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "imaging selection"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q16",
+      "origin": "lecture",
+      "stem": "What does the lecturer say about care in the first 24 hours after thrombolysis?",
+      "options": [
+        "Antiplatelets should be started immediately to protect the vessel",
+        "Invasive lines and a urinary catheter should be avoided, and antiplatelets and anticoagulants withheld",
+        "The patient should be nursed flat with a catheter in place",
+        "Heparin should be started as soon as the infusion ends"
+      ],
+      "answer": 1,
+      "explanation": "Because the bleeding risk is high after thrombolysis he keeps the patient no-touch for invasive procedures such as a urinary catheter or a central line, and for the first 24 hours he gives no antiplatelet and no anticoagulant.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=3994s",
+        "start_s": 3994,
+        "end_s": 4025,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "post-thrombolysis care"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q17",
+      "origin": "lecture",
+      "stem": "What does the lecturer say about thrombectomy in a patient whose onset time is unknown?",
+      "options": [
+        "It is never offered without a known onset",
+        "It is offered to every wake-up stroke regardless of imaging",
+        "Imaging can show a mismatch and allow treatment even when the onset cannot be fixed",
+        "Only thrombolysis can be used in that situation"
+      ],
+      "answer": 2,
+      "explanation": "In the wake-up stroke he does not give up on the window: an MRI showing a mismatch tells him the infarct is still small enough to treat, even though nobody knows when the weakness began.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=4039s",
+        "start_s": 4039,
+        "end_s": 4049,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "wake-up stroke"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q18",
+      "origin": "lecture",
+      "stem": "How does the lecturer sequence secondary prevention after an ischaemic stroke?",
+      "options": [
+        "An antiplatelet from day one, with anticoagulation once imaging has excluded haemorrhagic transformation and after a delay set by infarct size",
+        "Anticoagulation from day one in every patient",
+        "Antiplatelet only after two weeks of rehabilitation",
+        "Secondary prevention only if a second event occurs"
+      ],
+      "answer": 0,
+      "explanation": "He starts an antiplatelet on day one and hunts the source at the same time, with anticoagulation reserved for the cardioembolic case. Clinical practice adds the timing he does not spell out here: anticoagulation waits until imaging has excluded haemorrhagic transformation and the delay is set by infarct size, which is why it is not started on day one in a large infarct.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=4307s",
+        "start_s": 4307,
+        "end_s": 4317,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "secondary prevention"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q19",
+      "origin": "lecture",
+      "stem": "Which pair of tests does the lecturer order to look for a cardioembolic source?",
+      "options": [
+        "ECG and echocardiography",
+        "Chest radiograph and spirometry",
+        "EEG and lumbar puncture",
+        "Carotid duplex and fundoscopy"
+      ],
+      "answer": 0,
+      "explanation": "Every stroke patient gets an ECG and an echo, because an embolus from the heart is a treatable cause and the rhythm strip alone can miss a paroxysmal source.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=4339s",
+        "start_s": 4339,
+        "end_s": 4349,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "secondary prevention"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-stroke-ischemic-q20",
+      "origin": "lecture",
+      "stem": "What risk does the lecturer attach to a transient ischaemic attack?",
+      "options": [
+        "It carries no risk once the symptoms have gone",
+        "It carries a high risk of stroke within days, which is why the patient is admitted",
+        "It carries risk only if the carotid is normal",
+        "It carries the same risk as a completed minor stroke, no higher"
+      ],
+      "answer": 1,
+      "explanation": "He is emphatic that a resolved deficit is not a reason to send the patient home: the risk of a stroke in the next few days is high enough that the TIA is admitted and investigated at once.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=4562s",
+        "start_s": 4562,
+        "end_s": 4572,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "tia"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-pp-s-76",
+      "origin": "past-exam",
+      "stem": "A rapidly developing clinical symptoms &/or signs of focal loss of brain function, lasting more than 24 hours or leading to death, with no apparent cause other than that of vascular origin is called:",
+      "options": [
+        "Stroke",
+        "Delirium",
+        "Brain tumor",
+        "Brain metastasis",
+        "Coma"
+      ],
+      "answer": 0,
+      "explanation": "Printed key on the paper. Lecture: L1 - Stroke, slide 4.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=308s",
+        "start_s": 308,
+        "end_s": 318,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "F4, page 2, printed number 6",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-pp-s-95",
+      "origin": "past-exam",
+      "stem": "A stroke developing over few minutes is described to have:",
+      "options": [
+        "Sudden onset",
+        "Late onset",
+        "Acute onset",
+        "Gradual onset",
+        "Insidious onset"
+      ],
+      "answer": 0,
+      "explanation": "Printed key on the paper. Lecture: L1 - Stroke, slide 10.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=186s",
+        "start_s": 186,
+        "end_s": 196,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 4, printed number 2",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-pp-s-105",
+      "origin": "past-exam",
+      "stem": "The difference between transient ischemic attack & completed cerebral stroke depends mainly on:",
+      "options": [
+        "The extent of the lesion",
+        "The mood of onset",
+        "The risk factors",
+        "The duration from symptom onset"
+      ],
+      "answer": 3,
+      "explanation": "Printed key on the paper. Lecture: L1 - Stroke, slide 30.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=1003s",
+        "start_s": 1003,
+        "end_s": 1013,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 6, printed number 12",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-pp-s-120",
+      "origin": "past-exam",
+      "stem": "A 49-year-old man with history of hypertension presents to emergency department with acute onset of right hemiparesis and aphasia about 45 min ago. The National Institutes of Health Stroke Scale (NIHSS) score is 14. Which of the following is the best next step?",
+      "options": [
+        "Start intravenous tissue plasminogen activator (tPA)",
+        "Get a brain CT scan",
+        "Give aspirin 325 mg once",
+        "Start intravenous heparin",
+        "Get a brain MRI"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Lecture: L1 - Stroke, slide 14.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=2444s",
+        "start_s": 2444,
+        "end_s": 2454,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 9, printed number 27",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-stroke-ischemic-pp-s-14",
+      "origin": "past-exam",
+      "stem": "The best long term prophylactic therapy in acute ischemic stroke and atrial fibrillation is:",
+      "options": [
+        "Warfarin",
+        "Aspirin",
+        "Clopidogrel",
+        "Nimodipine",
+        "Heparine"
+      ],
+      "answer": 0,
+      "explanation": "Printed key on the paper. Lecture: L1 - Stroke, slide 31.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=WKeDwvHa2AQ&t=4331s",
+        "start_s": 4331,
+        "end_s": 4341,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "F1, page 4, printed number 112",
+      "tags": [
+        "past paper"
       ],
       "difficulty": "medium"
     }

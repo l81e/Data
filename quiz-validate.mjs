@@ -21,7 +21,7 @@ export const SCHEMA_ID = 'mb-quiz/1';
 export const INDEX_SCHEMA_ID = 'mb-quiz-index/1';
 
 const ORIGINS = ['lecture', 'arcana-bank', 'arcana-ai', 'past-exam', 'course-old'];
-const EVIDENCE_KINDS = ['recording', 'excerpt', 'source'];
+const EVIDENCE_KINDS = ['recording', 'excerpt', 'source', 'slide'];
 const MAX_EXCERPT_CHARS = 400;      // keep quoted lecture text short
 const MAX_STEM_CHARS = 600;
 const MAX_OPTION_CHARS = 240;
@@ -115,7 +115,8 @@ export function validateQuiz(quiz, file) {
 
   const seenIds = new Set();
   const seenStems = new Map();
-  const letterCount = { 0: 0, 1: 0, 2: 0, 3: 0 };
+  const letterCount = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0 };
+  let maxLettersOffered = 4;
   let correctIsLongest = 0;
   let withRecording = 0;
 
@@ -141,22 +142,24 @@ export function validateQuiz(quiz, file) {
       }
     }
 
-    if (!Array.isArray(q.options) || q.options.length !== 4) E(`${tag}: exactly 4 options are required`);
+    if (!Array.isArray(q.options) || ![4, 5].includes(q.options.length)) E(`${tag}: 4 or 5 options are required (found ${Array.isArray(q.options) ? q.options.length : 'none'})`);
     else {
       const opts = q.options.map((o) => String(o == null ? '' : o));
       if (opts.some((o) => !o.trim())) E(`${tag}: an option is empty`);
       if (opts.some((o) => o.length > MAX_OPTION_CHARS)) E(`${tag}: an option is longer than ${MAX_OPTION_CHARS} chars`);
       const norm = opts.map((o) => o.trim().toLowerCase());
       if (new Set(norm).size !== norm.length) E(`${tag}: two options are identical`);
-      if (Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4) {
+      if (Number.isInteger(q.answer) && q.answer >= 0 && q.answer < opts.length) {
         const lens = opts.map((o) => o.length);
         const maxLen = Math.max(...lens);
         if (lens[q.answer] === maxLen && lens.filter((l) => l === maxLen).length === 1) correctIsLongest += 1;
       }
     }
 
-    if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) E(`${tag}: answer must be an integer 0-3`);
-    else letterCount[q.answer] += 1;
+    const optCount = Array.isArray(q.options) ? q.options.length : 4;
+    if (q.origin === 'lecture' && optCount > maxLettersOffered) maxLettersOffered = optCount;
+    if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= optCount) E(`${tag}: answer must be an integer 0-${Math.max(0, optCount - 1)}`);
+    else if (q.origin === 'lecture') letterCount[q.answer] += 1;
 
     if (!q.explanation || String(q.explanation).trim().length < MIN_EXPLANATION) {
       E(`${tag}: explanation must be at least ${MIN_EXPLANATION} characters`);
@@ -191,6 +194,20 @@ export function validateQuiz(quiz, file) {
         W(`${tag}: excerpt carries a timestamp marker but evidence.start_s is missing`);
       }
       if (ev.slide != null && (!Number.isInteger(ev.slide) || ev.slide < 1)) E(`${tag}: evidence.slide must be a positive integer`);
+
+      if (kind === 'slide') {
+        if (!ev.image || typeof ev.image !== 'string') E(`${tag}: slide evidence needs evidence.image`);
+        else {
+          if (!/^slides\/[a-z0-9][a-z0-9._-]*\.(webp|png|jpg)$/i.test(ev.image)) E(`${tag}: evidence.image must be a slides/ path ending .webp, .png or .jpg`);
+          if (String(ev.image).startsWith('/')) E(`${tag}: evidence.image must be relative to the site root`);
+        }
+        if (!Number.isInteger(ev.slide) || ev.slide < 1) E(`${tag}: slide evidence needs evidence.slide (the slide number)`);
+        const lecNo = ev.lecture_no != null ? ev.lecture_no : (quiz.lecture && quiz.lecture.lecture_no);
+        if (lecNo == null) E(`${tag}: slide evidence needs a lecture number (evidence.lecture_no or lecture.lecture_no)`);
+        if (ev.url || ev.start_s != null) E(`${tag}: a question has either a recording cue or a slide, not both`);
+      } else if (ev.image != null) {
+        E(`${tag}: evidence.image only belongs to slide evidence`);
+      }
     }
 
     // ---- origin rules ----
@@ -208,20 +225,27 @@ export function validateQuiz(quiz, file) {
   });
 
   // ---- quiz-level quality gates ----
-  const n = qs.length;
+  // Past-paper items keep the key printed on the paper, so the spread gates only
+  // judge questions this project authored. A paper-heavy quiz can be lopsided.
+  const authored = qs.filter((q) => q.origin === 'lecture').length;
+  const n = authored;
   if (n >= 8) {
     const share = correctIsLongest / n;
     if (share > MAX_CORRECT_IS_LONGEST) {
-      E(`the correct option is the longest one in ${Math.round(share * 100)}% of questions (max ${Math.round(MAX_CORRECT_IS_LONGEST * 100)}%) — rewrite distractors`);
+      E(`the correct option is the longest one in ${Math.round(share * 100)}% of lecture questions (max ${Math.round(MAX_CORRECT_IS_LONGEST * 100)}%) — rewrite distractors`);
     }
     for (const [letter, count] of Object.entries(letterCount)) {
-      const s = count / n;
-      if (s < MIN_OPTION_LETTER_SHARE) E(`answer letter ${'ABCD'[letter]} is only ${Math.round(s * 100)}% of answers (min ${Math.round(MIN_OPTION_LETTER_SHARE * 100)}%) — randomize the key`);
-      if (s > MAX_OPTION_LETTER_SHARE) E(`answer letter ${'ABCD'[letter]} is ${Math.round(s * 100)}% of answers (max ${Math.round(MAX_OPTION_LETTER_SHARE * 100)}%) — randomize the key`);
+      if (Number(letter) >= maxLettersOffered) continue;
+      const sh = count / n;
+      const label = 'ABCDE'[Number(letter)];
+      if (sh < MIN_OPTION_LETTER_SHARE) E(`answer letter ${label} is only ${Math.round(sh * 100)}% of lecture answers (min ${Math.round(MIN_OPTION_LETTER_SHARE * 100)}%) — randomize the key`);
+      if (sh > MAX_OPTION_LETTER_SHARE) E(`answer letter ${label} is ${Math.round(sh * 100)}% of lecture answers (max ${Math.round(MAX_OPTION_LETTER_SHARE * 100)}%) — randomize the key`);
     }
   } else {
-    W(`only ${n} questions (the letter-spread and longest-answer gates need 8+)`);
+    W(`only ${n} lecture-authored questions (the letter-spread and longest-answer gates need 8+)`);
   }
+  const paperCount = qs.length - authored;
+  if (paperCount) W(`${paperCount} past-paper question(s) keep their printed key and option count`);
 
   const lectureCount = qs.filter((q) => q.origin === 'lecture').length;
   if (lectureCount < 5) W(`only ${lectureCount} lecture-sourced questions`);
@@ -343,10 +367,12 @@ function publicEvidence(q) {
   if (ev.end_s != null) out.end_s = ev.end_s;
   if (ev.slide != null) out.slide = ev.slide;
   if (ev.verified === false) out.verified = false;
+  if (ev.image) out.image = ev.image;
+  if (ev.lecture_no != null) out.lecture_no = ev.lecture_no;
   if (ev.note && ev.kind !== 'source') out.note = ev.note;
   // A good timestamp link is enough. Excerpt text enters the export only when it
   // was explicitly approved and there is no link to point at instead.
-  const hasLink = !!ev.url || ev.kind === 'recording';
+  const hasLink = !!ev.url || ev.kind === 'recording' || ev.kind === 'slide';
   if (!hasLink && ev.excerpt && ev.excerpt_approved === true) out.excerpt = ev.excerpt;
   return out;
 }

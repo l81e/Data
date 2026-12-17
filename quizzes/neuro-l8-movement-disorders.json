@@ -1,0 +1,619 @@
+{
+  "schema": "mb-quiz-student/1",
+  "quiz_id": "neuro-l8-movement-disorders",
+  "subject": "Neurology",
+  "lecture": {
+    "lecture_no": 8,
+    "title": "Movement Disorders - student-channel recording, partial coverage",
+    "recording": {
+      "provider": "youtube",
+      "url": "https://www.youtube.com/watch?v=GVE1fxpykOg"
+    }
+  },
+  "questions": [
+    {
+      "id": "neuro-l8-movement-disorders-q01",
+      "origin": "lecture",
+      "stem": "Which term does the lecturer use for the slowness of movement in parkinsonism?",
+      "options": [
+        "Bradykinesia",
+        "Dyskinesia, an unintended movement",
+        "Dystonia, a sustained contraction",
+        "Chorea, a flowing involuntary movement"
+      ],
+      "answer": 0,
+      "explanation": "Bradykinesia is the slowness that comes from a faulty motor program in the basal ganglia, and it is why the parkinsonian patient moves slowly and with a flexed posture. The other three are abnormal movements, not slowness.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=641s",
+        "start_s": 641,
+        "end_s": 651,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "bradykinesia"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-q02",
+      "origin": "lecture",
+      "stem": "What does the lecturer call movements a patient makes without intending to?",
+      "options": [
+        "Rigidity of the limbs",
+        "Dyskinesia",
+        "Bradykinesia of the limbs",
+        "Athetosis"
+      ],
+      "answer": 1,
+      "explanation": "Dyskinesia is the abnormal, unintended movement that appears when the motor program itself is disordered even though power and the pyramidal tract are intact.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=674s",
+        "start_s": 674,
+        "end_s": 684,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "dyskinesia"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-q03",
+      "origin": "lecture",
+      "stem": "Which protein does the lecturer name as deposited in Parkinson disease?",
+      "options": [
+        "Beta-amyloid plaques",
+        "Tau protein tangles",
+        "Alpha-synuclein",
+        "Prion protein deposition"
+      ],
+      "answer": 2,
+      "explanation": "He names alpha-synuclein, deposited through dysfunction of the affected neurones, and says the detailed pathology is not what he wants students to carry away.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=610s",
+        "start_s": 610,
+        "end_s": 620,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "pathology"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-q04",
+      "origin": "lecture",
+      "stem": "Which exposure does the lecturer give as a risk factor for parkinsonism?",
+      "options": [
+        "Pesticides, herbicides and agricultural work",
+        "Chronic use of beta blockers for hypertension",
+        "A diet high in salt and saturated fat",
+        "Long-standing untreated high blood pressure"
+      ],
+      "answer": 0,
+      "explanation": "He points to pesticide and herbicide exposure and agricultural work, which is why he says the condition is seen more often in men and in farming areas, and he notes Egypt's exposure is high.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=746s",
+        "start_s": 746,
+        "end_s": 756,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "risk factors"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-q05",
+      "origin": "lecture",
+      "stem": "How does the lecturer separate the parkinsonian tremor from a cerebellar tremor?",
+      "options": [
+        "Both are resting tremors and differ only in amplitude",
+        "The cerebellar tremor is the resting one and the parkinsonian tremor appears with action",
+        "Both are intention tremors and the difference is in the family history",
+        "The parkinsonian tremor rests; the cerebellar one comes with action and dysmetria"
+      ],
+      "answer": 3,
+      "explanation": "The parkinsonian tremor is static and oscillatory at rest, rolling like beads in the hand; the cerebellar tremor comes with movement and brings dysmetria and past-pointing.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=869s",
+        "start_s": 869,
+        "end_s": 879,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "tremor"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-q06",
+      "origin": "lecture",
+      "stem": "What does the lecturer say happens to the parkinsonian rest tremor?",
+      "options": [
+        "It disappears when the patient is emotional",
+        "It is worst in sleep and least at rest",
+        "It worsens with stress and emotion and settles in sleep",
+        "It appears only when the patient is asked to hold a posture"
+      ],
+      "answer": 2,
+      "explanation": "The rest tremor increases when the patient is stressed or being watched and decreases or disappears in sleep, which is how he distinguishes it from an action tremor.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=922s",
+        "start_s": 922,
+        "end_s": 932,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "tremor"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-q07",
+      "origin": "lecture",
+      "stem": "Which posture does the lecturer describe as part of parkinsonian rigidity?",
+      "options": [
+        "Extension of the neck with the arms held out",
+        "Flexed neck and upper back, proximal muscles",
+        "A flexed wrist with the fingers fully extended",
+        "Trunk deviation to one side with the hip flexed"
+      ],
+      "answer": 1,
+      "explanation": "The rigidity gives the gorilla-like attitude: flexion at the neck and upper back with the proximal muscles more affected than the distal ones.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=946s",
+        "start_s": 946,
+        "end_s": 956,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "rigidity"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-q08",
+      "origin": "lecture",
+      "stem": "A patient who is pushed gently takes several steps and cannot stop. What does the lecturer call this?",
+      "options": [
+        "A cerebellar ataxia of gait",
+        "A dystonic gait disorder",
+        "Loss of postural reflexes with retropulsion",
+        "A sensory ataxia caused by a peripheral neuropathy"
+      ],
+      "answer": 2,
+      "explanation": "Normally a small push is corrected in one step; when the postural reflexes are lost the patient keeps stepping backwards or forwards and cannot stop, which he calls retropulsion and propulsion.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=987s",
+        "start_s": 987,
+        "end_s": 997,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "postural instability"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-q09",
+      "origin": "lecture",
+      "stem": "Which hereditary cause of chorea does the lecturer name?",
+      "options": [
+        "Wilson disease",
+        "Sydenham chorea",
+        "Drug-induced chorea",
+        "Huntington disease"
+      ],
+      "answer": 3,
+      "explanation": "Huntington disease is the hereditary one he names; Sydenham and drug-induced chorea are acquired, and Wilson disease comes up in his discussion of the other causes.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=2466s",
+        "start_s": 2466,
+        "end_s": 2476,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "chorea"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-q10",
+      "origin": "lecture",
+      "stem": "How does the lecturer define dystonia?",
+      "options": [
+        "A sustained involuntary contraction producing an abnormal posture",
+        "A brief shock-like muscle jerk that throws a limb without any warning",
+        "A rhythmic tremor that disappears during sleep",
+        "A flapping tremor of the outstretched hands"
+      ],
+      "answer": 0,
+      "explanation": "Dystonia is the sustained involuntary contraction that holds a body part in an abnormal posture, unlike the brief jerk of myoclonus or the rhythm of tremor.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=2991s",
+        "start_s": 2991,
+        "end_s": 3001,
+        "note": "Student-channel recording with machine-generated captions; the timestamp is from that video's own caption track."
+      },
+      "tags": [
+        "dystonia"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-pp-s-15",
+      "origin": "past-exam",
+      "stem": "The most effective agent for treatment of Parkinson's disease is:",
+      "options": [
+        "L-Dopa",
+        "Pramipexole",
+        "Amantadine",
+        "Pallidotomy or pallidal deep brain stimulation",
+        "Sandostatin"
+      ],
+      "answer": 0,
+      "explanation": "Printed key on the paper. Lecture: L8 - Movement Disorders, slide 32.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=1735s",
+        "start_s": 1735,
+        "end_s": 1745,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "F1, page 4, printed number 113",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-pp-s-170",
+      "origin": "past-exam",
+      "stem": "A patient who complains of lag of his response during conversation with others and taking more time to achieve his motor tasks using his upper or lower extremities, mostly has:",
+      "options": [
+        "Dystonia",
+        "Parkinson's disease",
+        "Athetosis",
+        "Cauda equine lesion",
+        "Conus medullaris lesion"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Lecture: L8 - Movement Disorders, slide 17.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=641s",
+        "start_s": 641,
+        "end_s": 651,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 22, printed number 1",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-pp-s-175",
+      "origin": "past-exam",
+      "stem": "The involuntary slow writhing distal movement are called:",
+      "options": [
+        "Athetosis",
+        "Chorea",
+        "Dystonia",
+        "Hemiballismus",
+        "Tics"
+      ],
+      "answer": 0,
+      "explanation": "Printed key on the paper. Lecture: L8 - Movement Disorders, slide 55.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=138s",
+        "start_s": 138,
+        "end_s": 148,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 23, printed number 6",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-pp-s-176",
+      "origin": "past-exam",
+      "stem": "Parkinson's disease:",
+      "options": [
+        "Typically occurs before the age of 40 years",
+        "Is associated with kinetic tremors",
+        "Is associated with muscle weakness and decreased muscle tone",
+        "Is commonly due to degeneration of nigro-striatal dopaminergic neurons",
+        "Is associated with memory affection"
+      ],
+      "answer": 3,
+      "explanation": "Printed key on the paper. Lecture: L8 - Movement Disorders, slide 9.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=383s",
+        "start_s": 383,
+        "end_s": 393,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 23, printed number 7",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-pp-s-177",
+      "origin": "past-exam",
+      "stem": "The site of disorder in Parkinsonism is:",
+      "options": [
+        "Subthalamic nucleus",
+        "Substantia nigra",
+        "Corpus callosum",
+        "Red nucleus",
+        "Facial colliculus"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Lecture: L8 - Movement Disorders, slide 4.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=408s",
+        "start_s": 408,
+        "end_s": 418,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 23, printed number 8",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-pp-s-178",
+      "origin": "past-exam",
+      "stem": "A cardinal feature of parkinsonism is:",
+      "options": [
+        "Generalized clasp-knife spasticity",
+        "Rigidity",
+        "Bilateral extensor plantar response",
+        "Dramatic therapeutic response to corticosteroids",
+        "Waddling gait"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Lecture: L8 - Movement Disorders, slide 19.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=110s",
+        "start_s": 110,
+        "end_s": 120,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 23, printed number 9",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-pp-s-182",
+      "origin": "past-exam",
+      "stem": "Which of the following is the hallmark of biochemical abnormalities of Parkinson's disease?",
+      "options": [
+        "Gama-aminobutyric acid",
+        "Glutamate",
+        "Aspartate",
+        "Dopamine",
+        "Serotonin"
+      ],
+      "answer": 3,
+      "explanation": "Printed key on the paper. Lecture: L8 - Movement Disorders, slide 9.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=1220s",
+        "start_s": 1220,
+        "end_s": 1230,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 24, printed number 13",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-pp-s-183",
+      "origin": "past-exam",
+      "stem": "Myoclonus is defined As:",
+      "options": [
+        "Sudden brief shock-like involuntary movement",
+        "Violent flinging movement of entire limb",
+        "Rapid irregular muscle jerks",
+        "Slow flowing, often twisting movements",
+        "Sustained abnormal posture or limb posture"
+      ],
+      "answer": 0,
+      "explanation": "Printed key on the paper. Lecture: L8 - Movement Disorders, slide 60.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=3729s",
+        "start_s": 3729,
+        "end_s": 3739,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 24, printed number 14",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-pp-s-184",
+      "origin": "past-exam",
+      "stem": "Increased muscle tone in agonist and antagonist muscles equally in both upper and lower extremity, is typically seen in:",
+      "options": [
+        "Hemiplegia of cortical origin.",
+        "Hemiplegia of capsular origin.",
+        "Parkinson's disease.",
+        "Rheumatic chorea.",
+        "Ataxia of cerebellar origin."
+      ],
+      "answer": 2,
+      "explanation": "Printed key on the paper. Lecture: L8 - Movement Disorders, slide 19.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=110s",
+        "start_s": 110,
+        "end_s": 120,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 24, printed number 15",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-pp-s-234",
+      "origin": "past-exam",
+      "stem": "Which of the following denotes dysmetria?",
+      "options": [
+        "Cannot do delicate movements",
+        "Absence of judging the distance and force of movement",
+        "Inability to perform complex movement in one step",
+        "Cannot do two acts at the same time, one is primary and the other is synergic",
+        "The inability to receive two simultaneous stimuli"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Lecture: L8 - Movement Disorders, slide 65.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=878s",
+        "start_s": 878,
+        "end_s": 888,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 37, printed number 3",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-pp-s-237",
+      "origin": "past-exam",
+      "stem": "Dysdiadochokinesia is an impairment of:",
+      "options": [
+        "Action tremor",
+        "Conjugate eye movements",
+        "Heel-to-toe walking",
+        "Rapid alternating movements",
+        "Successive finger movements"
+      ],
+      "answer": 3,
+      "explanation": "Printed key on the paper. Lecture: L8 - Movement Disorders, slide 65.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=4057s",
+        "start_s": 4057,
+        "end_s": 4067,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 38, printed number 6",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-pp-s-77",
+      "origin": "past-exam",
+      "stem": "Tremors that appear on movement, increase at target and disappear at rest are due to:",
+      "options": [
+        "Renal failure",
+        "Liver cell failure",
+        "Thyrotoxicosis",
+        "Parkinson's disease",
+        "Cerebellar ataxia"
+      ],
+      "answer": 4,
+      "explanation": "Printed key on the paper. Lecture: L8 - Movement Disorders, slide 65.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=893s",
+        "start_s": 893,
+        "end_s": 903,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "F4, page 2, printed number 7",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-pp-s-236",
+      "origin": "past-exam",
+      "stem": "People with impaired position sense will usually fall if they stand with their feet together and do which of the following?",
+      "options": [
+        "Flex the neck",
+        "Extend their arms in front of them",
+        "Flex the knees",
+        "Turn the head",
+        "Close their eyes"
+      ],
+      "answer": 4,
+      "explanation": "Printed key on the paper. Lecture: L8 - Movement Disorders, slide 73.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=4448s",
+        "start_s": 4448,
+        "end_s": 4458,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 37, printed number 5",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l8-movement-disorders-pp-s-171",
+      "origin": "past-exam",
+      "stem": "Corpus striatum is formed of:",
+      "options": [
+        "Putamen and globus pallidus",
+        "Caudate and putamen",
+        "Subthalamic nucleus",
+        "Substantia nigra",
+        "Area 4 and area 6"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Lecture: L8 - Movement Disorders, slide 4.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://www.youtube.com/watch?v=GVE1fxpykOg&t=193s",
+        "start_s": 193,
+        "end_s": 203,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 22, printed number 2",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    }
+  ]
+}

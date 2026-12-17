@@ -217,6 +217,32 @@
         "red flags"
       ],
       "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l13-headache-pp-s-78",
+      "origin": "past-exam",
+      "stem": "This headache is accompanied by nausea and vomiting, photophobia and phonophobia. The pain is precipitated by environmental stimuli and preceded by visual (scintillating scotoma) disturbances:",
+      "options": [
+        "Tension headache",
+        "Classic migraine",
+        "Cluster headache",
+        "Unilateral hemicrania",
+        "Thunderclap headache"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Lecture: L13 - Headache, slide 15.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/5N3sIM7zVoNjlLNhMCKoaH?t=1080",
+        "start_s": 1080,
+        "end_s": 1090,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "F4, page 2, printed number 8",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
     }
   ]
 }

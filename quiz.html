@@ -186,6 +186,17 @@
   .qz-explain{padding:14px 16px;font-size:14.5px;color:var(--text);}
   .qz-evidence{margin:0 16px 16px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line-soft);}
   .qz-evidence[hidden]{display:none;}
+  .qz-slide{margin:10px 0 0;}
+  .qz-slide-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;}
+  .qz-slide img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line-soft);}
+  .qz-slide figcaption{margin-top:6px;font-size:12px;color:var(--text-dim);}
+  .qz-lightbox{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;}
+  .qz-lightbox::backdrop{background:rgba(0,0,0,0.82);}
+  .qz-lightbox img{max-width:96vw;max-height:88vh;width:auto;height:auto;display:block;border-radius:8px;}
+  .qz-lightbox-close{position:fixed;top:12px;right:14px;font-size:26px;line-height:1;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,0.55);color:#fff;}
+  @media (max-width:560px){
+    .qz-opt{padding:11px 12px;}
+  }
   .qz-embed{margin:10px 0 0;}
   .qz-embed iframe{border:0;border-radius:12px;display:block;}
   .qz-embed-btn{margin-top:10px;padding:8px 14px;border-radius:999px;border:1px solid var(--line-soft);background:var(--panel,#141414);color:inherit;font:inherit;cursor:pointer;}
@@ -350,6 +361,11 @@
       <p style="margin-top:14px;"><button type="button" class="qz-btn primary" id="retryBtn">Retry</button></p>
     </div>
   </section>
+
+  <dialog class="qz-lightbox" id="slideLightbox" aria-label="Slide">
+    <button type="button" class="qz-lightbox-close" id="slideLightboxClose" aria-label="Close">&times;</button>
+    <img id="slideLightboxImg" alt="" />
+  </dialog>
 
 </main>
 
@@ -758,6 +774,25 @@
     var b = t && t.closest ? t.closest('.qz-embed-btn') : null;
     if (b && !b.onclick) { e.preventDefault(); mountPlayer(b); }
   });
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var sl = t && t.closest ? t.closest('.qz-slide-open') : null;
+    if (!sl) return;
+    e.preventDefault();
+    var dlg = document.getElementById('slideLightbox');
+    var img = document.getElementById('slideLightboxImg');
+    if (!dlg || !img || typeof dlg.showModal !== 'function') return;
+    img.src = sl.getAttribute('data-slide-src') || '';
+    img.alt = sl.getAttribute('data-slide-cap') || '';
+    dlg.showModal();
+  });
+  (function () {
+    var dlg = document.getElementById('slideLightbox');
+    var closeBtn = document.getElementById('slideLightboxClose');
+    if (!dlg) return;
+    if (closeBtn) closeBtn.addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  })();
 
   function evidenceHtml(q) {
     var ev = q.evidence || {};
@@ -769,6 +804,7 @@
 
     var headLabel = kind === 'recording' ? 'Where this was said'
       : kind === 'excerpt' ? 'Transcript excerpt'
+      : kind === 'slide' ? 'The slide'
       : 'Where this comes from';
 
     parts.push('<div class="qz-ev-head">' + headLabel + '</div>');
@@ -792,6 +828,19 @@
       if (ev.slide) meta.push('Slide ' + esc(ev.slide));
       if (ev.verified === false) meta.push('Timestamp not verified against a complete transcript');
       if (meta.length) parts.push('<div class="qz-ev-meta">' + meta.join(' &middot; ') + '</div>');
+    } else if (kind === 'slide') {
+      var lecNo = ev.lecture_no != null ? ev.lecture_no : lecture.lecture_no;
+      var cap = (lecNo != null ? 'Lecture ' + esc(String(lecNo)) : 'Lecture') +
+        (ev.slide != null ? ' \u00b7 Slide ' + esc(String(ev.slide)) : '');
+      if (isHttp(ev.image) || /^slides\//.test(String(ev.image || ''))) {
+        parts.push('<figure class="qz-slide">' +
+          '<button type="button" class="qz-slide-open" data-slide-src="' + esc(ev.image) + '" data-slide-cap="' + cap + '" aria-label="Open the slide larger">' +
+          '<img src="' + esc(ev.image) + '" alt="' + cap + '" loading="lazy" decoding="async" />' +
+          '</button><figcaption>' + cap + '</figcaption></figure>');
+      } else {
+        parts.push('<div class="qz-ev-meta">' + cap + '</div>');
+      }
+      if (ev.note) parts.push('<div class="qz-ev-note">' + esc(ev.note) + '</div>');
     } else if (kind === 'excerpt') {
       if (ev.excerpt) parts.push('<blockquote class="qz-ev-quote" dir="auto">' + esc(ev.excerpt) + '</blockquote>');
       var m2 = [];

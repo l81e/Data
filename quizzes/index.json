@@ -1,8 +1,8 @@
 {
   "schema": "mb-quiz-index/1",
-  "generated_at": "2026-12-17T01:02:14.583Z",
-  "quiz_count": 9,
-  "question_count": 100,
+  "generated_at": "2026-12-17T01:27:38.576Z",
+  "quiz_count": 12,
+  "question_count": 158,
   "quizzes": [
     {
       "quiz_id": "cardio-l1-pericardial-diseases",
@@ -55,35 +55,77 @@
     {
       "quiz_id": "neuro-stroke-ischemic",
       "subject": "Neurology",
-      "lecture_no": null,
-      "title": "Stroke (ischemic) - student-channel recording, partial coverage",
-      "question_count": 10,
+      "lecture_no": 1,
+      "title": "Stroke (ischemic) - student-channel recording, full-length coverage",
+      "question_count": 24,
       "origins": {
-        "lecture": 10
+        "lecture": 19,
+        "past-exam": 5
       },
       "has_recording": true,
       "file": "neuro-stroke-ischemic.json"
+    },
+    {
+      "quiz_id": "neuro-l5-spinal-cord",
+      "subject": "Neurology",
+      "lecture_no": 5,
+      "title": "Diseases of the Spinal Cord - student-channel recording, full-length coverage",
+      "question_count": 8,
+      "origins": {
+        "lecture": 6,
+        "past-exam": 2
+      },
+      "has_recording": true,
+      "file": "neuro-l5-spinal-cord.json"
+    },
+    {
+      "quiz_id": "neuro-l8-movement-disorders",
+      "subject": "Neurology",
+      "lecture_no": 8,
+      "title": "Movement Disorders - student-channel recording, partial coverage",
+      "question_count": 24,
+      "origins": {
+        "lecture": 10,
+        "past-exam": 14
+      },
+      "has_recording": true,
+      "file": "neuro-l8-movement-disorders.json"
     },
     {
       "quiz_id": "neuro-l9-infections-of-the-nervous-system",
       "subject": "Neurology",
       "lecture_no": 9,
       "title": "Infections of the Nervous System",
-      "question_count": 14,
+      "question_count": 17,
       "origins": {
-        "lecture": 14
+        "lecture": 14,
+        "past-exam": 3
       },
       "has_recording": true,
       "file": "neuro-l9-infections-of-the-nervous-system.json"
+    },
+    {
+      "quiz_id": "neuro-l10-coma",
+      "subject": "Neurology",
+      "lecture_no": 10,
+      "title": "Coma (partial coverage: first 6 minutes)",
+      "question_count": 5,
+      "origins": {
+        "lecture": 4,
+        "past-exam": 1
+      },
+      "has_recording": true,
+      "file": "neuro-l10-coma.json"
     },
     {
       "quiz_id": "neuro-l11-dementia",
       "subject": "Neurology",
       "lecture_no": 11,
       "title": "Dementia (partial coverage: first 25 minutes)",
-      "question_count": 9,
+      "question_count": 12,
       "origins": {
-        "lecture": 9
+        "lecture": 9,
+        "past-exam": 3
       },
       "has_recording": true,
       "file": "neuro-l11-dementia.json"
@@ -105,13 +147,14 @@
       "subject": "Neurology",
       "lecture_no": 13,
       "title": "Headache (partial coverage: first 27 minutes)",
-      "question_count": 9,
+      "question_count": 10,
       "origins": {
-        "lecture": 9
+        "lecture": 9,
+        "past-exam": 1
       },
       "has_recording": true,
       "file": "neuro-l13-headache.json"
     }
   ],
-  "batch_note": "Two batches: five lectures reviewed and live, four more Neurology lectures added. The rest of the lectures and the past-paper mix are still being prepared."
+  "batch_note": "Three batches: twelve lectures, with past-paper items beside the lecture ones where the paper covers the same teaching. The rest of the lectures are still being prepared."
 }
