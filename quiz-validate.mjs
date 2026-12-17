@@ -381,6 +381,7 @@ function publicEvidence(q) {
   if (ev.start_s != null) out.start_s = ev.start_s;
   if (ev.end_s != null) out.end_s = ev.end_s;
   if (ev.slide != null) out.slide = ev.slide;
+  if (ev.page != null) out.page = ev.page;
   if (ev.verified === false) out.verified = false;
   if (ev.image) out.image = ev.image;
   if (ev.lecture_no != null) out.lecture_no = ev.lecture_no;
