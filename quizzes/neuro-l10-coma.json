@@ -1,0 +1,134 @@
+{
+  "schema": "mb-quiz-student/1",
+  "quiz_id": "neuro-l10-coma",
+  "subject": "Neurology",
+  "lecture": {
+    "lecture_no": 10,
+    "title": "Coma (partial coverage: first 6 minutes)",
+    "recording": {
+      "provider": "spotify",
+      "url": "https://open.spotify.com/episode/6EqWxRfAhYRZxcnQvbntFP"
+    }
+  },
+  "questions": [
+    {
+      "id": "neuro-l10-coma-q01",
+      "origin": "lecture",
+      "stem": "Which two components of consciousness does the lecturer separate?",
+      "options": [
+        "Arousal, which is being awake, and content, which is the mental state",
+        "Attention and memory",
+        "Orientation to time and to place",
+        "Wakefulness and muscle tone"
+      ],
+      "answer": 0,
+      "explanation": "He splits consciousness into arousal (the patient is awake, eyes open, responsive without stimulation) and content (the mental state, which can be impaired while the patient is awake). Confusion belongs to the content side, not the arousal side.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6EqWxRfAhYRZxcnQvbntFP?t=127",
+        "start_s": 127,
+        "end_s": 137
+      },
+      "tags": [
+        "consciousness"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l10-coma-q02",
+      "origin": "lecture",
+      "stem": "Which structure does the lecturer hold responsible for arousal?",
+      "options": [
+        "The cerebral cortex alone",
+        "The reticular activating system in the brainstem",
+        "The cerebellum",
+        "The thalamus alone"
+      ],
+      "answer": 1,
+      "explanation": "Arousal depends on the reticular activating system in the brainstem, which is why a brainstem lesion makes the patient prone to coma. The hemispheres supply the content rather than the wakefulness.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6EqWxRfAhYRZxcnQvbntFP?t=166",
+        "start_s": 166,
+        "end_s": 176
+      },
+      "tags": [
+        "consciousness",
+        "brainstem"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l10-coma-q03",
+      "origin": "lecture",
+      "stem": "Why does the lecturer expect a brainstem lesion to affect consciousness more readily than a hemisphere lesion?",
+      "options": [
+        "Because the brainstem is larger than the hemispheres",
+        "Because the hemispheres have no role in consciousness at all",
+        "Because the arousal system sits in the brainstem, while a hemisphere lesion must be large before consciousness is affected",
+        "Because brainstem lesions always cause raised intracranial pressure"
+      ],
+      "answer": 2,
+      "explanation": "The reticular activating system is in the brainstem, so even a small lesion there can produce coma; in the hemispheres he says the lesion has to be broad before consciousness is affected, which is why a small stroke usually does not confuse the patient.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6EqWxRfAhYRZxcnQvbntFP?t=170",
+        "start_s": 170,
+        "end_s": 180
+      },
+      "tags": [
+        "localisation"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l10-coma-q04",
+      "origin": "lecture",
+      "stem": "A patient is awake with eyes open but answers questions wrongly. How does the lecturer describe this?",
+      "options": [
+        "Arousal is impaired but content is preserved",
+        "Both arousal and content are normal",
+        "Arousal is preserved but the content of consciousness is impaired",
+        "The patient is in coma"
+      ],
+      "answer": 2,
+      "explanation": "He separates the two: the patient can be awake and still have an affected mental state, confused and answering wrongly. That is an impairment of content with arousal intact, not coma.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6EqWxRfAhYRZxcnQvbntFP?t=149",
+        "start_s": 149,
+        "end_s": 159
+      },
+      "tags": [
+        "consciousness"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l10-coma-pp-s-264",
+      "origin": "past-exam",
+      "stem": "The term coma refers to which of the following:",
+      "options": [
+        "State of awareness of self and its surrounding",
+        "State of unawareness of self and its surroundings",
+        "State hallucination and delusions",
+        "Dream state",
+        "State of wandering"
+      ],
+      "answer": 1,
+      "explanation": "Printed key on the paper. Lecture: L10 - Coma, slide 2.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6EqWxRfAhYRZxcnQvbntFP?t=56",
+        "start_s": 56,
+        "end_s": 66,
+        "note": "Past-paper item matched to the lecture recording at this second."
+      },
+      "attribution": "Dr Helmy bank, page 44, printed number 10",
+      "tags": [
+        "past paper"
+      ],
+      "difficulty": "medium"
+    }
+  ]
+}
