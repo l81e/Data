@@ -5,6 +5,11 @@ All notable changes to the MedicineBank Data platform will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Policy
+
+- **Neurology Introduction lectures are out of curriculum.** Introduction 1 and Introduction 2 must never be
+  added to `quizzes/`, listed in the index, or shipped in any batch. The validator rejects them by name.
+
 ## [3.4.0] - 2026-12-17
 
 ### Added
