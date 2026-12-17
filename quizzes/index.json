@@ -1,8 +1,8 @@
 {
   "schema": "mb-quiz-index/1",
-  "generated_at": "2026-12-17T00:36:23.610Z",
-  "quiz_count": 10,
-  "question_count": 111,
+  "generated_at": "2026-12-17T01:02:14.583Z",
+  "quiz_count": 9,
+  "question_count": 100,
   "quizzes": [
     {
       "quiz_id": "cardio-l1-pericardial-diseases",
@@ -65,18 +65,6 @@
       "file": "neuro-stroke-ischemic.json"
     },
     {
-      "quiz_id": "neuro-l2-introduction-2",
-      "subject": "Neurology",
-      "lecture_no": 2,
-      "title": "Introduction 2",
-      "question_count": 11,
-      "origins": {
-        "lecture": 11
-      },
-      "has_recording": true,
-      "file": "neuro-l2-introduction-2.json"
-    },
-    {
       "quiz_id": "neuro-l9-infections-of-the-nervous-system",
       "subject": "Neurology",
       "lecture_no": 9,
@@ -125,5 +113,5 @@
       "file": "neuro-l13-headache.json"
     }
   ],
-  "batch_note": "Two batches: five lectures reviewed and live, five more Neurology lectures now added. The rest of the lectures and the past-paper mix are still being prepared."
+  "batch_note": "Two batches: five lectures reviewed and live, four more Neurology lectures added. The rest of the lectures and the past-paper mix are still being prepared."
 }
