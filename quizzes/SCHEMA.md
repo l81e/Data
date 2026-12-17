@@ -18,7 +18,7 @@ public repo is public even if the page never renders it, so nothing private may 
 ```
 quizzes/
   index.json                 generated manifest (do not edit)
-  neuro-l1-introduction.json one quiz per recording
+  cardio-l1-pericardial-diseases.json one quiz per recording
   cardio-l4-hypertension.json
   _demo/                     fixtures used for staging only, never indexed in a release
 ```
@@ -34,12 +34,12 @@ build if any of those file types appear here.
 ```json
 {
   "schema": "mb-quiz/1",
-  "quiz_id": "neuro-l1-introduction",
+  "quiz_id": "cardio-l1-pericardial-diseases",
   "status": "staged",
-  "subject": "Neurology",
+  "subject": "Cardiology",
   "lecture": {
     "lecture_no": 1,
-    "title": "Introduction 1",
+    "title": "Pericardial Diseases",
     "date": "2026-09-20",
     "recording": {
       "provider": "youtube",
@@ -47,8 +47,8 @@ build if any of those file types appear here.
       "video_id": "VIDEOID"
     },
     "transcript": {
-      "txt": "L1 Introduction 1.txt",
-      "srt": "L1 Introduction 1.srt",
+      "txt": "L01_Pericardial_diseases.txt",
+      "srt": "L01_Pericardial_diseases.srt",
       "words": 8123,
       "srt_complete": false,
       "srt_last_s": 760

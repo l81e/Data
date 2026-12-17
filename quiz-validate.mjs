@@ -85,6 +85,9 @@ export function validateQuiz(quiz, file) {
   if (!quiz.quiz_id || !/^[a-z0-9][a-z0-9-]{2,60}$/.test(quiz.quiz_id)) E('quiz_id must be lowercase letters, digits and hyphens (3-60 chars)');
   if (!['demo', 'staged', 'published'].includes(quiz.status)) E('status must be demo, staged or published');
   if (!quiz.subject) E('subject is required');
+  if (/introduction/i.test(String(quiz.quiz_id || '')) || /introduction/i.test(String((quiz.lecture && quiz.lecture.title) || ''))) {
+    E('Neurology Introduction lectures are out of curriculum: never add or index them');
+  }
 
   const lec = quiz.lecture;
   if (!lec || typeof lec !== 'object') {
