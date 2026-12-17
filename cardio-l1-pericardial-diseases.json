@@ -1,0 +1,329 @@
+{
+  "schema": "mb-quiz-student/1",
+  "quiz_id": "cardio-l1-pericardial-diseases",
+  "subject": "Cardiology",
+  "lecture": {
+    "lecture_no": 1,
+    "title": "Pericardial Diseases",
+    "recording": {
+      "provider": "spotify",
+      "url": "https://open.spotify.com/episode/6Y1njEcMgjl6PH5AvTecpd"
+    }
+  },
+  "questions": [
+    {
+      "id": "cardio-l1-pericardial-diseases-q01",
+      "origin": "lecture",
+      "stem": "A 24-year-old student has sharp central chest pain. Which set of features does the lecturer use to identify the pain as pericarditic rather than ischaemic?",
+      "options": [
+        "Worse with cough, deep inspiration and lying down, eased by sitting up or leaning forward",
+        "Worse with exertion and relieved within minutes by rest",
+        "Worse on swallowing and radiating to the interscapular region",
+        "Constant and unaffected by position, breathing or coughing"
+      ],
+      "answer": 0,
+      "explanation": "The lecturer makes this the key discriminator: inflammatory pericardial pain is tied to respiration and position (worse with cough, deep inspiration and lying flat, better on sitting or leaning forward), while ischaemic pain is tied to effort.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6Y1njEcMgjl6PH5AvTecpd?t=435",
+        "start_s": 435,
+        "end_s": 441
+      },
+      "tags": [
+        "pericarditis",
+        "chest pain"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "cardio-l1-pericardial-diseases-q02",
+      "origin": "lecture",
+      "stem": "What is the most common cause of acute pericarditis as stated in the lecture?",
+      "options": [
+        "Uraemia",
+        "Post-myocardial-infarction pericarditis",
+        "Viral infection",
+        "Neoplastic infiltration"
+      ],
+      "answer": 2,
+      "explanation": "Infectious causes dominate, and among them viral infection is the single most common cause; post-MI, neoplastic, radiation and autoimmune causes are the non-infectious minority.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6Y1njEcMgjl6PH5AvTecpd?t=226",
+        "start_s": 225,
+        "end_s": 232
+      },
+      "tags": [
+        "pericarditis",
+        "aetiology"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "cardio-l1-pericardial-diseases-q03",
+      "origin": "lecture",
+      "stem": "A patient develops pericarditis two weeks after an acute myocardial infarction (Dressler syndrome). Which treatment does the lecturer warn against in this group?",
+      "options": [
+        "Colchicine",
+        "Ibuprofen or another non-aspirin NSAID",
+        "Aspirin at anti-inflammatory dose",
+        "Bed rest with gradual mobilisation and a graded return to activity over two weeks"
+      ],
+      "answer": 1,
+      "explanation": "In post-MI pericarditis the lecturer avoids non-aspirin NSAIDs; the current rationale is that they impair scar formation and healing. Aspirin plus colchicine is the preferred anti-inflammatory route in this group.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6Y1njEcMgjl6PH5AvTecpd?t=294",
+        "start_s": 293,
+        "end_s": 298
+      },
+      "tags": [
+        "pericarditis",
+        "dressler",
+        "treatment"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cardio-l1-pericardial-diseases-q04",
+      "origin": "lecture",
+      "stem": "How long does the lecturer keep a patient on colchicine as part of pericarditis treatment?",
+      "options": [
+        "One week",
+        "Two weeks",
+        "One month",
+        "Two to three months"
+      ],
+      "answer": 3,
+      "explanation": "Colchicine is given as an anti-inflammatory add-on for at least two months and up to three months, alongside treatment of the underlying cause.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6Y1njEcMgjl6PH5AvTecpd?t=975",
+        "start_s": 974,
+        "end_s": 982
+      },
+      "tags": [
+        "pericarditis",
+        "colchicine"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cardio-l1-pericardial-diseases-q05",
+      "origin": "lecture",
+      "stem": "A friction rub that was clearly audible two days ago can no longer be heard in a patient admitted with pericarditis. How does the lecturer interpret this?",
+      "options": [
+        "The pericarditis has resolved and the patient can go home",
+        "The rub is simply intermittent and carries no meaning",
+        "A pericardial effusion has started to form, separating the two layers",
+        "It indicates progression to constrictive pericarditis"
+      ],
+      "answer": 2,
+      "explanation": "The rub comes from the two inflamed layers rubbing together; once fluid separates them the rub fades. Losing the rub therefore prompts an echo to look for effusion rather than reassurance.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6Y1njEcMgjl6PH5AvTecpd?t=611",
+        "start_s": 610,
+        "end_s": 616
+      },
+      "tags": [
+        "pericarditis",
+        "effusion",
+        "examination"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cardio-l1-pericardial-diseases-q06",
+      "origin": "lecture",
+      "stem": "Which ECG pattern does the lecturer describe as favouring pericarditis over a coronary occlusion?",
+      "options": [
+        "Widespread concave ST elevation with PR depression",
+        "ST elevation confined to two contiguous leads with a convex shape, as in a territorial infarct",
+        "Peaked T waves with a short QT interval and a normal ST segment",
+        "Deep symmetrical T inversion in the anterior leads only"
+      ],
+      "answer": 0,
+      "explanation": "Pericarditis gives universal ST elevation across all leads and the elevation is concave (saddle-shaped); coronary occlusion elevates in a territory and is convex.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6Y1njEcMgjl6PH5AvTecpd?t=852",
+        "start_s": 852,
+        "end_s": 855
+      },
+      "tags": [
+        "pericarditis",
+        "ecg"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cardio-l1-pericardial-diseases-q07",
+      "origin": "lecture",
+      "stem": "How does the lecturer describe making the diagnosis of acute pericarditis?",
+      "options": [
+        "By a single confirmatory test once the chest pain is typical",
+        "By cardiac MRI, which is the gold standard",
+        "By a rise in inflammatory markers alone",
+        "By exclusion, after the other causes of chest pain are ruled out"
+      ],
+      "answer": 3,
+      "explanation": "There is no gold-standard test for pericarditis; the diagnosis is made by exclusion, using the pain pattern plus the supportive signs (rub, ECG) and ruling out ischaemic and aortic causes.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6Y1njEcMgjl6PH5AvTecpd?t=1026",
+        "start_s": 1026,
+        "end_s": 1031
+      },
+      "tags": [
+        "pericarditis",
+        "diagnosis"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "cardio-l1-pericardial-diseases-q08",
+      "origin": "lecture",
+      "stem": "What does the lecturer say an echocardiogram will usually show in uncomplicated acute pericarditis?",
+      "options": [
+        "A thickened, calcified pericardium",
+        "Nothing abnormal in about 99% of cases",
+        "A small effusion in almost every patient",
+        "Regional wall motion abnormality"
+      ],
+      "answer": 1,
+      "explanation": "The echo is done to exclude or detect an effusion, not to confirm pericarditis: in the great majority of uncomplicated cases it looks normal.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6Y1njEcMgjl6PH5AvTecpd?t=859",
+        "start_s": 858,
+        "end_s": 868
+      },
+      "tags": [
+        "pericarditis",
+        "echo"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "cardio-l1-pericardial-diseases-q09",
+      "origin": "lecture",
+      "stem": "Which cardiac problem does the lecturer name as a cause of pericardial effusion in the absence of pericarditis?",
+      "options": [
+        "Aortic stenosis",
+        "Left-sided heart failure",
+        "Right-sided heart failure",
+        "Mitral regurgitation"
+      ],
+      "answer": 2,
+      "explanation": "Effusion belongs to systemic congestion: right heart failure (with liver cell failure and renal failure) raises hydrostatic pressure and fluid transudates into the pericardial space. Left heart failure produces pulmonary congestion instead.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6Y1njEcMgjl6PH5AvTecpd?t=1243",
+        "start_s": 1242,
+        "end_s": 1246
+      },
+      "tags": [
+        "effusion",
+        "heart failure"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cardio-l1-pericardial-diseases-q10",
+      "origin": "lecture",
+      "stem": "Two patients each have a 2 cm pericardial effusion; one is asymptomatic and the other is shocked. What does the lecturer say explains the difference?",
+      "options": [
+        "The volume of fluid together with the rate at which it accumulated",
+        "The patient's age and body surface area",
+        "The presence or absence of a friction rub",
+        "The serum inflammatory markers at presentation"
+      ],
+      "answer": 0,
+      "explanation": "Symptoms depend on how much fluid there is and how fast it collected: a slow accumulation lets the pericardium stretch and stay asymptomatic, while a rapid small collection can tamponade.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6Y1njEcMgjl6PH5AvTecpd?t=1622",
+        "start_s": 1621,
+        "end_s": 1629
+      },
+      "tags": [
+        "effusion",
+        "tamponade"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cardio-l1-pericardial-diseases-q11",
+      "origin": "lecture",
+      "stem": "Which triad does the lecturer use to recognise cardiac tamponade clinically?",
+      "options": [
+        "Fever, friction rub and ST elevation",
+        "Pulsus paradoxus, pericardial knock and ascites",
+        "Hypertension, bradycardia and clear lungs",
+        "Hypotension, raised jugular venous pressure and distant heart sounds"
+      ],
+      "answer": 3,
+      "explanation": "Beck's triad is hypotension, distended neck veins and muffled heart sounds. The lecturer calls tamponade a cardiac emergency and pairs the triad with the mechanism: the right atrium and ventricle cannot fill.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6Y1njEcMgjl6PH5AvTecpd?t=1909",
+        "start_s": 1909,
+        "end_s": 1916
+      },
+      "tags": [
+        "tamponade",
+        "examination"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "cardio-l1-pericardial-diseases-q12",
+      "origin": "lecture",
+      "stem": "Which investigation does the lecturer call the gold standard for diagnosing constrictive pericarditis?",
+      "options": [
+        "Transthoracic echocardiography",
+        "Cardiac CT or MRI",
+        "Chest radiograph",
+        "Right heart catheterisation"
+      ],
+      "answer": 1,
+      "explanation": "Echo and plain films only suggest the diagnosis; CT or MRI measures pericardial thickness and shows calcification, which is why the lecturer calls it the gold standard. A normal pericardium is up to 2 mm.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6Y1njEcMgjl6PH5AvTecpd?t=2301",
+        "start_s": 2300,
+        "end_s": 2306
+      },
+      "tags": [
+        "constrictive",
+        "imaging"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cardio-l1-pericardial-diseases-q13",
+      "origin": "lecture",
+      "stem": "A patient with constrictive pericarditis is examined. Which finding does the lecturer describe as Kussmaul's sign?",
+      "options": [
+        "A rise in jugular venous pressure on inspiration",
+        "A fall in systolic pressure of more than 10 mmHg on inspiration",
+        "A pericardial knock in early diastole",
+        "Pulsus alternans on the arterial trace"
+      ],
+      "answer": 0,
+      "explanation": "Normally the neck veins empty on inspiration; in constriction the venous pressure rises with inspiration. That paradoxical rise is Kussmaul's sign, and the pericardial knock is listed separately as an added sound.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6Y1njEcMgjl6PH5AvTecpd?t=2215",
+        "start_s": 2214,
+        "end_s": 2224
+      },
+      "tags": [
+        "constrictive",
+        "examination"
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}

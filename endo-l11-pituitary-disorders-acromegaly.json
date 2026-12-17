@@ -1,0 +1,279 @@
+{
+  "schema": "mb-quiz-student/1",
+  "quiz_id": "endo-l11-pituitary-disorders-acromegaly",
+  "subject": "Endocrinology",
+  "lecture": {
+    "lecture_no": 11,
+    "title": "Pituitary Disorders (Acromegaly)",
+    "recording": {
+      "provider": "spotify",
+      "url": "https://open.spotify.com/episode/6yJpYBLheQXEhSzDMCuFfg"
+    }
+  },
+  "questions": [
+    {
+      "id": "endo-l11-pituitary-disorders-acromegaly-q01",
+      "origin": "lecture",
+      "stem": "How does the lecturer separate gigantism from acromegaly?",
+      "options": [
+        "Gigantism is caused by a hypothalamic tumour and acromegaly by a pituitary tumour",
+        "Gigantism is growth hormone excess before epiphyseal closure, acromegaly after it",
+        "Gigantism affects the soft tissues only and acromegaly the bones only",
+        "Gigantism is the childhood form of the same disease and resolves at puberty"
+      ],
+      "answer": 1,
+      "explanation": "Same hormone, different timing: excess growth hormone while the growth plates are open gives tall stature (gigantism); after closure it thickens bones and soft tissue instead (acromegaly).",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6yJpYBLheQXEhSzDMCuFfg?t=259",
+        "start_s": 259,
+        "end_s": 270
+      },
+      "tags": [
+        "acromegaly",
+        "gigantism"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "endo-l11-pituitary-disorders-acromegaly-q02",
+      "origin": "lecture",
+      "stem": "Which is the most common functioning pituitary adenoma, as the lecturer stresses?",
+      "options": [
+        "Somatotroph adenoma",
+        "Corticotroph adenoma",
+        "Thyrotroph adenoma",
+        "Prolactinoma"
+      ],
+      "answer": 3,
+      "explanation": "The lecturer makes this a point of emphasis: acromegaly is usually a somatotroph adenoma, but the most common functioning pituitary adenoma overall is the prolactinoma.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6yJpYBLheQXEhSzDMCuFfg?t=358",
+        "start_s": 358,
+        "end_s": 372
+      },
+      "tags": [
+        "pituitary adenoma",
+        "prolactinoma"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "endo-l11-pituitary-disorders-acromegaly-q03",
+      "origin": "lecture",
+      "stem": "What size defines a macroadenoma, and which size does acromegaly usually produce?",
+      "options": [
+        "More than 10 mm, and acromegaly is usually a macroadenoma",
+        "More than 5 mm, and acromegaly is usually a microadenoma",
+        "More than 20 mm, and acromegaly is usually a microadenoma",
+        "Any adenoma that secretes hormone is by definition a macroadenoma"
+      ],
+      "answer": 0,
+      "explanation": "Over 10 mm (1 cm) is a macroadenoma. Acromegaly usually presents with a macroadenoma, which is why it shows on MRI and causes pressure effects, unlike Cushing disease where a microadenoma is typical.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6yJpYBLheQXEhSzDMCuFfg?t=410",
+        "start_s": 410,
+        "end_s": 421
+      },
+      "tags": [
+        "pituitary adenoma",
+        "imaging"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "endo-l11-pituitary-disorders-acromegaly-q04",
+      "origin": "lecture",
+      "stem": "Which test does the lecturer use first to make the diagnosis of acromegaly?",
+      "options": [
+        "A random growth hormone level",
+        "A fasting insulin level",
+        "Serum IGF-1",
+        "Serum prolactin"
+      ],
+      "answer": 2,
+      "explanation": "IGF-1 is stable in plasma because growth hormone drives the liver to make it, so it can be used for diagnosis; a random growth hormone is useless because secretion is pulsatile.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6yJpYBLheQXEhSzDMCuFfg?t=1296",
+        "start_s": 1295,
+        "end_s": 1301
+      },
+      "tags": [
+        "diagnosis",
+        "igf-1"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "endo-l11-pituitary-disorders-acromegaly-q05",
+      "origin": "lecture",
+      "stem": "What confirms the diagnosis after a raised IGF-1?",
+      "options": [
+        "Failure of growth hormone to suppress during an oral glucose tolerance test",
+        "A rise in growth hormone after an oral glucose load",
+        "A fall in IGF-1 after fasting for 24 hours",
+        "A growth hormone level above 10 ng/mL at midnight"
+      ],
+      "answer": 0,
+      "explanation": "Glucose normally suppresses growth hormone. In acromegaly it fails to suppress during the 75 g oral glucose tolerance test, and a pituitary MRI then locates the adenoma.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6yJpYBLheQXEhSzDMCuFfg?t=1364",
+        "start_s": 1364,
+        "end_s": 1374
+      },
+      "tags": [
+        "diagnosis",
+        "ogtt"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "endo-l11-pituitary-disorders-acromegaly-q06",
+      "origin": "lecture",
+      "stem": "Why does the lecturer say a random growth hormone level cannot be used to diagnose acromegaly?",
+      "options": [
+        "It is too expensive to measure routinely",
+        "It falls in the morning and rises in the evening predictably",
+        "It is bound to carrier proteins and cannot be assayed",
+        "Secretion is pulsatile, so a single sample cannot be interpreted"
+      ],
+      "answer": 3,
+      "explanation": "Growth hormone comes in pulses and is highest at night, so one reading tells you nothing. That is why the diagnosis rests on IGF-1 and on failure to suppress during the glucose test.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6yJpYBLheQXEhSzDMCuFfg?t=1239",
+        "start_s": 1238,
+        "end_s": 1250
+      },
+      "tags": [
+        "diagnosis",
+        "growth hormone"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "endo-l11-pituitary-disorders-acromegaly-q07",
+      "origin": "lecture",
+      "stem": "Which three endocrine causes of carpal tunnel syndrome does the lecturer list?",
+      "options": [
+        "Acromegaly, diabetes and hypothyroidism",
+        "Acromegaly, hyperthyroidism and Cushing syndrome",
+        "Diabetes, hyperparathyroidism and prolactinoma",
+        "Hypothyroidism, Addison disease and acromegaly"
+      ],
+      "answer": 0,
+      "explanation": "The lecturer names acromegaly, diabetes and hypothyroidism as the endocrine causes of carpal tunnel syndrome, and adds that it appears in pregnancy and rheumatoid arthritis too.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6yJpYBLheQXEhSzDMCuFfg?t=999",
+        "start_s": 998,
+        "end_s": 1016
+      },
+      "tags": [
+        "acromegaly",
+        "carpal tunnel"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "endo-l11-pituitary-disorders-acromegaly-q08",
+      "origin": "lecture",
+      "stem": "Which mechanism does the lecturer give for the sleep apnoea that can kill an acromegaly patient?",
+      "options": [
+        "Central depression of the respiratory drive by growth hormone",
+        "Restrictive lung disease from kyphoscoliosis",
+        "Soft tissue overgrowth narrowing the pharynx",
+        "Left ventricular hypertrophy with pulmonary oedema"
+      ],
+      "answer": 2,
+      "explanation": "The tongue, pharynx and soft tissues enlarge and obstruct the airway at night; the lecturer lists it among the causes of death in acromegaly, along with cardiac and cancer complications.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6yJpYBLheQXEhSzDMCuFfg?t=692",
+        "start_s": 691,
+        "end_s": 701
+      },
+      "tags": [
+        "acromegaly",
+        "sleep apnoea"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "endo-l11-pituitary-disorders-acromegaly-q09",
+      "origin": "lecture",
+      "stem": "Which malignancy does the lecturer say is increased in acromegaly?",
+      "options": [
+        "Colorectal carcinoma",
+        "Nasopharyngeal carcinoma",
+        "Hepatocellular carcinoma",
+        "Multiple myeloma"
+      ],
+      "answer": 0,
+      "explanation": "The lecturer states that acromegaly raises cancer risk and singles out colorectal carcinoma, which is why he lists colonoscopy among the investigations. That is his teaching: the 2023 Acromegaly Consensus did not agree on colonoscopy for every patient, and a recent case-control found more colonic polyps without a significant rise in colorectal cancer, so the claim is presented as the lecture's position.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6yJpYBLheQXEhSzDMCuFfg?t=967",
+        "start_s": 967,
+        "end_s": 977
+      },
+      "tags": [
+        "acromegaly",
+        "malignancy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "endo-l11-pituitary-disorders-acromegaly-q10",
+      "origin": "lecture",
+      "stem": "What is first-line treatment for acromegaly, and how does it differ from prolactinoma?",
+      "options": [
+        "Dopamine agonist first, as in prolactinoma",
+        "Radiotherapy first in every patient",
+        "Somatostatin analogue first in every patient",
+        "Surgery, usually transsphenoidal, unlike prolactinoma which starts medically"
+      ],
+      "answer": 3,
+      "explanation": "The lecturer contrasts the two: prolactinoma starts with medical treatment, acromegaly with surgery, most often by the transsphenoidal route. Radiotherapy is for residual or inoperable disease.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6yJpYBLheQXEhSzDMCuFfg?t=1583",
+        "start_s": 1582,
+        "end_s": 1594
+      },
+      "tags": [
+        "treatment",
+        "surgery"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "endo-l11-pituitary-disorders-acromegaly-q11",
+      "origin": "lecture",
+      "stem": "What is pegvisomant and what does the lecturer say it does not do?",
+      "options": [
+        "A somatostatin analogue that shrinks the adenoma",
+        "A growth hormone receptor antagonist that does not act on the tumour",
+        "A dopamine agonist that lowers both growth hormone and prolactin",
+        "A radiotherapy implant placed into the sella"
+      ],
+      "answer": 1,
+      "explanation": "Pegvisomant blocks the growth hormone receptor and so removes the metabolic effects, but it has no action on the tumour itself, unlike dopamine agonists and somatostatin analogues.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/6yJpYBLheQXEhSzDMCuFfg?t=1810",
+        "start_s": 1809,
+        "end_s": 1821
+      },
+      "tags": [
+        "treatment",
+        "pegvisomant"
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}
