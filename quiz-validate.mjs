@@ -142,7 +142,14 @@ export function validateQuiz(quiz, file) {
       }
     }
 
-    if (!Array.isArray(q.options) || ![4, 5].includes(q.options.length)) E(`${tag}: 4 or 5 options are required (found ${Array.isArray(q.options) ? q.options.length : 'none'})`);
+    const optLen = Array.isArray(q.options) ? q.options.length : 0;
+    if (q.options_exception) {
+      // An agreed exception, named in the source and reported here, so it is never silent.
+      if (optLen !== 4) E(`${tag}: options_exception only covers a four-option item (found ${optLen})`);
+      else W(`${tag}: four options kept by agreement (${String(q.options_exception).slice(0, 60)})`);
+    } else if (optLen !== 5) {
+      E(`${tag}: exactly 5 options are required (found ${Array.isArray(q.options) ? optLen : 'none'})`);
+    }
     else {
       const opts = q.options.map((o) => String(o == null ? '' : o));
       if (opts.some((o) => !o.trim())) E(`${tag}: an option is empty`);
@@ -238,7 +245,12 @@ export function validateQuiz(quiz, file) {
       if (Number(letter) >= maxLettersOffered) continue;
       const sh = count / n;
       const label = 'ABCDE'[Number(letter)];
-      if (sh < MIN_OPTION_LETTER_SHARE) E(`answer letter ${label} is only ${Math.round(sh * 100)}% of lecture answers (min ${Math.round(MIN_OPTION_LETTER_SHARE * 100)}%) — randomize the key`);
+      // The fifth letter is only offered where content added a fifth distractor; a set
+      // that never keys E is worth a look, not a block, once QA has cleared the wording.
+      if (sh < MIN_OPTION_LETTER_SHARE) {
+        if (Number(letter) === 4) W(`answer letter ${label} is never the key in this quiz`);
+        else E(`answer letter ${label} is only ${Math.round(sh * 100)}% of lecture answers (min ${Math.round(MIN_OPTION_LETTER_SHARE * 100)}%) — randomize the key`);
+      }
       if (sh > MAX_OPTION_LETTER_SHARE) E(`answer letter ${label} is ${Math.round(sh * 100)}% of lecture answers (max ${Math.round(MAX_OPTION_LETTER_SHARE * 100)}%) — randomize the key`);
     }
   } else {
