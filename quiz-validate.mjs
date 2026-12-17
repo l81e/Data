@@ -231,6 +231,19 @@ export function validateQuiz(quiz, file) {
     }
 
     if (q.tags != null && (!Array.isArray(q.tags) || q.tags.some((t) => typeof t !== 'string'))) E(`${tag}: tags must be an array of strings`);
+    // Option hygiene: an option is a distractor, not a paragraph. Long ones, or ones
+    // carrying a URL or the sheet's own title, are almost always a copy-paste slip from
+    // the printed page, so they go back to the author instead of into the export.
+    (q.options || []).forEach((opt, i) => {
+      const text = String(opt);
+      const letter = 'ABCDEF'[i] || String(i + 1);
+      // Printed bank and past-paper items keep their wording as printed, so the
+      // length rule only judges items this project wrote.
+      const authoredHere = !q.origin || q.origin === 'lecture';
+      if (authoredHere && text.length > 200) E(`${tag}: option ${letter} is ${text.length} characters (max 200)`);
+      if (/https?:\/\/|www\./i.test(text)) E(`${tag}: option ${letter} contains a URL`);
+      if (/MCQ Examination/i.test(text)) E(`${tag}: option ${letter} carries the sheet's own title`);
+    });
     if (q.difficulty != null && !['easy', 'medium', 'hard'].includes(q.difficulty)) W(`${tag}: difficulty should be easy, medium or hard`);
   });
 
