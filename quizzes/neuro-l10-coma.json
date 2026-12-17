@@ -4,7 +4,7 @@
   "subject": "Neurology",
   "lecture": {
     "lecture_no": 10,
-    "title": "Coma (partial coverage: first 6 minutes)",
+    "title": "Coma - recording to 6 minutes, remainder from the lecturer's deck",
     "recording": {
       "provider": "spotify",
       "url": "https://open.spotify.com/episode/6EqWxRfAhYRZxcnQvbntFP"
@@ -19,7 +19,8 @@
         "Arousal, which is being awake, and content, which is the mental state",
         "Attention and memory",
         "Orientation to time and to place",
-        "Wakefulness and muscle tone"
+        "Wakefulness and muscle tone",
+        "The level of consciousness as a whole, graded by the Glasgow coma scale from eye, verbal and motor responses"
       ],
       "answer": 0,
       "explanation": "He splits consciousness into arousal (the patient is awake, eyes open, responsive without stimulation) and content (the mental state, which can be impaired while the patient is awake). Confusion belongs to the content side, not the arousal side.",
@@ -42,7 +43,8 @@
         "The cerebral cortex alone",
         "The reticular activating system in the brainstem",
         "The cerebellum",
-        "The thalamus alone"
+        "The thalamus alone",
+        "The hypothalamus and the pituitary stalk, which drive the endocrine response to waking"
       ],
       "answer": 1,
       "explanation": "Arousal depends on the reticular activating system in the brainstem, which is why a brainstem lesion makes the patient prone to coma. The hemispheres supply the content rather than the wakefulness.",
@@ -65,8 +67,9 @@
       "options": [
         "Because the brainstem is larger than the hemispheres",
         "Because the hemispheres have no role in consciousness at all",
-        "Because the arousal system sits in the brainstem, while a hemisphere lesion must be large before consciousness is affected",
-        "Because brainstem lesions always cause raised intracranial pressure"
+        "Because the arousal system sits in the brainstem, while a hemisphere lesion must be large to affect it",
+        "Because brainstem lesions always cause raised intracranial pressure",
+        "Because the brainstem holds the cranial nerve nuclei that keep the airway open and drive the diaphragm"
       ],
       "answer": 2,
       "explanation": "The reticular activating system is in the brainstem, so even a small lesion there can produce coma; in the hemispheres he says the lesion has to be broad before consciousness is affected, which is why a small stroke usually does not confuse the patient.",
@@ -89,7 +92,8 @@
         "Arousal is impaired but content is preserved",
         "Both arousal and content are normal",
         "Arousal is preserved but the content of consciousness is impaired",
-        "The patient is in coma"
+        "The patient is in coma",
+        "The patient has delirium, which is an arousal disorder rather than a content disorder"
       ],
       "answer": 2,
       "explanation": "He separates the two: the patient can be awake and still have an affected mental state, confused and answering wrongly. That is an impairment of content with arousal intact, not coma.",
@@ -127,6 +131,390 @@
       "attribution": "Dr Helmy bank, page 44, printed number 10",
       "tags": [
         "past paper"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l10-coma-q06",
+      "origin": "lecture",
+      "stem": "Which level of arousal does the deck define as deep sleep from which the patient can be roused only by vigorous and repetitive stimulation?",
+      "options": [
+        "Stupor",
+        "Lethargy",
+        "Obtundation",
+        "Coma",
+        "Delirium"
+      ],
+      "answer": 0,
+      "explanation": "The deck's ladder runs from alert through lethargy and obtundation to stupor, where only vigorous repetitive stimulation rouses the patient and they slip back, and then to coma.",
+      "evidence": {
+        "kind": "slide",
+        "page": 6,
+        "image": "slides/neuro-l10-coma-p6.webp",
+        "note": "Levels of arousal: alert, lethargy as a mild reduction, obtundation as a moderate reduction with increased response time, stupor as deep sleep needing vigorous repetitive stimulation, coma as unarousable unresponsiveness (deck L10_Coma-c7c67678.pdf, PDF page 6)"
+      },
+      "tags": [
+        "coma"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l10-coma-q07",
+      "origin": "lecture",
+      "stem": "Which does the deck give as the definition of coma?",
+      "options": [
+        "Wakefulness with an inability to move or speak",
+        "Deep sleep with the sleep-wake cycles preserved",
+        "Reduced alertness with a longer response time to stimuli and increased drowsiness",
+        "Unarousable unresponsiveness with the eyes closed and no sleep-wake cycle",
+        "Confusion with disorientation to time before place"
+      ],
+      "answer": 3,
+      "explanation": "The deck separates coma from stupor on exactly this point: in coma the eyes are closed, the patient cannot be roused at all, and the sleep-wake cycle is gone, which is what makes it different from deep sleep.",
+      "evidence": {
+        "kind": "slide",
+        "page": 6,
+        "image": "slides/neuro-l10-coma-p6.webp",
+        "note": "Coma: sleep-like appearance, behaviourally unresponsive to all external stimuli, unarousable, eyes closed, sleep-wake cycles absent (deck L10_Coma-c7c67678.pdf, PDF page 6)"
+      },
+      "tags": [
+        "coma"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l10-coma-q08",
+      "origin": "lecture",
+      "stem": "Which lesion does the deck say can produce coma?",
+      "options": [
+        "A single thalamic lesion",
+        "A unilateral hemispheric lesion of any size, however small, because one hemisphere is enough to lose awareness",
+        "A lesion below the lower third of the pons on one side",
+        "A lesion confined to both occipital lobes",
+        "Bilateral extensive hemispheric damage, or a brainstem lesion above the lower third of the pons"
+      ],
+      "answer": 4,
+      "explanation": "The deck's rule is that either the hemispheres go down on both sides and extensively, or the brainstem reticular core is destroyed above the lower third of the pons; a single small lesion does neither.",
+      "evidence": {
+        "kind": "slide",
+        "page": 7,
+        "image": "slides/neuro-l10-coma-p7.webp",
+        "note": "To cause coma: bilateral extensive hemispheric lesions, or brainstem lesions above the lower third of the pons destroying both sides of the paramedian reticular formation (deck L10_Coma-c7c67678.pdf, PDF page 7)"
+      },
+      "tags": [
+        "coma"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "neuro-l10-coma-q09",
+      "origin": "lecture",
+      "stem": "How does the deck describe locked-in syndrome?",
+      "options": [
+        "Awake and alert but unable to move or speak, with vertical eye movements often spared",
+        "The patient is unrousable with absent sleep-wake cycles",
+        "The patient is drowsy and disoriented but answers questions",
+        "The patient shows no response to any stimulus at all but resists passive movement of the limbs",
+        "The patient is apnoeic with fixed dilated pupils"
+      ],
+      "answer": 0,
+      "explanation": "The deck puts it beside coma precisely to make the contrast: awareness is intact and the eyes can still move vertically, which is how a bedside examination separates the two.",
+      "evidence": {
+        "kind": "slide",
+        "page": 9,
+        "image": "slides/neuro-l10-coma-p9.webp",
+        "note": "Locked-in syndrome: awake and alert but unable to move or speak, from a pontine lesion affecting lateral eye movement and motor control, with vertical eye movements and blinking often spared (deck L10_Coma-c7c67678.pdf, PDF page 9)"
+      },
+      "tags": [
+        "coma"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l10-coma-q10",
+      "origin": "lecture",
+      "stem": "Which does the deck give as the major defect in a confusional state?",
+      "options": [
+        "A dense amnesia for events after a head injury",
+        "Loss of awareness of self with absent sleep-wake cycles",
+        "Disorientation to person before time",
+        "A lack of attention, with disorientation to time before place before person",
+        "A preserved attention span with fluent but meaningless speech and no awareness of the deficit at all"
+      ],
+      "answer": 3,
+      "explanation": "The deck builds the confusional state around attention, and gives the order in which orientation fails: time first, then place, then person.",
+      "evidence": {
+        "kind": "slide",
+        "page": 10,
+        "image": "slides/neuro-l10-coma-p10.webp",
+        "note": "Confusional state: major defect is lack of attention, disorientation to time then place then person, slower and less clear thinking, faulty memory with poor digit span, misinterpretation of stimuli, drowsiness alternating with irritability (deck L10_Coma-c7c67678.pdf, PDF page 10)"
+      },
+      "tags": [
+        "coma"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l10-coma-q11",
+      "origin": "lecture",
+      "stem": "Which finding does the deck give as a sign of psychogenic unresponsiveness?",
+      "options": [
+        "Absent corneal reflexes with fixed dilated pupils, absent oculocephalic responses and sustained apnoea",
+        "Fixed dilated pupils with absent oculocephalic reflexes",
+        "Extensor plantar responses on both sides",
+        "An isoelectric electroencephalogram",
+        "A brisk lid contraction on attempting the corneal reflex, with limbs resisting passive movement"
+      ],
+      "answer": 4,
+      "explanation": "The deck's signs are a brisk lid contraction when the corneal reflex is attempted, resistance to passive limb movement, and the absence of the signs of organic disease. None of them is diagnostic on its own: each is a described bedside tell that an examiner weighs with the rest of the picture, so the item asks what the deck describes, not a test that settles the diagnosis.",
+      "evidence": {
+        "kind": "slide",
+        "page": 11,
+        "image": "slides/neuro-l10-coma-p11.webp",
+        "note": "Psychogenic unresponsiveness: some response to external stimuli, vigorous orbicularis oculi contraction when eliciting the corneal reflex, marked resistance to passive movement, and no signs of organic disease (deck L10_Coma-c7c67678.pdf, PDF page 11)"
+      },
+      "tags": [
+        "coma"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l10-coma-q12",
+      "origin": "lecture",
+      "stem": "What does the deck give as the general rule for the pupils in metabolic encephalopathy?",
+      "options": [
+        "Small pupils with the light reflex preserved",
+        "Fixed mid-sized pupils unresponsive to light",
+        "An ipsilateral fixed dilated pupil",
+        "Pinpoint pupils with the light reflex absent",
+        "Bilaterally dilated pupils reacting briskly"
+      ],
+      "answer": 0,
+      "explanation": "This is the deck's dividing line between metabolic and structural coma: metabolic keeps the reflex, while structural lesions produce asymmetry or a fixed pupil.",
+      "evidence": {
+        "kind": "slide",
+        "page": 24,
+        "image": "slides/neuro-l10-coma-p24.webp",
+        "note": "Pupils: most metabolic encephalopathies give small pupils with preserved light reflex; atropine and cerebral anoxia dilate, opiates constrict (deck L10_Coma-c7c67678.pdf, PDF page 24)"
+      },
+      "tags": [
+        "coma"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l10-coma-q13",
+      "origin": "lecture",
+      "stem": "A patient's right pupil is fixed and dilated. Which lesion does the deck place there?",
+      "options": [
+        "A bilateral tegmental pontine lesion with pinpoint pupils",
+        "A third nerve lesion distal to its nucleus",
+        "A midbrain tectal lesion",
+        "A lateral medullary lesion",
+        "A midbrain nuclear lesion"
+      ],
+      "answer": 1,
+      "explanation": "The deck walks through the sites by their pupil signs, and an ipsilateral fixed dilated pupil belongs to the third nerve beyond its nucleus, which is where a compressive lesion such as a herniating uncus catches it.",
+      "evidence": {
+        "kind": "slide",
+        "page": 26,
+        "image": "slides/neuro-l10-coma-p26.webp",
+        "note": "Pupils by site: tectal lesions give round regular medium pupils fixed to light, nuclear lesions medium fixed irregular and unequal, third nerve distal to the nucleus an ipsilateral fixed dilated pupil, tegmental pontine lesions small pupils, lateral medullary lesions an ipsilateral Horner syndrome (deck L10_Coma-c7c67678.pdf, PDF page 26)"
+      },
+      "tags": [
+        "coma"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "neuro-l10-coma-q14",
+      "origin": "lecture",
+      "stem": "How does the deck describe the eye movement in a frontal lobe lesion?",
+      "options": [
+        "A conjugate downward spasm",
+        "The eyes deviate away from the side of the lesion",
+        "The eyes deviate towards the side of the lesion",
+        "A conjugate spasm to the opposite side",
+        "A complete bilateral paralysis of horizontal gaze"
+      ],
+      "answer": 2,
+      "explanation": "The frontal eye field drives the eyes to the opposite side, so a damaged frontal lobe lets the other side win and the eyes look towards the lesion; the pontine lesion gives the mirror picture.",
+      "evidence": {
+        "kind": "slide",
+        "page": 28,
+        "image": "slides/neuro-l10-coma-p28.webp",
+        "note": "Ocular movements: frontal lobe lesion deviates the eyes towards the side of the lesion, midbrain lesion gives a conjugate downward spasm, lateral pontine lesion a conjugate spasm to the opposite side (deck L10_Coma-c7c67678.pdf, PDF page 28)"
+      },
+      "tags": [
+        "coma"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l10-coma-q15",
+      "origin": "lecture",
+      "stem": "Which breathing pattern does the deck attach to pontine lesions?",
+      "options": [
+        "Sustained hyperventilation with a respiratory alkalosis",
+        "Hyperpnoea alternating with apnoea",
+        "Irregular breathing with random deep and shallow breaths",
+        "Apneustic breathing, with a pause at full inspiration",
+        "Rapid shallow breathing with a normal carbon dioxide"
+      ],
+      "answer": 3,
+      "explanation": "The deck maps each abnormal pattern to a level: apneustic with its pause at full inspiration to the pons, and the ataxic irregular pattern to the medulla.",
+      "evidence": {
+        "kind": "slide",
+        "page": 30,
+        "image": "slides/neuro-l10-coma-p30.webp",
+        "note": "Respiration: Cheyne-Stokes is non-specific in cerebral disease, central neurogenic hyperventilation with brainstem tegmental tumours, apneustic breathing with a pause at full inspiration in pontine lesions, ataxic breathing in medullary lesions (deck L10_Coma-c7c67678.pdf, PDF page 30)"
+      },
+      "tags": [
+        "coma"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "neuro-l10-coma-q16",
+      "origin": "lecture",
+      "stem": "How does the deck band the severity of coma by the Glasgow score?",
+      "options": [
+        "Severe at 12 or less, moderate 13 to 14, minor at 15 only",
+        "Severe at 5 or less, moderate 6 to 10, minor above 10",
+        "Severe at 10 or less, moderate 11 to 13, minor above 13",
+        "Severe at 3 only, moderate 4 to 8, minor above 8",
+        "Severe at 8 or less, moderate 9 to 12, minor 13 or more"
+      ],
+      "answer": 4,
+      "explanation": "The deck gives the three bands with the eight as the line that matters clinically, since 8 or less is the severe group.",
+      "evidence": {
+        "kind": "slide",
+        "page": 34,
+        "image": "slides/neuro-l10-coma-p34.webp",
+        "note": "Glasgow Coma Scale bands: severe GCS 8 or less, moderate 9 to 12, minor 13 or more (deck L10_Coma-c7c67678.pdf, PDF page 34)"
+      },
+      "tags": [
+        "coma"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l10-coma-q17",
+      "origin": "lecture",
+      "stem": "What does the deck say about the lumbar puncture in a comatose patient?",
+      "options": [
+        "Urgent in suspected meningitis, delayed until imaging in a suspected focal lesion, to avoid coning",
+        "It should always be done before imaging",
+        "It is contraindicated in every comatose patient",
+        "It should be done only after an isoelectric electroencephalogram has excluded non-convulsive status",
+        "It replaces blood glucose testing in the emergency room"
+      ],
+      "answer": 0,
+      "explanation": "The deck keeps both halves: the tap is urgent in suspected meningitis and dangerous in a suspected focal lesion, where it waits for the scan.",
+      "evidence": {
+        "kind": "slide",
+        "page": 37,
+        "image": "slides/neuro-l10-coma-p37.webp",
+        "note": "Investigations: blood glucose, electrolytes, liver function, calcium, osmolality and gases; CT is more urgent when a structural lesion is suspected; lumbar puncture is urgent with meningitis but delayed until imaging when a focal lesion is suspected, to avoid coning (deck L10_Coma-c7c67678.pdf, PDF page 37)"
+      },
+      "tags": [
+        "coma"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l10-coma-q18",
+      "origin": "lecture",
+      "stem": "On arrival in the emergency room, what does the deck put first in the unconscious patient?",
+      "options": [
+        "Immediate CT of the brain before anything else, including before a glucose is checked",
+        "Airway, breathing and circulation, with intravenous access and a blood glucose",
+        "A lumbar puncture before imaging",
+        "A full drug screen before any treatment",
+        "Intubation only after the Glasgow score is recorded"
+      ],
+      "answer": 1,
+      "explanation": "The deck's order is ABC first with a glucose and a drug screen on the way, because hypoglycaemia and opioid toxicity are both reversible at the bedside and neither waits for imaging.",
+      "evidence": {
+        "kind": "slide",
+        "page": 39,
+        "image": "slides/neuro-l10-coma-p39.webp",
+        "note": "Management on arrival: immediate attention to airway, breathing and circulation, intravenous access, blood for glucose, biochemistry and drug screening (deck L10_Coma-c7c67678.pdf, PDF page 39)"
+      },
+      "tags": [
+        "coma"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l10-coma-q19",
+      "origin": "lecture",
+      "stem": "How does the deck say the unconscious patient should be nursed?",
+      "options": [
+        "Sitting up at forty-five degrees",
+        "Flat on the back with a pillow",
+        "On his or her side, without a pillow",
+        "Prone with the head turned",
+        "On the back with the head raised on two pillows"
+      ],
+      "answer": 2,
+      "explanation": "The side position without a pillow is there to keep the airway clear of the tongue and of vomit, and the deck pairs it with the rest of the supportive care.",
+      "evidence": {
+        "kind": "slide",
+        "page": 41,
+        "image": "slides/neuro-l10-coma-p41.webp",
+        "note": "Nursing: maintenance of respiration, circulation and nutrition, nursed on the side without a pillow, intubation with tracheostomy for prolonged coma, catheterisation for retention or incontinence, fluids and nutrition (deck L10_Coma-c7c67678.pdf, PDF page 41)"
+      },
+      "tags": [
+        "coma"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l10-coma-q20",
+      "origin": "lecture",
+      "stem": "What does the deck say the electroencephalogram is useful for in coma?",
+      "options": [
+        "Confirming brain death within the first hour",
+        "Grading the severity of a structural lesion",
+        "Replacing CT when a focal lesion is suspected and the patient cannot be moved to the scanner",
+        "Identifying non-convulsive status epilepticus, and the flat trace of drug-induced coma",
+        "Measuring intracranial pressure without a monitor"
+      ],
+      "answer": 3,
+      "explanation": "The deck uses the EEG for the two cases the examination cannot settle: seizures without movement, and the flat trace of a drug-induced coma.",
+      "evidence": {
+        "kind": "slide",
+        "page": 37,
+        "image": "slides/neuro-l10-coma-p37.webp",
+        "note": "EEG: of value in identifying non-convulsive status epilepticus, and an isoelectric trace may occur with drug-induced coma (deck L10_Coma-c7c67678.pdf, PDF page 37)"
+      },
+      "tags": [
+        "coma"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l10-coma-q21",
+      "origin": "lecture",
+      "stem": "What does the deck say follows a coma that lasts more than two to three weeks?",
+      "options": [
+        "A full recovery of awareness",
+        "Coma continuing indefinitely without change",
+        "A locked-in state in which awareness is fully preserved but voluntary movement never returns",
+        "An isoelectric electroencephalogram",
+        "A persistent unresponsive state in which the sleep-wake cycles return"
+      ],
+      "answer": 4,
+      "explanation": "The deck separates coma from what follows it: the return of sleep-wake cycles marks the change, which is why coma is described as a state with a limited duration.",
+      "evidence": {
+        "kind": "slide",
+        "page": 8,
+        "image": "slides/neuro-l10-coma-p8.webp",
+        "note": "Patients who survive coma do not remain in it beyond two to three weeks; they develop a persistent unresponsive state with sleep-wake cycles returning (deck L10_Coma-c7c67678.pdf, PDF page 8)"
+      },
+      "tags": [
+        "coma"
       ],
       "difficulty": "medium"
     }
