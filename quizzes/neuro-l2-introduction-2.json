@@ -1,0 +1,280 @@
+{
+  "schema": "mb-quiz-student/1",
+  "quiz_id": "neuro-l2-introduction-2",
+  "subject": "Neurology",
+  "lecture": {
+    "lecture_no": 2,
+    "title": "Introduction 2",
+    "recording": {
+      "provider": "spotify",
+      "url": "https://open.spotify.com/episode/0bp7SrHpRg7yZkpvJs6RtL"
+    }
+  },
+  "questions": [
+    {
+      "id": "neuro-l2-introduction-2-q01",
+      "origin": "lecture",
+      "stem": "How many pairs of spinal nerves leave the cord, and how are they distributed?",
+      "options": [
+        "31 pairs: 8 cervical, 12 thoracic, 5 lumbar, 5 sacral, 1 coccygeal",
+        "33 pairs: 8 cervical, 12 thoracic, 6 lumbar, 6 sacral, 1 coccygeal",
+        "31 pairs: 7 cervical, 12 thoracic, 5 lumbar, 6 sacral, 1 coccygeal",
+        "30 pairs: 8 cervical, 12 thoracic, 5 lumbar, 5 sacral"
+      ],
+      "answer": 0,
+      "explanation": "One pair per spinal segment gives 31 pairs, and the lecturer walks through the segments in that order. The cervical count is 8 even though there are only 7 cervical vertebrae.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/0bp7SrHpRg7yZkpvJs6RtL?t=225",
+        "start_s": 225,
+        "end_s": 233
+      },
+      "tags": [
+        "spinal cord",
+        "anatomy"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l2-introduction-2-q02",
+      "origin": "lecture",
+      "stem": "Where does the spinal cord end, and what lies below that level?",
+      "options": [
+        "At L5, with the sacral cord below it",
+        "At T12, with the conus medullaris below it",
+        "At S1, with the filum terminale below it",
+        "At L1, with the cauda equina below it"
+      ],
+      "answer": 3,
+      "explanation": "The cord is central nervous system only down to L1; below that the roots continue as the cauda equina, which is peripheral nervous system. The lecturer uses this to explain why lumbar puncture is safe below L1.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/0bp7SrHpRg7yZkpvJs6RtL?t=138",
+        "start_s": 138,
+        "end_s": 146
+      },
+      "tags": [
+        "spinal cord",
+        "anatomy"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l2-introduction-2-q03",
+      "origin": "lecture",
+      "stem": "How is grey and white matter arranged in the spinal cord, compared with the brain?",
+      "options": [
+        "Grey matter outer in both",
+        "Grey matter outer in the cord, inner in the brain",
+        "Grey matter inner in the cord, outer in the brain",
+        "White matter inner in both"
+      ],
+      "answer": 2,
+      "explanation": "In the cord the grey matter sits inside in an H shape and the white matter outside, the reverse of the brain. The lecturer points at the darker H on the cross-section as the marker.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/0bp7SrHpRg7yZkpvJs6RtL?t=318",
+        "start_s": 317,
+        "end_s": 324
+      },
+      "tags": [
+        "spinal cord",
+        "anatomy"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l2-introduction-2-q04",
+      "origin": "lecture",
+      "stem": "Which horn of the spinal cord carries motor fibres and which carries sensory fibres?",
+      "options": [
+        "Anterior horn sensory, posterior horn motor",
+        "Anterior horn motor, posterior horn sensory",
+        "Both horns carry motor fibres only",
+        "Lateral horn sensory, anterior horn autonomic"
+      ],
+      "answer": 1,
+      "explanation": "The rule the lecturer repeats is posterior sensory, anterior motor, with the lateral horn for autonomic fibres. That is what lets you localise a lesion to the horn or the root.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/0bp7SrHpRg7yZkpvJs6RtL?t=376",
+        "start_s": 376,
+        "end_s": 381
+      },
+      "tags": [
+        "spinal cord",
+        "localisation"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l2-introduction-2-q05",
+      "origin": "lecture",
+      "stem": "Which disease does the lecturer give as the classic disorder of the anterior horn cell?",
+      "options": [
+        "Myasthenia gravis",
+        "Poliomyelitis",
+        "Multiple sclerosis",
+        "Guillain-Barre syndrome"
+      ],
+      "answer": 1,
+      "explanation": "Poliomyelitis is the disease he names as the classic anterior horn cell disorder. He then places myasthenia gravis at the neuromuscular junction, so the level of the lesion is not confused.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/0bp7SrHpRg7yZkpvJs6RtL?t=451",
+        "start_s": 451,
+        "end_s": 457
+      },
+      "tags": [
+        "anterior horn cell",
+        "localisation"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l2-introduction-2-q06",
+      "origin": "lecture",
+      "stem": "Which tracts carry deep sensation, and which carry pain and temperature?",
+      "options": [
+        "Gracile and cuneate for deep sensation; spinothalamic for pain and temperature",
+        "Spinothalamic for deep sensation; gracile and cuneate for pain and temperature",
+        "Corticospinal for deep sensation; spinocerebellar for pain and temperature",
+        "Gracile and cuneate for both"
+      ],
+      "answer": 0,
+      "explanation": "Deep sensation travels in the gracile and cuneate tracts of the posterior column; pain and temperature travel in the spinothalamic tract. The lecturer calls this the basis you cannot be without, even though it is not asked directly.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/0bp7SrHpRg7yZkpvJs6RtL?t=572",
+        "start_s": 572,
+        "end_s": 591
+      },
+      "tags": [
+        "sensory tracts",
+        "anatomy"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l2-introduction-2-q07",
+      "origin": "lecture",
+      "stem": "Which tract does the lecturer call the main motor tract?",
+      "options": [
+        "Spinothalamic tract",
+        "Dorsal column",
+        "Spinocerebellar tract",
+        "Corticospinal (pyramidal) tract"
+      ],
+      "answer": 3,
+      "explanation": "The corticospinal tract carries the motor order from the cortex down to the lower motor neuron, and its fibres leave the cord at the segment that supplies the muscle, which is why a lesion shows up at that level.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/0bp7SrHpRg7yZkpvJs6RtL?t=644",
+        "start_s": 644,
+        "end_s": 654
+      },
+      "tags": [
+        "motor tracts",
+        "anatomy"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l2-introduction-2-q08",
+      "origin": "lecture",
+      "stem": "A patient with a full bladder is suddenly frightened. What does the lecturer say explains the loss of the urge to void?",
+      "options": [
+        "Parasympathetic dominance closes the sphincter",
+        "Sympathetic dominance overrides the parasympathetic drive",
+        "Bladder filling stops because urine production falls",
+        "Conscious cortical control is lost under stress"
+      ],
+      "answer": 1,
+      "explanation": "Voiding is parasympathetic; under sudden stress the sympathetic fight-or-flight response dominates and the urge disappears. The lecturer uses this to show the two divisions working against each other.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/0bp7SrHpRg7yZkpvJs6RtL?t=890",
+        "start_s": 889,
+        "end_s": 894
+      },
+      "tags": [
+        "autonomic",
+        "bladder"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l2-introduction-2-q09",
+      "origin": "lecture",
+      "stem": "Which sequence does the lecturer give for the reflex arc?",
+      "options": [
+        "Receptor, sensory neuron, integration in the cord, motor neuron, effector",
+        "Motor neuron, receptor, integration, sensory neuron, effector",
+        "Receptor, motor neuron, effector, sensory neuron",
+        "Integration, receptor, effector, sensory neuron"
+      ],
+      "answer": 0,
+      "explanation": "The arc runs receptor to sensory neuron, integrates in the cord, then out along the motor neuron to the effector. The lecturer links it to the sensory tract ascending and the motor tract descending.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/0bp7SrHpRg7yZkpvJs6RtL?t=948",
+        "start_s": 947,
+        "end_s": 951
+      },
+      "tags": [
+        "reflex",
+        "physiology"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "neuro-l2-introduction-2-q10",
+      "origin": "lecture",
+      "stem": "Which set of findings does the lecturer attach to an upper motor neuron lesion versus a lower motor neuron lesion?",
+      "options": [
+        "Upper: hyporeflexia and hypotonia; lower: hyperreflexia and hypertonia",
+        "Both: hyperreflexia and fasciculations",
+        "Upper: hyperreflexia and hypertonia; lower: hyporeflexia, hypotonia and fasciculations",
+        "Upper: fasciculations; lower: hyperreflexia"
+      ],
+      "answer": 2,
+      "explanation": "Upper motor neuron lesions give hyperreflexia and increased tone; lower motor neuron lesions give hyporeflexia, reduced tone and fasciculations. Weakness itself can come from either, so the reflexes and tone are what separate them.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/0bp7SrHpRg7yZkpvJs6RtL?t=1150",
+        "start_s": 1150,
+        "end_s": 1155
+      },
+      "tags": [
+        "umn",
+        "lmn",
+        "examination"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "neuro-l2-introduction-2-q11",
+      "origin": "lecture",
+      "stem": "Which arteries make up the anterior and posterior circulations of the brain?",
+      "options": [
+        "Anterior: carotid system; posterior: vertebrobasilar system",
+        "Anterior: vertebrobasilar system; posterior: carotid system",
+        "Both arise from the external carotid artery",
+        "Anterior: basilar artery; posterior: middle cerebral artery"
+      ],
+      "answer": 0,
+      "explanation": "The anterior circulation is the carotid system, dividing into anterior and middle cerebral arteries; the posterior is the vertebrobasilar system, ending in the posterior cerebral arteries. The circle of Willis links them through the communicating arteries.",
+      "evidence": {
+        "kind": "recording",
+        "url": "https://open.spotify.com/episode/0bp7SrHpRg7yZkpvJs6RtL?t=1194",
+        "start_s": 1194,
+        "end_s": 1203
+      },
+      "tags": [
+        "blood supply",
+        "anatomy"
+      ],
+      "difficulty": "easy"
+    }
+  ]
+}
