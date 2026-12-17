@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import os from 'node:os';
 
 let failures = 0;
 let passed = 0;
@@ -2050,6 +2051,84 @@ function suite48() {
   assert(f404Html.includes('try { sessionStorage.setItem') && !f404Html.includes('/flash?'), '404.html wraps sessionStorage in try/catch cleanly');
 }
 
+
+// --- SUITE 49: Lecture quizzes (page contract + content validator) ---
+async function suite49() {
+  console.log('\n--- SUITE 49: Lecture Quiz Page Contract & Content Validation ---');
+  const quizHtml = fs.readFileSync('quiz.html', 'utf-8');
+  assert(quizHtml.includes('quizzes/index.json'), 'quiz.html loads the generated quiz manifest');
+  assert(quizHtml.includes('mb_quiz_progress_v1'), 'quiz.html persists progress in localStorage only');
+  assert(quizHtml.includes('evidenceHtml'), 'quiz.html renders a per-question evidence block');
+  assert(quizHtml.includes('fmtTime') && quizHtml.includes('start_s'), 'quiz.html turns seconds into a timestamped recording link');
+  assert(quizHtml.includes("searchParams.set('t'"), 'quiz.html uses the ?t= parameter for Spotify timestamp links');
+  assert(!/eval\s*\(/.test(quizHtml), 'quiz.html contains no eval');
+
+  const quizCss = fs.readFileSync('css/theme.css', 'utf-8');
+  assert(quizCss.includes('--panel') && quizHtml.includes('css/theme.css'), 'quiz.html uses the shared theme tokens');
+
+  const swJs = fs.readFileSync('sw.js', 'utf-8');
+  assert(swJs.includes("./quiz.html"), 'sw.js precaches quiz.html');
+  assert(swJs.includes("url.pathname.startsWith('/quizzes/')"), 'sw.js serves quiz content network-first');
+
+  const notFound = fs.readFileSync('404.html', 'utf-8');
+  assert(notFound.includes("path === '/quiz'"), '404.html routes /quiz to /quiz.html');
+
+  const indexHtmlQuiz = fs.readFileSync('index.html', 'utf-8');
+  assert(indexHtmlQuiz.includes('href="quiz.html"'), 'index.html links to the quiz page');
+
+  const manifestPath = 'quizzes/index.json';
+  if (fs.existsSync(manifestPath)) {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+    assert(manifest.schema === 'mb-quiz-index/1', 'quizzes/index.json declares the manifest schema');
+    assert(Array.isArray(manifest.quizzes), 'quizzes/index.json lists quizzes');
+    for (const q of manifest.quizzes) {
+      assert(fs.existsSync('quizzes/' + q.file), `quiz file exists for ${q.quiz_id} (${q.file})`);
+    }
+  }
+
+  const quizMod = await import('./quiz-validate.mjs');
+
+  const leaks = quizMod.leakScan('quizzes');
+  assert(leaks.length === 0, `student export carries no private fields (${leaks.slice(0, 3).join(' | ') || 'clean'})`);
+  const exported = fs.readdirSync('quizzes', { recursive: true }).map(String);
+  assert(!exported.some((f) => /\.(txt|srt|vtt|mp3|m4a|wav|zip)$/i.test(f)), 'no raw transcript or audio files in the export folder');
+  assert(!exported.some((f) => f.startsWith('_demo')), 'no demo fixtures in the export folder');
+
+  const fixture = {
+    quiz_id: 'fixture-quiz',
+    status: 'published',
+    subject: 'Neurology',
+    lecture: { lecture_no: 1, title: 'Fixture', date: '2026-01-01', transcript: { txt: 'x.txt', srt: 'x.srt', words: 10 } },
+    source_note: 'private note',
+    questions: [
+      { id: 'fixture-q1', origin: 'lecture', stem: 'Approved stem, long enough to look real', options: ['a', 'b', 'c', 'd'], answer: 0, explanation: 'Because the lecture says so in this sentence.', review: { status: 'approved' }, evidence: { kind: 'recording', start_s: 10, url: 'https://example.org/x', excerpt: 'secret words', excerpt_approved: true } },
+      { id: 'fixture-q2', origin: 'lecture', stem: 'Unapproved stem, also long enough', options: ['a', 'b', 'c', 'd'], answer: 1, explanation: 'Not approved yet, so it must not ship.', review: { status: 'hold' }, evidence: { kind: 'recording', start_s: 20, url: 'https://example.org/y' } }
+    ]
+  };
+  const exportedQuiz = quizMod.publicQuiz(fixture);
+  const exportedJson = JSON.stringify(exportedQuiz);
+  assert(exportedQuiz.schema === 'mb-quiz-student/1', 'export uses the student schema id');
+  assert(!exportedJson.includes('transcript') && !exportedJson.includes('source_note'), 'export drops the transcript block and the source note');
+  assert(!exportedJson.includes('2026-01-01') && !exportedJson.includes('"date"'), 'export drops the lecture date');
+  assert(!exportedJson.includes('"status"'), 'export drops review status');
+  assert(exportedQuiz.questions.length === 1 && exportedQuiz.questions[0].id === 'fixture-q1', 'export only carries approved questions');
+  assert(!exportedJson.includes('secret words'), 'export drops excerpt text when a timestamp link exists');
+
+  // Two candidates with the same quiz_id must be rejected, so a superseded file cannot ride along.
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-quiz-dup-'));
+  const dupQuiz = {
+    schema: 'mb-quiz/1', quiz_id: 'dup-test', status: 'staged', subject: 'Neurology',
+    lecture: { lecture_no: 1, title: 'Duplicate test' },
+    questions: [{ id: 'dup-test-q1', origin: 'lecture', stem: 'A stem long enough to be a real question here', options: ['a', 'b', 'c', 'd'], answer: 0, explanation: 'An explanation long enough to pass the minimum length rule.', evidence: { kind: 'excerpt', excerpt: 'A transcript line long enough to pass', note: 'no timestamp available' } }]
+  };
+  fs.writeFileSync(path.join(tmpDir, 'a.json'), JSON.stringify(dupQuiz));
+  fs.writeFileSync(path.join(tmpDir, 'b.json'), JSON.stringify(dupQuiz));
+  const dupRes = quizMod.validateAll({ dir: tmpDir, includeDemo: false });
+  assert(dupRes.errors.some((e) => /duplicate quiz_id/.test(e)), 'validator rejects two candidates with the same quiz_id');
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+
+}
+
 suite36();
 suite37();
 suite38();
@@ -2063,6 +2142,7 @@ suite45();
 suite46();
 suite47();
 suite48();
+await suite49();
 
 console.log('\n==================================================');
 if (failures === 0) {

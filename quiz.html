@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lecture Quizzes — MedicineBank</title>
+<meta name="description" content="Interactive MCQ quizzes built from Medicine 2 lecture recordings, with the exact part of the lecture behind every answer." />
+<link rel="icon" type="image/png" href="favicon.png" />
+<link rel="icon" type="image/x-icon" href="favicon.ico" />
+<link rel="apple-touch-icon" href="favicon.png" />
+<link rel="manifest" href="manifest.json" />
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('mb_theme');
+      if (t && t !== 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/theme.css" />
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  [hidden]{display:none !important;}
+  :root{
+    --ok:#3ba55c;
+    --ok-soft:rgba(59,165,92,0.14);
+    --bad:#d9534f;
+    --bad-soft:rgba(217,83,79,0.14);
+    --radius:14px;
+  }
+  html,body{min-height:100%;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter','Cairo',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+
+  /* ---------- header ---------- */
+  .qz-header{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px max(16px,env(safe-area-inset-left)) 12px max(16px,env(safe-area-inset-right));
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .qz-brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-0.01em;}
+  .qz-brand img{width:28px;height:28px;border-radius:8px;object-fit:cover;}
+  .qz-brand small{display:block;font-weight:500;font-size:11px;color:var(--text-faint);letter-spacing:0.06em;text-transform:uppercase;}
+  .qz-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .qz-nav a{
+    font-size:13px;font-weight:600;text-decoration:none;color:var(--text-dim);
+    padding:7px 12px;border-radius:999px;border:1px solid transparent;
+  }
+  .qz-nav a:hover{color:var(--text);border-color:var(--line);background:var(--panel);}
+
+  /* ---------- layout ---------- */
+  .qz-main{max-width:920px;margin:0 auto;padding:22px 16px 72px;}
+  .qz-view[hidden]{display:none;}
+
+  .qz-banner{
+    display:flex;gap:10px;align-items:flex-start;
+    padding:10px 14px;margin-bottom:18px;border-radius:10px;
+    border:1px solid var(--line);
+    background:var(--panel);
+    font-size:13px;color:var(--text-dim);
+  }
+  .qz-banner strong{color:var(--text);}
+
+  .qz-hero{margin:8px 0 22px;}
+  .qz-hero h1{font-size:clamp(24px,4vw,32px);letter-spacing:-0.02em;line-height:1.2;}
+  .qz-hero p{color:var(--text-dim);margin-top:8px;font-size:14.5px;max-width:62ch;}
+  .qz-batchnote{font-size:13px;color:var(--text-dim);border-left:2px solid var(--line);padding-left:10px;margin:0 0 14px;max-width:62ch;}
+
+  .qz-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px;}
+  .qz-chip{
+    padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+    background:var(--panel);color:var(--text-dim);font-size:13px;font-weight:600;
+    transition:all .15s ease;
+  }
+  .qz-chip:hover{color:var(--text);border-color:var(--text-faint);}
+  .qz-chip[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);}
+
+  .qz-list{display:grid;gap:10px;}
+  .qz-card{
+    display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+    padding:16px 18px;border-radius:var(--radius);
+    border:1px solid var(--line);background:var(--panel);
+    transition:transform .12s ease,border-color .15s ease,background .15s ease;
+  }
+  .qz-card:hover{transform:translateY(-1px);border-color:var(--text-faint);background:var(--panel-hi);}
+  .qz-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .qz-card-main{flex:1;min-width:0;}
+  .qz-card-kicker{display:block;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-faint);}
+  .qz-card-title{display:block;font-size:16px;font-weight:700;letter-spacing:-0.01em;margin-top:3px;}
+  .qz-card-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:12px;color:var(--text-dim);}
+  .qz-tag{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:2px 9px;border-radius:999px;border:1px solid var(--line-soft);
+    background:var(--bg);font-size:11.5px;font-weight:600;color:var(--text-dim);
+  }
+  .qz-tag.ok{color:var(--ok);border-color:var(--ok-soft);background:var(--ok-soft);}
+  .qz-tag.mix{color:var(--accent);border-color:var(--line);}
+  .qz-score-ring{
+    flex:none;width:52px;height:52px;border-radius:50%;
+    display:grid;place-items:center;font-size:13px;font-weight:800;
+    border:2px solid var(--line);color:var(--text-dim);
+  }
+  .qz-score-ring[data-has="1"]{border-color:var(--ok);color:var(--ok);}
+
+  .qz-empty{
+    padding:34px 22px;border:1px dashed var(--line);border-radius:var(--radius);
+    text-align:center;color:var(--text-dim);font-size:14px;background:var(--panel);
+  }
+  .qz-empty h2{font-size:17px;color:var(--text);margin-bottom:6px;}
+
+  /* ---------- runner ---------- */
+  .qz-runbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;}
+  .qz-back{
+    display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;
+    color:var(--text-dim);padding:7px 12px;border-radius:999px;border:1px solid var(--line);
+  }
+  .qz-back:hover{color:var(--text);}
+  .qz-runbar-title{flex:1;min-width:180px;}
+  .qz-runbar-title b{display:block;font-size:15px;letter-spacing:-0.01em;}
+  .qz-runbar-title span{font-size:12px;color:var(--text-faint);}
+  .qz-select{
+    appearance:none;padding:8px 30px 8px 12px;border-radius:999px;
+    border:1px solid var(--line);background:var(--panel) no-repeat right 10px center;
+    background-image:linear-gradient(45deg,transparent 50%,var(--text-dim) 50%),linear-gradient(135deg,var(--text-dim) 50%,transparent 50%);
+    background-size:5px 5px,5px 5px;background-position:calc(100% - 15px) 15px,calc(100% - 10px) 15px;
+    font-size:12.5px;font-weight:600;color:var(--text-dim);
+  }
+  .qz-select:hover{color:var(--text);}
+
+  .qz-progress{height:4px;border-radius:999px;background:var(--line-soft);overflow:hidden;margin-bottom:18px;}
+  .qz-progress > i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease;}
+
+  .qz-qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;}
+  .qz-qcount{font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-faint);}
+  .qz-src{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--text-dim);}
+  .qz-src[data-origin="lecture"]{color:var(--accent);}
+  .qz-src[data-origin="arcana-bank"],.qz-src[data-origin="arcana-ai"],.qz-src[data-origin="past-exam"],.qz-src[data-origin="course-old"]{color:var(--text);background:var(--panel-hi);}
+
+  .qz-stem{font-size:clamp(17px,2.4vw,20px);font-weight:600;line-height:1.45;letter-spacing:-0.01em;margin-bottom:18px;}
+
+  .qz-options{display:grid;gap:10px;}
+  .qz-opt{
+    display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+    padding:14px 16px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel);font-size:15px;line-height:1.5;
+    transition:border-color .12s ease,background .12s ease,transform .08s ease;
+  }
+  .qz-opt:hover:not(:disabled){border-color:var(--text-faint);background:var(--panel-hi);}
+  .qz-opt:active:not(:disabled){transform:scale(.995);}
+  .qz-opt:disabled{cursor:default;}
+  .qz-opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .qz-letter{
+    flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    font-size:12.5px;font-weight:800;border:1px solid var(--line);color:var(--text-dim);
+  }
+  .qz-opt[data-state="chosen"]{border-color:var(--accent);}
+  .qz-opt[data-state="correct"]{border-color:var(--ok);background:var(--ok-soft);}
+  .qz-opt[data-state="correct"] .qz-letter{border-color:var(--ok);color:var(--ok);}
+  .qz-opt[data-state="wrong"]{border-color:var(--bad);background:var(--bad-soft);}
+  .qz-opt[data-state="wrong"] .qz-letter{border-color:var(--bad);color:var(--bad);}
+
+  .qz-feedback{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;}
+  .qz-feedback[hidden]{display:none;}
+  .qz-verdict{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;padding:12px 16px;font-size:14px;font-weight:700;border-bottom:1px solid var(--line-soft);}
+  .qz-verdict[data-ok="1"]{color:var(--ok);}
+  .qz-verdict[data-ok="0"]{color:var(--bad);}
+  .qz-verdict span.why{font-weight:500;color:var(--text-dim);font-size:13px;flex:1 1 100%;min-width:0;}
+  .qz-explain{padding:14px 16px;font-size:14.5px;color:var(--text);}
+  .qz-evidence{margin:0 16px 16px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line-soft);}
+  .qz-evidence[hidden]{display:none;}
+  .qz-ev-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--text-faint);margin-bottom:8px;}
+  .qz-ev-link{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 14px;border-radius:999px;border:1px solid var(--accent);
+    color:var(--bg);background:var(--accent);font-size:13px;font-weight:700;text-decoration:none;
+  }
+  .qz-ev-link:hover{opacity:.88;}
+  .qz-ev-quote{
+    font-size:14px;color:var(--text);border-left:2px solid var(--text-faint);
+    padding-left:12px;margin-top:10px;font-style:italic;
+  }
+  .qz-ev-meta{margin-top:10px;font-size:12px;color:var(--text-faint);line-height:1.6;}
+  .qz-ev-note{margin-top:8px;font-size:12.5px;color:var(--text-dim);}
+  .qz-ev-note b{color:var(--text);}
+
+  .qz-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap;}
+  .qz-btn{
+    padding:12px 22px;border-radius:999px;font-size:14px;font-weight:700;
+    border:1px solid var(--line);background:var(--panel);color:var(--text);
+  }
+  .qz-btn:hover{border-color:var(--text-faint);}
+  .qz-btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent);}
+  .qz-btn.primary:hover{opacity:.9;}
+  .qz-btn[disabled]{opacity:.45;cursor:not-allowed;}
+  .qz-btn.primary[disabled]{background:var(--panel);color:var(--text-faint);border-color:var(--line);opacity:1;}
+
+  /* ---------- results ---------- */
+  .qz-result-hero{text-align:center;padding:14px 0 6px;}
+  .qz-result-score{font-size:clamp(44px,9vw,64px);font-weight:800;letter-spacing:-0.03em;line-height:1;}
+  .qz-result-sub{color:var(--text-dim);font-size:14px;margin-top:8px;}
+  .qz-breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0;}
+  .qz-stat{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);}
+  .qz-stat b{display:block;font-size:20px;letter-spacing:-0.01em;}
+  .qz-stat span{font-size:12px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.07em;font-weight:700;}
+  .qz-review{margin-top:22px;display:grid;gap:10px;}
+  .qz-review h2{font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-faint);margin-bottom:2px;}
+  .qz-rev{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);}
+  .qz-rev-q{font-size:14.5px;font-weight:600;}
+  .qz-rev-a{font-size:13.5px;margin-top:8px;color:var(--text-dim);}
+  .qz-rev-a b{color:var(--ok);font-weight:700;}
+  .qz-rev-a i{color:var(--bad);font-style:normal;}
+  .qz-rev details{margin-top:10px;font-size:13px;color:var(--text-dim);}
+  .qz-rev summary{cursor:pointer;font-weight:600;color:var(--text-dim);}
+  .qz-rev summary:hover{color:var(--text);}
+  .qz-rev .qz-evidence{margin:10px 0 0;}
+
+  .qz-footer{max-width:920px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--text-faint);line-height:1.7;}
+  .qz-footer a{color:var(--text-dim);}
+
+  @media (max-width:560px){
+    .qz-card{padding:14px;gap:10px;}
+    .qz-score-ring{width:44px;height:44px;font-size:12px;}
+    .qz-nav a{padding:6px 9px;font-size:12px;}
+    .qz-runbar-title{order:-1;flex-basis:100%;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="qz-header">
+  <a class="qz-brand" href="index.html">
+    <img src="IMG_3083.png" alt="" onerror="this.style.display='none';" />
+    <span>MedicineBank<small>Lecture Quizzes</small></span>
+  </a>
+  <nav class="qz-nav" aria-label="Site">
+    <a href="index.html">Curriculum</a>
+    <a href="flash.html">Flashcards</a>
+  </nav>
+</header>
+
+<main class="qz-main" id="qzMain">
+
+  <!-- ============ HUB ============ -->
+  <section class="qz-view" id="viewHub" aria-labelledby="hubTitle">
+    <div class="qz-banner" id="stageBanner" hidden></div>
+
+    <div class="qz-hero">
+      <h1 id="hubTitle">Lecture quizzes</h1>
+      <p id="hubLead">Practice questions written from each Medicine 2 recording.</p>
+    </div>
+
+    <p class="qz-batchnote" id="batchNote" hidden></p>
+
+    <div class="qz-toolbar" id="subjectTabs" role="group" aria-label="Filter by subject"></div>
+
+    <div class="qz-list" id="quizList" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ RUNNER ============ -->
+  <section class="qz-view" id="viewRun" hidden aria-labelledby="runTitle">
+    <div class="qz-runbar">
+      <button type="button" class="qz-back" id="backBtn">&#8592; All quizzes</button>
+      <div class="qz-runbar-title">
+        <b id="runTitle">Quiz</b>
+        <span id="runSub"></span>
+      </div>
+      <select class="qz-select" id="modeSelect" aria-label="Mode">
+        <option value="practice">Practice · instant feedback</option>
+        <option value="exam">Exam · feedback at the end</option>
+      </select>
+      <select class="qz-select" id="scopeSelect" aria-label="Question scope">
+        <option value="all">All questions</option>
+        <option value="lecture">Lecture only</option>
+        <option value="bank">Bank + past exams</option>
+      </select>
+    </div>
+
+    <div class="qz-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><i></i></div>
+
+    <div class="qz-qhead">
+      <span class="qz-qcount" id="qCount">Question 1</span>
+      <span class="qz-src" id="qSource">Lecture</span>
+    </div>
+
+    <h2 class="qz-stem" id="qStem" dir="auto"></h2>
+    <div class="qz-options" id="qOptions" role="group" aria-label="Answer options"></div>
+
+    <div class="qz-feedback" id="feedback" hidden>
+      <div class="qz-verdict" id="verdict"></div>
+      <div class="qz-explain" id="explain" dir="auto"></div>
+      <div class="qz-evidence" id="evidence" hidden></div>
+    </div>
+
+    <div class="qz-actions">
+      <button type="button" class="qz-btn" id="skipBtn" hidden>Skip</button>
+      <button type="button" class="qz-btn primary" id="nextBtn" disabled>Next question</button>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="qz-view" id="viewResult" hidden aria-labelledby="resTitle">
+    <div class="qz-result-hero">
+      <div class="qz-result-score" id="resScore">0%</div>
+      <div class="qz-result-sub" id="resSub"></div>
+    </div>
+
+    <div class="qz-breakdown" id="resBreakdown"></div>
+
+    <div class="qz-actions" style="justify-content:center;">
+      <button type="button" class="qz-btn" id="resMissedBtn">Retry missed</button>
+      <button type="button" class="qz-btn" id="resAgainBtn">Run it again</button>
+      <button type="button" class="qz-btn primary" id="resHomeBtn">All quizzes</button>
+    </div>
+
+    <div class="qz-review" id="resReview"></div>
+    <h2 class="qz-qcount" id="resReviewTitle" hidden>Every question</h2>
+  </section>
+
+  <!-- ============ ERROR ============ -->
+  <section class="qz-view" id="viewError" hidden>
+    <div class="qz-empty">
+      <h2 id="errTitle">Could not load the quizzes</h2>
+      <p id="errBody">Check your connection and try again.</p>
+      <p style="margin-top:14px;"><button type="button" class="qz-btn primary" id="retryBtn">Retry</button></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="qz-footer">
+  <p>Each item shows its source: a playback link when the lecture moment is timestamped, a short transcript excerpt when it is not, or the bank / past-exam it was written from. Transcript excerpts are machine output, not checked word for word. Bank and past-exam wording is paraphrased, never copied.</p>
+  <p>Progress is saved in this browser only. <a href="index.html">Back to the curriculum</a>.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var INDEX_URL = 'quizzes/index.json';
+  var STORE_KEY = 'mb_quiz_progress_v1';
+  var SOURCE_LABEL = {
+    'lecture': 'Lecture',
+    'arcana-bank': 'Arcana bank',
+    'arcana-ai': 'Arcana AI bank',
+    'past-exam': 'Past exam',
+    'course-old': 'Course notes'
+  };
+  var LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+  var state = {
+    manifest: null,
+    quiz: null,
+    subject: 'all',
+    mode: 'practice',
+    scope: 'all',
+    order: [],
+    pos: 0,
+    answers: {},     // qid -> chosen index
+    revealed: {},    // qid -> true once feedback shown
+    startedAt: 0
+  };
+
+  var el = {};
+  ['viewHub','viewRun','viewResult','viewError','stageBanner','subjectTabs','quizList',
+   'backBtn','runTitle','runSub','modeSelect','scopeSelect','progressBar','qCount','qSource',
+   'qStem','qOptions','feedback','verdict','explain','evidence','skipBtn','nextBtn',
+   'resScore','resSub','resBreakdown','resReview','resReviewTitle','resMissedBtn','resAgainBtn',
+   'resHomeBtn','errTitle','errBody','retryBtn'].forEach(function (id) { el[id] = document.getElementById(id); });
+
+  /* ---------------- helpers ---------------- */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function fmtTime(sec) {
+    var s = Math.max(0, Math.round(Number(sec) || 0));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    var mm = (h ? String(m).padStart(2, '0') : String(m));
+    return (h ? h + ':' : '') + mm + ':' + String(r).padStart(2, '0');
+  }
+  function isHttp(u) { return /^https?:\/\//i.test(String(u || '')); }
+  function timestampedUrl(url, sec) {
+    if (!isHttp(url)) return '';
+    try {
+      var u = new URL(url);
+      var host = u.hostname.replace(/^www\./, '').toLowerCase();
+      var t = Math.max(0, Math.round(Number(sec) || 0));
+      if (host === 'youtu.be' || host.endsWith('youtube.com') || host.endsWith('youtube-nocookie.com')) {
+        u.searchParams.set('t', t + 's');
+        return u.toString();
+      }
+      // Spotify honours ?t=<seconds> on episode links; the fragment form is not read by the web player.
+      if (host.endsWith('spotify.com')) { u.searchParams.set('t', String(t)); u.hash = ''; return u.toString(); }
+      if (!u.hash) u.hash = 't=' + t;
+      return u.toString();
+    } catch (e) { return url; }
+  }
+  function loadStore() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function saveStore(s) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  function quizProgress(quizId) {
+    var s = loadStore();
+    return s[quizId] || null;
+  }
+  function recordResult(quizId, perQuestion, pct) {
+    var s = loadStore();
+    var rec = s[quizId] || { seen: {}, best: 0, runs: 0 };
+    rec.seen = rec.seen || {};
+    Object.keys(perQuestion).forEach(function (qid) { rec.seen[qid] = perQuestion[qid] ? 1 : 0; });
+    rec.best = Math.max(Number(rec.best) || 0, pct);
+    rec.runs = (Number(rec.runs) || 0) + 1;
+    rec.lastAt = Date.now();
+    s[quizId] = rec;
+    saveStore(s);
+  }
+
+  function show(view) {
+    ['viewHub', 'viewRun', 'viewResult', 'viewError'].forEach(function (k) { el[k].hidden = (k !== view); });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  /* ---------------- data ---------------- */
+  function loadIndex() {
+    return fetch(INDEX_URL, { cache: 'no-cache' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+  }
+  function loadQuiz(file) {
+    return fetch('quizzes/' + file, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
+  /* ---------------- hub ---------------- */
+  function renderHub() {
+    var quizzes = (state.manifest && state.manifest.quizzes) || [];
+
+    var demo = quizzes.filter(function (q) { return q.status && q.status !== 'published'; });
+    if (demo.length) {
+      el.stageBanner.hidden = false;
+      el.stageBanner.innerHTML = '<span>&#9888;</span><span><strong>Preview build.</strong> ' + demo.length +
+        ' quiz' + (demo.length === 1 ? '' : 'zes') + ' here ' + (demo.length === 1 ? 'is' : 'are') +
+        ' still awaiting content and clinical review, and must not be handed to students yet.</span>';
+    } else {
+      el.stageBanner.hidden = true;
+    }
+
+    var hasBank = quizzes.some(function (q) {
+      return q.origins && Object.keys(q.origins).some(function (k) { return k !== 'lecture'; });
+    });
+    var lead = document.getElementById('hubLead');
+    if (lead) {
+      lead.textContent = hasBank
+        ? 'Practice questions written from each Medicine 2 recording, plus bank and past-exam items where a quiz includes them. Every answer points back to its source.'
+        : 'Practice questions written from each Medicine 2 recording. Every answer points back to its source: a playback link where the lecture moment is timestamped, or a short transcript excerpt where it is not.';
+    }
+
+    var noteEl = document.getElementById('batchNote');
+    if (noteEl) {
+      if (state.manifest.batch_note) { noteEl.textContent = state.manifest.batch_note; noteEl.hidden = false; }
+      else { noteEl.hidden = true; }
+    }
+
+    var subjects = [];
+    quizzes.forEach(function (q) { if (subjects.indexOf(q.subject) < 0) subjects.push(q.subject); });
+    subjects.sort();
+
+    el.subjectTabs.innerHTML = ['all'].concat(subjects).map(function (s) {
+      var label = s === 'all' ? 'All subjects' : s;
+      var count = s === 'all' ? quizzes.length : quizzes.filter(function (q) { return q.subject === s; }).length;
+      return '<button type="button" class="qz-chip" data-subject="' + esc(s) + '" aria-pressed="' +
+        (state.subject === s ? 'true' : 'false') + '">' + esc(label) + ' <span style="opacity:.6">' + count + '</span></button>';
+    }).join('');
+
+    var list = quizzes.filter(function (q) { return state.subject === 'all' || q.subject === state.subject; });
+    list.sort(function (a, b) {
+      if (a.subject !== b.subject) return a.subject < b.subject ? -1 : 1;
+      return (Number(a.lecture_no) || 0) - (Number(b.lecture_no) || 0);
+    });
+
+    if (!list.length) {
+      el.quizList.innerHTML = '<div class="qz-empty"><h2>Quizzes are on the way</h2>' +
+        '<p>Each Medicine 2 recording gets its own quiz here as soon as its questions pass review.</p></div>';
+      return;
+    }
+
+    el.quizList.innerHTML = list.map(function (q) {
+      var prog = quizProgress(q.quiz_id);
+      var seen = prog && prog.seen ? Object.keys(prog.seen).length : 0;
+      var best = prog ? Number(prog.best) || 0 : 0;
+      var total = Number(q.question_count) || 0;
+      var mixed = q.origins && Object.keys(q.origins).some(function (k) { return k !== 'lecture'; });
+      var tags = [];
+      tags.push('<span class="qz-tag">' + total + ' questions</span>');
+      if (q.has_recording) tags.push('<span class="qz-tag ok">&#9654; Lecture links</span>');
+      else tags.push('<span class="qz-tag">Transcript only</span>');
+      if (mixed) tags.push('<span class="qz-tag mix">Mixed sources</span>');
+      if (seen) tags.push('<span class="qz-tag">' + seen + '/' + total + ' answered</span>');
+      if (q.status && q.status !== 'published') tags.push('<span class="qz-tag">In review</span>');
+      return '<button type="button" class="qz-card" data-quiz="' + esc(q.quiz_id) + '">' +
+        '<span class="qz-card-main">' +
+          '<span class="qz-card-kicker">' + esc(q.subject) + (q.lecture_no ? ' &middot; L' + esc(q.lecture_no) : '') + '</span>' +
+          '<span class="qz-card-title">' + esc(q.title) + '</span>' +
+          '<span class="qz-card-meta">' + tags.join('') + '</span>' +
+        '</span>' +
+        '<span class="qz-score-ring" data-has="' + (best ? '1' : '0') + '">' + (best ? best + '%' : '&#8594;') + '</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  el.subjectTabs.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-subject]');
+    if (!b) return;
+    state.subject = b.getAttribute('data-subject');
+    renderHub();
+  });
+
+  el.quizList.addEventListener('click', function (e) {
+    var card = e.target.closest('[data-quiz]');
+    if (!card) return;
+    openQuiz(card.getAttribute('data-quiz'));
+  });
+
+  /* ---------------- quiz lifecycle ---------------- */
+  function openQuiz(quizId) {
+    var entry = (state.manifest.quizzes || []).filter(function (q) { return q.quiz_id === quizId; })[0];
+    if (!entry) return;
+    show('viewRun');
+    el.runTitle.textContent = entry.subject + (entry.lecture_no ? ' L' + entry.lecture_no : '') + ' — ' + entry.title;
+    el.runSub.textContent = 'Loading…';
+    el.qStem.textContent = 'Loading…';
+    el.qOptions.innerHTML = '';
+    el.feedback.hidden = true;
+    loadQuiz(entry.file).then(function (quiz) {
+      state.quiz = quiz;
+      startRun();
+    }).catch(function (err) {
+      fail('Could not open this quiz', 'The quiz file did not load (' + err.message + '). Try again.');
+    });
+  }
+
+  function scopedQuestions() {
+    var qs = (state.quiz && state.quiz.questions) || [];
+    if (state.scope === 'lecture') qs = qs.filter(function (q) { return q.origin === 'lecture'; });
+    if (state.scope === 'bank') qs = qs.filter(function (q) { return q.origin !== 'lecture'; });
+    return qs;
+  }
+
+  function startRun(onlyIds) {
+    var qs = scopedQuestions();
+    if (onlyIds && onlyIds.length) {
+      qs = qs.filter(function (q) { return onlyIds.indexOf(q.id) >= 0; });
+    }
+    state.order = qs;
+    state.pos = 0;
+    state.answers = {};
+    state.revealed = {};
+    state.startedAt = Date.now();
+    el.runSub.textContent = qs.length + ' question' + (qs.length === 1 ? '' : 's') +
+      (state.mode === 'exam' ? ' · exam mode' : ' · practice mode');
+    if (!qs.length) {
+      el.qStem.textContent = 'No questions in this filter yet.';
+      el.qOptions.innerHTML = '';
+      el.feedback.hidden = true;
+      el.nextBtn.disabled = true;
+      return;
+    }
+    renderQuestion();
+  }
+
+  function currentQ() { return state.order[state.pos]; }
+
+  function renderQuestion() {
+    var q = currentQ();
+    if (!q) return finish();
+    var total = state.order.length;
+
+    el.qCount.textContent = 'Question ' + (state.pos + 1) + ' of ' + total;
+    el.qSource.textContent = SOURCE_LABEL[q.origin] || 'Lecture';
+    el.qSource.setAttribute('data-origin', q.origin || 'lecture');
+    el.qStem.textContent = q.stem;
+
+    var chosen = state.answers[q.id];
+    var revealed = !!state.revealed[q.id] || state.mode === 'exam';
+    el.qOptions.innerHTML = q.options.map(function (opt, i) {
+      var st = '';
+      if (state.mode === 'practice' && state.revealed[q.id]) {
+        if (i === q.answer) st = 'correct';
+        else if (i === chosen) st = 'wrong';
+      } else if (i === chosen) {
+        st = 'chosen';
+      }
+      return '<button type="button" class="qz-opt" data-opt="' + i + '" data-state="' + st + '"' +
+        (revealed && state.mode === 'practice' ? ' disabled' : '') +
+        ' aria-pressed="' + (i === chosen ? 'true' : 'false') + '">' +
+        '<span class="qz-letter">' + LETTERS[i] + '</span><span dir="auto">' + esc(opt) + '</span></button>';
+    }).join('');
+
+    var pct = Math.round(((state.pos) / total) * 100);
+    el.progressBar.querySelector('i').style.width = pct + '%';
+    el.progressBar.setAttribute('aria-valuenow', String(pct));
+
+    el.feedback.hidden = true;
+    el.skipBtn.hidden = true;
+    el.nextBtn.disabled = !state.answers.hasOwnProperty(q.id);
+    el.nextBtn.textContent = (state.pos === total - 1) ? 'Finish' : 'Next question';
+
+    if (state.mode === 'practice' && state.revealed[q.id]) {
+      showFeedback(q);
+      el.nextBtn.disabled = false;
+    }
+  }
+
+  function selectOption(i) {
+    var q = currentQ();
+    if (!q) return;
+    if (state.mode === 'practice' && state.revealed[q.id]) return;
+    state.answers[q.id] = i;
+
+    if (state.mode === 'practice') {
+      state.revealed[q.id] = true;
+      var buttons = el.qOptions.querySelectorAll('.qz-opt');
+      buttons.forEach(function (b, idx) {
+        b.disabled = true;
+        b.setAttribute('data-state', idx === q.answer ? 'correct' : (idx === i ? 'wrong' : ''));
+      });
+      showFeedback(q);
+    } else {
+      el.qOptions.querySelectorAll('.qz-opt').forEach(function (b, idx) {
+        b.setAttribute('data-state', idx === i ? 'chosen' : '');
+        b.setAttribute('aria-pressed', idx === i ? 'true' : 'false');
+      });
+    }
+    el.nextBtn.disabled = false;
+  }
+
+  function showFeedback(q) {
+    var chosen = state.answers[q.id];
+    var ok = chosen === q.answer;
+    el.feedback.hidden = false;
+    el.verdict.setAttribute('data-ok', ok ? '1' : '0');
+    el.verdict.innerHTML = (ok ? '&#10003; Correct' : '&#10007; Not quite') +
+      '<span class="why">' + (ok ? '' : 'Answer: ' + LETTERS[q.answer] + '. ' + esc(q.options[q.answer])) + '</span>';
+    el.explain.textContent = q.explanation || '';
+    var ev = evidenceHtml(q);
+    if (ev) { el.evidence.innerHTML = ev; el.evidence.hidden = false; }
+    else { el.evidence.hidden = true; el.evidence.innerHTML = ''; }
+  }
+
+  function evidenceHtml(q) {
+    var ev = q.evidence || {};
+    var quiz = state.quiz || {};
+    var lecture = quiz.lecture || {};
+    var rec = lecture.recording || null;
+    var kind = ev.kind || (ev.excerpt ? 'excerpt' : 'source');
+    var parts = [];
+
+    var headLabel = kind === 'recording' ? 'Where this was said'
+      : kind === 'excerpt' ? 'Transcript excerpt'
+      : 'Where this comes from';
+
+    parts.push('<div class="qz-ev-head">' + headLabel + '</div>');
+
+    if (kind === 'recording') {
+      var url = isHttp(ev.url) ? ev.url : (rec && isHttp(rec.url) && ev.start_s != null ? timestampedUrl(rec.url, ev.start_s) : '');
+      if (url) {
+        parts.push('<a class="qz-ev-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">&#9654; Play from ' + esc(fmtTime(ev.start_s)) + '</a>');
+        if (ev.end_s != null && Number(ev.end_s) > Number(ev.start_s)) {
+          parts.push('<div class="qz-ev-meta" style="margin-top:8px;">Passage quoted: ' + esc(fmtTime(ev.start_s)) + ' - ' + esc(fmtTime(ev.end_s)) + '</div>');
+        }
+      }
+      if (ev.excerpt) parts.push('<blockquote class="qz-ev-quote" dir="auto">' + esc(ev.excerpt) + '</blockquote>');
+      var meta = [];
+      if (rec && rec.provider) meta.push(esc(rec.provider === 'youtube' ? 'Lecture recording (YouTube)' : rec.provider === 'spotify' ? 'Lecture recording (Spotify)' : rec.provider));
+      if (ev.excerpt) meta.push('transcript excerpt (machine transcription)');
+      if (ev.slide) meta.push('Slide ' + esc(ev.slide));
+      if (ev.verified === false) meta.push('Timestamp not verified against a complete transcript');
+      if (meta.length) parts.push('<div class="qz-ev-meta">' + meta.join(' &middot; ') + '</div>');
+    } else if (kind === 'excerpt') {
+      if (ev.excerpt) parts.push('<blockquote class="qz-ev-quote" dir="auto">' + esc(ev.excerpt) + '</blockquote>');
+      var m2 = [];
+      if (ev.excerpt) m2.push('transcript excerpt (machine transcription)');
+      if (ev.slide) m2.push('Slide ' + esc(ev.slide));
+      if (m2.length) parts.push('<div class="qz-ev-meta">' + m2.join(' &middot; ') + '</div>');
+    } else {
+      if (q.attribution) parts.push('<div class="qz-ev-meta">Source: ' + esc(q.attribution) + '</div>');
+      if (ev.note) parts.push('<div class="qz-ev-note">' + esc(ev.note) + '</div>');
+    }
+
+    if (ev.excerpt) parts.push('<div class="qz-ev-note">Transcript text is machine output, so it may differ from what was said word for word.</div>');
+    if (ev.note && kind !== 'source') parts.push('<div class="qz-ev-note"><b>Note:</b> ' + esc(ev.note) + '</div>');
+    if (parts.length <= 1 && !q.attribution) return '';
+    return parts.join('');
+  }
+
+  function nextQuestion() {
+    if (state.pos >= state.order.length - 1) return finish();
+    state.pos += 1;
+    renderQuestion();
+  }
+
+  /* ---------------- results ---------------- */
+  function finish() {
+    var qs = state.order;
+    var perQuestion = {};
+    var correct = 0;
+    var byOrigin = {};
+    qs.forEach(function (q) {
+      var ok = state.answers[q.id] === q.answer;
+      perQuestion[q.id] = ok;
+      if (ok) correct += 1;
+      var k = q.origin || 'lecture';
+      if (!byOrigin[k]) byOrigin[k] = { total: 0, correct: 0 };
+      byOrigin[k].total += 1;
+      if (ok) byOrigin[k].correct += 1;
+    });
+    var pct = qs.length ? Math.round((correct / qs.length) * 100) : 0;
+
+    el.resScore.textContent = pct + '%';
+    var quizTitle = state.quiz && state.quiz.lecture && state.quiz.lecture.title
+      ? state.quiz.lecture.title
+      : (state.quiz && state.quiz.title) || '';
+    el.resSub.textContent = correct + ' of ' + qs.length + ' correct' + (quizTitle ? ' · ' + quizTitle : '');
+
+    el.resBreakdown.innerHTML = Object.keys(byOrigin).map(function (k) {
+      var o = byOrigin[k];
+      return '<div class="qz-stat"><b>' + o.correct + '/' + o.total + '</b><span>' + esc(SOURCE_LABEL[k] || k) + '</span></div>';
+    }).join('') + '<div class="qz-stat"><b>' + (state.mode === 'exam' ? 'Exam' : 'Practice') + '</b><span>Mode</span></div>';
+
+    var missed = qs.filter(function (q) { return state.answers[q.id] !== q.answer; });
+    el.resReviewTitle.hidden = qs.length === 0;
+    el.resReview.innerHTML = qs.map(function (q, i) {
+      var chosen = state.answers[q.id];
+      var ok = chosen === q.answer;
+      var ev = evidenceHtml(q);
+      return '<div class="qz-rev">' +
+        '<div class="qz-rev-q" dir="auto">' + (i + 1) + '. ' + esc(q.stem) + '</div>' +
+        '<div class="qz-rev-a" dir="auto">' + (ok
+          ? '<b>' + LETTERS[q.answer] + '. ' + esc(q.options[q.answer]) + '</b>'
+          : (chosen == null ? '<i>Not answered</i>' : '<i>You chose ' + LETTERS[chosen] + '. ' + esc(q.options[chosen]) + '</i>') +
+            ' · correct: <b>' + LETTERS[q.answer] + '. ' + esc(q.options[q.answer]) + '</b>') + '</div>' +
+        '<details><summary>Explanation' + (ev ? ' and source' : '') + '</summary>' +
+          '<div style="margin-top:8px;">' + esc(q.explanation || '') + '</div>' +
+          (ev ? '<div class="qz-evidence">' + ev + '</div>' : '') +
+        '</details>' +
+      '</div>';
+    }).join('');
+
+    el.resMissedBtn.disabled = missed.length === 0;
+    el.resMissedBtn.textContent = missed.length ? 'Retry missed (' + missed.length + ')' : 'Nothing missed';
+    el.resMissedBtn.onclick = function () { startRun(missed.map(function (q) { return q.id; })); show('viewRun'); };
+
+    if (state.quiz) recordResult(state.quiz.quiz_id, perQuestion, pct);
+    show('viewResult');
+  }
+
+  /* ---------------- wiring ---------------- */
+  el.qOptions.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-opt]');
+    if (!b || b.disabled) return;
+    selectOption(Number(b.getAttribute('data-opt')));
+  });
+
+  el.nextBtn.addEventListener('click', nextQuestion);
+  el.backBtn.addEventListener('click', function () {
+    state.quiz = null;
+    renderHub();
+    show('viewHub');
+  });
+  el.modeSelect.addEventListener('change', function () {
+    state.mode = el.modeSelect.value;
+    if (state.quiz) startRun();
+  });
+  el.scopeSelect.addEventListener('change', function () {
+    state.scope = el.scopeSelect.value;
+    if (state.quiz) startRun();
+  });
+  el.resAgainBtn.addEventListener('click', function () { startRun(); show('viewRun'); });
+  el.resHomeBtn.addEventListener('click', function () { renderHub(); show('viewHub'); });
+  el.retryBtn.addEventListener('click', boot);
+
+  document.addEventListener('keydown', function (e) {
+    if (el.viewRun.hidden) return;
+    if (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (/^[1-6]$/.test(e.key)) {
+      var i = Number(e.key) - 1;
+      if (currentQ() && i < currentQ().options.length) selectOption(i);
+      e.preventDefault();
+      return;
+    }
+    if (e.key === 'Enter' || e.key === ' ') {
+      if (!el.nextBtn.disabled) { nextQuestion(); e.preventDefault(); }
+    }
+  });
+
+  function fail(title, body) {
+    el.errTitle.textContent = title;
+    el.errBody.textContent = body;
+    show('viewError');
+  }
+
+  function boot() {
+    loadIndex().then(function (manifest) {
+      state.manifest = manifest || { quizzes: [] };
+      renderHub();
+      var qid = new URLSearchParams(location.search).get('q');
+      if (qid) {
+        show('viewHub');
+        openQuiz(qid);
+      } else {
+        show('viewHub');
+      }
+    }).catch(function (err) {
+      if (/HTTP 404/.test(err.message)) {
+        state.manifest = { quizzes: [] };
+        renderHub();
+        show('viewHub');
+      } else {
+        fail('Could not load the quizzes', 'The quiz index did not load (' + err.message + '). Check your connection and try again.');
+      }
+    });
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

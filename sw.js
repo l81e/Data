@@ -3,13 +3,14 @@
    Strategy: Stale-While-Revalidate with Precache for 100% Offline Clinical Studying
    ============================================================================= */
 
-const CACHE_NAME = 'medicinebank-v3.4';
+const CACHE_NAME = 'medicinebank-v3.5';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './flash.html',
   './flashmake.html',
+  './quiz.html',
   './imagetool.html',
   './404.html',
   './manifest.json',
@@ -73,6 +74,21 @@ self.addEventListener('fetch', (event) => {
 
   // NEVER cache Supabase REST API or Storage endpoints — cloud curriculum data must always be live
   if (url.hostname.endsWith('.supabase.co') || url.hostname.endsWith('.supabase.in')) {
+    return;
+  }
+
+  // Quiz content is edited independently of the shell: always try the network first so a
+  // corrected question is never served stale from cache, and fall back to the cache offline.
+  if (url.pathname.startsWith('/quizzes/')) {
+    event.respondWith(
+      fetch(req).then((networkResponse) => {
+        if (networkResponse && networkResponse.ok) {
+          const copy = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return networkResponse;
+      }).catch(() => caches.match(req).then((cached) => cached || Response.error()))
+    );
     return;
   }
 

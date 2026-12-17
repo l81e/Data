@@ -5,6 +5,29 @@ All notable changes to the MedicineBank Data platform will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.4.0] - 2026-12-17
+
+### Added
+- **Lecture quizzes (`quiz.html`)**: an MCQ hub and runner for the Medicine 2 recordings. One quiz per
+  lecture, a practice mode with instant feedback and an exam mode with feedback at the end, per-question
+  evidence (timestamped recording link, short transcript excerpt, or source attribution for bank and
+  past-exam items), per-question review, missed-only retry, keyboard 1-4 / Enter, and a deep link
+  (`quiz.html?q=<quiz_id>`). Progress is stored in `localStorage` only.
+- **Quiz content contract (`quizzes/SCHEMA.md`) and validator (`quiz-validate.mjs`)**: one JSON file per
+  lecture plus a generated `quizzes/index.json` manifest. The validator enforces four distinct options,
+  a valid answer key, no "all of the above", answer-letter spread, the correct option not being the
+  longest more than 55% of the time, evidence on every question, attribution on bank / past-exam items,
+  excerpt length limits, and no raw transcript files in the bundle. `--release` refuses to build while
+  any quiz is still `demo` or `staged`.
+- **Header entry point**: a Quizzes link in the curriculum header.
+- **Clean URL**: `/quiz` routes to `/quiz.html` via 404.html.
+
+### Changed
+- **Service worker** (`medicinebank-v3.5`): `quiz.html` is precached, and `/quizzes/*` uses
+  network-first with a cache fallback so corrected questions are never served stale.
+- **CI**: `test-verification.mjs` gains Suite 49, which runs the quiz validator and checks the page
+  contract, so a malformed quiz file blocks a deploy.
+
 ## [3.3.0] - 2026-10-23
 
 ### Fixed
