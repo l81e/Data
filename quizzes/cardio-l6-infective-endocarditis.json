@@ -19,7 +19,8 @@
         "Circulating bacteria settle directly on healthy endothelium",
         "A jet of blood erodes the endocardium, then platelets and fibrin deposit there",
         "Immune complexes are deposited on the valve leaflets",
-        "An abscess forms inside the valve ring and spreads outwards"
+        "An abscess forms inside the valve ring and spreads outwards",
+        "Fibrin is deposited on the valve first, and bacteria then colonise the fibrin mesh"
       ],
       "answer": 1,
       "explanation": "The jet from an abnormal valve or a shunt scratches the endocardium; platelets and fibrin build up on that injury as a non-bacterial thrombotic mass, which organisms then colonise. So two things are needed: an abnormal heart and a source of organisms.",
@@ -43,7 +44,8 @@
         "Streptococcus viridans",
         "Staphylococcus aureus",
         "Enterococcus faecalis",
-        "Gram-negative bacilli"
+        "Gram-negative bacilli",
+        "Coagulase-negative staphylococci in native valve disease"
       ],
       "answer": 0,
       "explanation": "The lecturer separates the two questions examiners ask: Streptococcus viridans is the most common organism in his teaching, while Staphylococcus aureus is the most virulent. Contemporary registries put S. aureus, and in places enterococcus, ahead of viridans streptococci, so treat the 'most common' answer as lecture-scoped.",
@@ -67,7 +69,8 @@
         "Streptococcus viridans",
         "Enterococcus faecalis",
         "Coagulase-negative staphylococci",
-        "Staphylococcus aureus"
+        "Staphylococcus aureus",
+        "Streptococcus bovis in a patient with a colonic polyp"
       ],
       "answer": 3,
       "explanation": "S. aureus is the most virulent, which is why the lecturer warns that the most common and the most virulent organism are not the same answer.",
@@ -91,7 +94,8 @@
         "One set from a peripheral vein, repeated only if the patient stays febrile",
         "Two sets from the same venepuncture site at the same time",
         "Three sets from three different sites, taken an hour apart",
-        "Cultures only after the first dose of empirical antibiotics"
+        "Cultures only after the first dose of empirical antibiotics",
+        "Six sets over 24 hours, all taken after the fever spikes"
       ],
       "answer": 2,
       "explanation": "The lecturer is specific: three sets from three separate venepuncture sites, an hour apart, before empirical treatment, because the yield depends on how the samples are taken.",
@@ -115,7 +119,8 @@
         "One major and three minor criteria",
         "One major and one minor criterion",
         "Three minor criteria alone",
-        "Two minor criteria with a positive blood culture"
+        "Two minor criteria with a positive blood culture",
+        "One major and two minor criteria with a normal echocardiogram"
       ],
       "answer": 0,
       "explanation": "Definite endocarditis needs two major, or one major plus three minor, or five minor criteria. One major with one minor, or three minor alone, is only possible endocarditis.",
@@ -139,7 +144,8 @@
         "Fever above 38 C and a predisposing cardiac condition",
         "Glomerulonephritis and splinter haemorrhages",
         "Positive blood culture from a single set and a new murmur",
-        "Typical organism in repeated cultures and echocardiographic evidence of vegetation"
+        "Typical organism in repeated cultures and echocardiographic evidence of vegetation",
+        "New valvular regurgitation and a predisposing cardiac lesion"
       ],
       "answer": 3,
       "explanation": "The major criteria are microbiological and echocardiographic: a typical organism grown in repeated cultures taken properly, and a vegetation or mass seen on echo. Fever, predisposing lesions and peripheral stigmata are minor.",
@@ -163,7 +169,8 @@
         "A patient with mitral valve prolapse and no regurgitation",
         "A patient with a prosthetic valve in place",
         "A patient with well controlled hypertension",
-        "A patient with a previous uncomplicated myocardial infarction"
+        "A patient with a previous uncomplicated myocardial infarction",
+        "A patient with a bicuspid aortic valve and no previous endocarditis"
       ],
       "answer": 1,
       "explanation": "Prophylaxis is for the small high-risk group: a prosthetic or transcatheter valve, previous endocarditis, cyanotic congenital heart disease, or a ventricular assist device. Mitral valve prolapse without regurgitation is not on that list.",
@@ -187,7 +194,8 @@
         "Vancomycin 1 g intravenously one hour before",
         "A five-day course of oral amoxicillin after the procedure",
         "Amoxicillin 2 g orally or intravenously, 30-60 minutes before",
-        "No antibiotic, only good oral hygiene"
+        "No antibiotic, only good oral hygiene",
+        "Amoxicillin 500 mg three times daily starting the day before"
       ],
       "answer": 2,
       "explanation": "Two 1 g tablets (2 g) of amoxicillin or ampicillin, 30-60 minutes before the procedure, and nothing afterwards. Penicillin allergy switches to azithromycin or ceftriaxone.",
@@ -211,7 +219,8 @@
         "Ampicillin with ceftriaxone and gentamicin",
         "Amoxicillin alone by mouth",
         "Ceftriaxone alone until cultures return",
-        "Vancomycin with gentamicin and rifampin"
+        "Vancomycin with gentamicin and rifampin",
+        "Meropenem with linezolid for six weeks"
       ],
       "answer": 3,
       "explanation": "Prosthetic material within the last 12 months is covered with vancomycin, gentamicin and rifampin; the ampicillin-ceftriaxone-gentamicin regimen is for native valves or prosthetic valves older than a year.",
@@ -235,7 +244,8 @@
         "Severe valve damage that has pushed the patient into heart failure",
         "A temperature that settles after the first week of antibiotics",
         "A vegetation seen on transoesophageal echo",
-        "A positive blood culture with Streptococcus viridans"
+        "A positive blood culture with Streptococcus viridans",
+        "A new splinter haemorrhage found on examination"
       ],
       "answer": 0,
       "explanation": "The urgent indications are haemodynamic: severe valve destruction with heart failure, infection that stays uncontrolled after a week of appropriate therapy, local complications such as abscess or fistula, and a large vegetation with recurrent emboli.",
@@ -259,7 +269,8 @@
         "Osler nodes are painless and Janeway lesions are painful",
         "Osler nodes are tender, Janeway lesions are not tender",
         "Osler nodes appear only on the soles and Janeway lesions only on the palms",
-        "Osler nodes are a retinal finding and Janeway lesions a splenic one"
+        "Osler nodes are a retinal finding and Janeway lesions a splenic one",
+        "Osler nodes are on the fingertips and Janeway lesions on the nail beds"
       ],
       "answer": 1,
       "explanation": "Both are peripheral stigmata, but Osler nodes are tender nodules on the joints, palms and toes, while Janeway lesions are non-tender macules on the palms and soles. The lecturer also lists Roth spots and splinter haemorrhages.",
@@ -283,7 +294,8 @@
         "Because repeated injections damage the aortic valve directly",
         "Because drug use causes autoimmune valvulitis",
         "Because the injected material reaches the right heart and the tricuspid valve",
-        "Because drug users are usually diabetic"
+        "Because drug users are usually diabetic",
+        "Because skin organisms reach the left heart through the pulmonary veins"
       ],
       "answer": 2,
       "explanation": "Intravenous material passes through the venous circulation into the right atrium and ventricle, so the tricuspid valve is seeded and septic pulmonary emboli follow, even with no pre-existing cardiac lesion.",
