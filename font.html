@@ -1351,16 +1351,23 @@ button:disabled { opacity: .45; }
         glyphs: glyphs
       });
 
-      /* liga: typing the word's letters sets the drawn word. */
-      for (var j = 0; j < ligatures.length; j++) {
-        var text = ligatures[j].text, sub = [], ok = true;
+      /* liga: typing the word's letters sets the drawn word.
+         A shaper tries the rules that start with a letter in the order they were
+         added and takes the first one that matches, so add them longest first.
+         Otherwise a short rule shadows a longer one with the same start: "in"
+         before "ing" means "ing" never fires and Cushing comes out Cush + in + g. */
+      var rules = ligatures.slice().sort(function (a, b) {
+        return (b.text || '').length - (a.text || '').length;
+      });
+      for (var j = 0; j < rules.length; j++) {
+        var text = rules[j].text, sub = [], ok = true;
         for (var k = 0; k < text.length; k++) {
           var gi = charId[text[k]];
           if (gi === undefined) { ok = false; break; }
           sub.push(gi);
         }
         if (!ok || sub.length < 2) continue;
-        try { font.substitution.add('liga', { sub: sub, by: ligatures[j].id }); } catch (e) {}
+        try { font.substitution.add('liga', { sub: sub, by: rules[j].id }); } catch (e) {}
       }
       return font;
     }
