@@ -108,6 +108,14 @@ button:disabled { opacity: .45; }
 .chip.drawn { border-color: var(--ink); font-weight: 600; }
 .chip.current { background: var(--ink); border-color: var(--ink); color: #fff; }
 
+/* assist */
+.assist-row { display: flex; align-items: center; gap: 8px; padding: 6px var(--pad) 0; }
+.assist-row .lbl { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); flex: 0 0 auto; }
+.seg { display: flex; flex: 1 1 auto; max-width: 320px; border: 1px solid var(--line-strong); border-radius: 9px; overflow: hidden; background: #fff; }
+.seg button { flex: 1 1 0; height: 34px; padding: 0; border: 0; border-radius: 0; background: transparent; font-size: 13px; color: var(--ink); }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button.on { background: var(--ink); color: #fff; font-weight: 600; }
+
 /* sheets */
 .sheet {
   position: fixed; inset: 0; z-index: 20;
@@ -143,7 +151,7 @@ button:disabled { opacity: .45; }
 }
 
 #toast {
-  position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(8px);
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 150px); transform: translateX(-50%) translateY(8px);
   background: rgba(22,24,27,.94); color: #fff; font-size: 13px;
   padding: 10px 14px; border-radius: 8px; max-width: 88vw; text-align: center;
   opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 40;
@@ -182,6 +190,14 @@ button:disabled { opacity: .45; }
       <div class="grow"></div>
       <button id="previewBtn">Preview</button>
       <button id="exportBtn" class="primary">Export font</button>
+    </div>
+    <div class="assist-row">
+      <span class="lbl">Assist</span>
+      <div class="seg" id="assistSeg" role="group" aria-label="Brush assistance">
+        <button type="button" data-lvl="0">Off</button>
+        <button type="button" data-lvl="1">Light</button>
+        <button type="button" data-lvl="2">Strong</button>
+      </div>
     </div>
     <div class="strip" id="strip"></div>
   </footer>
@@ -425,6 +441,293 @@ var opentype=(()=>{var vn=Object.defineProperty;var vo=Object.getOwnPropertyDesc
 
 </script>
 <script>
+/* Brush assist: tidies a shaky doodle before it becomes a glyph.
+   Operates on a stroke's raw points in font units and returns a tidied polyline.
+   Level 0 is not handled here (the app uses the raw stroke untouched). */
+(function (root) {
+  'use strict';
+
+  /* The horizontal guides drawn on the canvas: baseline, x-height, cap height, descender. */
+  var GUIDES = [0, 500, 700, -200];
+
+  var LEVELS = {
+    1: { spacing: 4, radius: 3, cornerDeg: 74, rdp: 1.0, lineTol: 7, minSeg: 40, snapTol: 11,
+         axisDeg: 0, closeTol: 0, decurl: 0, dotDiag: 0 },
+    2: { spacing: 4.5, radius: 5, cornerDeg: 62, rdp: 2.2, lineTol: 13, minSeg: 28, snapTol: 20,
+         axisDeg: 6, closeTol: 28, decurl: 1, dotDiag: 18 }
+  };
+
+  function hyp(dx, dy) { return Math.sqrt(dx * dx + dy * dy); }
+  function dist(a, b) { return hyp(a[0] - b[0], a[1] - b[1]); }
+
+  function copy(pts) {
+    var out = new Array(pts.length);
+    for (var i = 0; i < pts.length; i++) out[i] = [pts[i][0], pts[i][1]];
+    return out;
+  }
+
+  function dedupe(pts, min) {
+    var out = [];
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      if (!out.length || dist(out[out.length - 1], p) >= min) out.push([p[0], p[1]]);
+    }
+    if (!out.length) return out;
+    var last = pts[pts.length - 1];
+    if (dist(out[out.length - 1], last) > 1e-9) {
+      if (out.length > 1 && dist(out[out.length - 1], last) < min * 0.6) out[out.length - 1] = [last[0], last[1]];
+      else out.push([last[0], last[1]]);
+    }
+    return out;
+  }
+
+  /* Even arc-length resampling, first and last points kept exactly. */
+  function resample(pts, s) {
+    if (pts.length < 2) return copy(pts);
+    var out = [[pts[0][0], pts[0][1]]];
+    var carry = 0;
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i];
+      var seg = dist(a, b);
+      if (seg < 1e-9) continue;
+      var t = s - carry;
+      while (t <= seg) {
+        var f = t / seg;
+        out.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+        t += s;
+      }
+      carry = seg - (t - s);
+    }
+    var last = pts[pts.length - 1];
+    var lo = out[out.length - 1];
+    if (dist(lo, last) > 1e-6) {
+      if (out.length > 1 && dist(lo, last) < s * 0.6) out[out.length - 1] = [last[0], last[1]];
+      else out.push([last[0], last[1]]);
+    }
+    return out;
+  }
+
+  /* Gaussian smoothing along the run, both ends pinned. */
+  function smooth(pts, radius) {
+    var n = pts.length;
+    if (n < 3 || radius < 1) return copy(pts);
+    var sigma = radius / 2, w = [], i, j, sum = 0;
+    for (i = -radius; i <= radius; i++) { var v = Math.exp(-(i * i) / (2 * sigma * sigma)); w.push(v); sum += v; }
+    for (i = 0; i < w.length; i++) w[i] /= sum;
+    var out = new Array(n);
+    for (i = 0; i < n; i++) {
+      if (i === 0 || i === n - 1) { out[i] = [pts[i][0], pts[i][1]]; continue; }
+      var ax = 0, ay = 0, ws = 0;
+      for (j = -radius; j <= radius; j++) {
+        var k = i + j;
+        if (k < 0) k = 0; else if (k >= n) k = n - 1;
+        var wk = w[j + radius];
+        ax += pts[k][0] * wk; ay += pts[k][1] * wk; ws += wk;
+      }
+      out[i] = [ax / ws, ay / ws];
+    }
+    return out;
+  }
+
+  /* Indices where the stroke genuinely turns a corner, so smoothing does not round it off. */
+  function findCorners(pts, deg) {
+    var n = pts.length, k = 2, out = [];
+    if (n < 5) return out;
+    var cosLimit = Math.cos(deg * Math.PI / 180);
+    var score = new Array(n);
+    for (var i = 0; i < n; i++) score[i] = 1;
+    for (i = 1; i < n - 1; i++) {
+      var a = pts[Math.max(0, i - k)], b = pts[i], c = pts[Math.min(n - 1, i + k)];
+      var v1x = b[0] - a[0], v1y = b[1] - a[1], v2x = c[0] - b[0], v2y = c[1] - b[1];
+      var l1 = hyp(v1x, v1y), l2 = hyp(v2x, v2y);
+      if (l1 < 1e-6 || l2 < 1e-6) continue;
+      score[i] = (v1x * v2x + v1y * v2y) / (l1 * l2);
+    }
+    for (i = 2; i < n - 2; i++) {
+      if (score[i] >= cosLimit) continue;
+      var best = true;
+      for (var j = -3; j <= 3; j++) {
+        if (!j) continue;
+        var m = i + j;
+        if (m >= 0 && m < n && score[m] < score[i]) { best = false; break; }
+      }
+      if (best) out.push(i);
+    }
+    return out;
+  }
+
+  function splitRuns(pts, corners) {
+    var runs = [], start = 0;
+    for (var i = 0; i < corners.length; i++) {
+      if (corners[i] > start) { runs.push(pts.slice(start, corners[i] + 1)); start = corners[i]; }
+    }
+    runs.push(pts.slice(start));
+    return runs;
+  }
+
+  function pointSeg(p, a, b) {
+    var dx = b[0] - a[0], dy = b[1] - a[1], len2 = dx * dx + dy * dy;
+    if (len2 < 1e-12) return dist(p, a);
+    var t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / len2;
+    if (t < 0) t = 0; else if (t > 1) t = 1;
+    return hyp(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy));
+  }
+
+  /* Ramer-Douglas-Peucker, open polyline. */
+  function rdp(pts, tol) {
+    if (pts.length < 3) return copy(pts);
+    var keep = new Uint8Array(pts.length);
+    keep[0] = keep[pts.length - 1] = 1;
+    var stack = [[0, pts.length - 1]];
+    while (stack.length) {
+      var seg = stack.pop(), i0 = seg[0], i1 = seg[1];
+      if (i1 <= i0 + 1) continue;
+      var a = pts[i0], b = pts[i1], best = -1, bi = -1;
+      for (var i = i0 + 1; i < i1; i++) {
+        var d = pointSeg(pts[i], a, b);
+        if (d > best) { best = d; bi = i; }
+      }
+      if (best > tol && bi > 0) { keep[bi] = 1; stack.push([i0, bi], [bi, i1]); }
+    }
+    var out = [];
+    for (var j = 0; j < pts.length; j++) if (keep[j]) out.push(pts[j]);
+    return out;
+  }
+
+  /* A run that is meant to be straight becomes exactly its chord. */
+  function straighten(run, P) {
+    if (run.length < 3) return run;
+    var a = run[0], b = run[run.length - 1];
+    var chord = dist(a, b);
+    if (chord < P.minSeg) return run;
+    var pathLen = 0;
+    for (var i = 1; i < run.length; i++) pathLen += dist(run[i - 1], run[i]);
+    if (chord / pathLen < 0.94) return run;   /* a real curve, leave it curved */
+    var maxDev = 0;
+    for (var j = 1; j < run.length - 1; j++) {
+      var d = pointSeg(run[j], a, b);
+      if (d > maxDev) maxDev = d;
+    }
+    if (maxDev <= P.lineTol) return [[a[0], a[1]], [b[0], b[1]]];
+    return run;
+  }
+
+  /* Drops tiny hooks and curls left by a shake: a sharp reversal that goes nowhere. */
+  function decurl(pts) {
+    var n = pts.length;
+    if (n < 4) return copy(pts);
+    var out = [];
+    for (var i = 0; i < n; i++) {
+      if (i > 0 && i < n - 1) {
+        var a = pts[i - 1], b = pts[i], c = pts[i + 1];
+        var v1x = b[0] - a[0], v1y = b[1] - a[1], v2x = c[0] - b[0], v2y = c[1] - b[1];
+        var l1 = hyp(v1x, v1y), l2 = hyp(v2x, v2y);
+        if (l1 > 1e-6 && l2 > 1e-6 && dist(a, c) < 14) {
+          var dot = (v1x * v2x + v1y * v2y) / (l1 * l2);
+          if (dot < -0.45) continue;   /* reversal inside a few units: drop it */
+        }
+      }
+      out.push([pts[i][0], pts[i][1]]);
+    }
+    return out.length >= 2 ? out : copy(pts);
+  }
+
+  /* Near-vertical segments become exactly vertical, near-horizontal exactly horizontal. */
+  function axisAlign(pts, deg) {
+    var n = pts.length, out = copy(pts), tan = Math.tan(deg * Math.PI / 180);
+    for (var i = 0; i < n - 1; i++) {
+      var a = pts[i], b = pts[i + 1];
+      var dx = b[0] - a[0], dy = b[1] - a[1];
+      if (hyp(dx, dy) < 24) continue;
+      if (Math.abs(dx) <= Math.abs(dy) * tan) {
+        var mx = (a[0] + b[0]) / 2;
+        out[i][0] = mx; out[i + 1][0] = mx;
+      } else if (Math.abs(dy) <= Math.abs(dx) * tan) {
+        var my = (a[1] + b[1]) / 2;
+        out[i][1] = my; out[i + 1][1] = my;
+      }
+    }
+    return out;
+  }
+
+  function snapPoint(p, tol) {
+    var best = -1, bd = tol;
+    for (var g = 0; g < GUIDES.length; g++) {
+      var d = Math.abs(p[1] - GUIDES[g]);
+      if (d <= bd) { bd = d; best = g; }
+    }
+    var out = [p[0], p[1]];
+    if (best >= 0) out[1] = GUIDES[best];
+    return out;
+  }
+
+  function snapNodes(pts, nodes, tol) {
+    var out = copy(pts);
+    var seen = {};
+    for (var k = 0; k < nodes.length; k++) {
+      var i = nodes[k];
+      if (i < 0 || i >= out.length || seen[i]) continue;
+      seen[i] = 1;
+      var s = snapPoint(out[i], tol);
+      out[i] = s;
+    }
+    return out;
+  }
+
+  function bbox(pts) {
+    var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (var i = 0; i < pts.length; i++) {
+      if (pts[i][0] < x0) x0 = pts[i][0];
+      if (pts[i][0] > x1) x1 = pts[i][0];
+      if (pts[i][1] < y0) y0 = pts[i][1];
+      if (pts[i][1] > y1) y1 = pts[i][1];
+    }
+    return { x0: x0, x1: x1, y0: y0, y1: y1, w: x1 - x0, h: y1 - y0 };
+  }
+
+  /* raw points in font units + level (1 light, 2 strong) -> tidied points. */
+  function assistStroke(raw, level) {
+    var P = LEVELS[level];
+    if (!P || !raw || !raw.length) return copy(raw || []);
+    var pts = dedupe(raw, 1);
+    if (!pts.length) return pts;
+    if (pts.length === 1) return [snapPoint(pts[0], P.snapTol)];
+
+    if (P.dotDiag) {
+      var bb = bbox(pts);
+      if (hyp(bb.w, bb.h) < P.dotDiag) return [[(bb.x0 + bb.x1) / 2, (bb.y0 + bb.y1) / 2]];
+    }
+
+    var rs = resample(pts, P.spacing);
+    var runs = splitRuns(rs, findCorners(rs, P.cornerDeg));
+    var out = [], nodes = [];
+    for (var i = 0; i < runs.length; i++) {
+      var run = runs[i];
+      if (run.length > 1) {
+        run = smooth(run, P.radius);
+        if (P.decurl) run = decurl(run);
+        run = rdp(run, P.rdp);
+        run = straighten(run, P);
+      }
+      if (out.length) { nodes.push(out.length - 1); run = run.slice(1); }
+      for (var j = 0; j < run.length; j++) out.push([run[j][0], run[j][1]]);
+    }
+    if (out.length < 2) return out;
+    nodes.push(0);
+    nodes.push(out.length - 1);
+
+    if (P.axisDeg) out = axisAlign(out, P.axisDeg);
+    if (P.closeTol && out.length > 3 && dist(out[0], out[out.length - 1]) < P.closeTol) {
+      out[out.length - 1] = [out[0][0], out[0][1]];
+    }
+    return snapNodes(out, nodes, P.snapTol);
+  }
+
+  root.BrushAssist = { assistStroke: assistStroke, LEVELS: LEVELS, GUIDES: GUIDES };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 /* Font maker: doodle each letter over a faint guide letter, export a real .otf. */
 (function () {
   'use strict';
@@ -454,7 +757,7 @@ var opentype=(()=>{var vn=Object.defineProperty;var vo=Object.getOwnPropertyDesc
     '#': 'numbersign', '@': 'at', '$': 'dollar', '%': 'percent', ' ': 'space'
   };
 
-  var state = { family: 'My Font', glyphs: {}, current: 'A', guide: true };
+  var state = { family: 'My Font', glyphs: {}, current: 'A', guide: true, assist: 1 };
   var undoStack = [];
   var view = { scale: 1, ox: 0, oy: 0 };
   var drawing = false, curStroke = null;
@@ -513,10 +816,33 @@ var opentype=(()=>{var vn=Object.defineProperty;var vo=Object.getOwnPropertyDesc
     if (undoStack.length > 60) undoStack.shift();
   }
 
+  /* ---------- brush assist ---------- */
+
+  var strokeCache = new WeakMap();
+
+  function assistedStroke(st) {
+    var lvl = state.assist;
+    if (!lvl) return st;
+    var e = strokeCache.get(st);
+    if (e && e.level === lvl && e.n === st.length) return e.out;
+    var out = window.BrushAssist.assistStroke(st, lvl);
+    strokeCache.set(st, { level: lvl, n: st.length, out: out });
+    return out;
+  }
+
+  /* Strokes as they should be drawn and traced: tidied when assist is on. */
+  function assistedStrokes(ch) {
+    var raw = state.glyphs[ch] || [];
+    if (!state.assist) return raw;
+    var out = new Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = assistedStroke(raw[i]);
+    return out;
+  }
+
   function save() {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
-        family: state.family, glyphs: state.glyphs, current: state.current, guide: state.guide
+        family: state.family, glyphs: state.glyphs, current: state.current, guide: state.guide, assist: state.assist
       }));
     } catch (e) {}
   }
@@ -531,6 +857,7 @@ var opentype=(()=>{var vn=Object.defineProperty;var vo=Object.getOwnPropertyDesc
         if (d.glyphs && typeof d.glyphs === 'object') state.glyphs = d.glyphs;
         if (typeof d.current === 'string' && CHARS.indexOf(d.current) >= 0) state.current = d.current;
         if (typeof d.guide === 'boolean') state.guide = d.guide;
+        if (d.assist === 0 || d.assist === 1 || d.assist === 2) state.assist = d.assist;
       }
     } catch (e) {}
   }
@@ -591,7 +918,7 @@ var opentype=(()=>{var vn=Object.defineProperty;var vo=Object.getOwnPropertyDesc
     ctx.strokeStyle = '#16181b';
     ctx.fillStyle = '#16181b';
     ctx.lineWidth = BRUSH * s;
-    var strokes = state.glyphs[state.current] || [];
+    var strokes = assistedStrokes(state.current);
     for (var k = 0; k < strokes.length; k++) {
       var st = strokes[k];
       if (!st.length) continue;
@@ -722,7 +1049,7 @@ var opentype=(()=>{var vn=Object.defineProperty;var vo=Object.getOwnPropertyDesc
   function bump() { rev++; }
 
   function getContours(ch) {
-    var strokes = state.glyphs[ch];
+    var strokes = assistedStrokes(ch);
     if (!strokes || !strokes.length) return null;
     var c = contourCache[ch];
     if (c && c.rev === rev) return c.contours;
@@ -1083,6 +1410,30 @@ var opentype=(()=>{var vn=Object.defineProperty;var vo=Object.getOwnPropertyDesc
     bump();
     save(); draw(); refreshChrome();
   });
+  var assistSeg = document.getElementById('assistSeg');
+  function refreshAssist() {
+    var bs = assistSeg.getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) {
+      var on = Number(bs[i].getAttribute('data-lvl')) === state.assist;
+      bs[i].className = on ? 'on' : '';
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  assistSeg.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!b || !assistSeg.contains(b)) return;
+    var lvl = Number(b.getAttribute('data-lvl'));
+    if (lvl === state.assist) return;
+    state.assist = lvl;
+    bump();
+    refreshAssist();
+    draw();
+    save();
+    toast(lvl === 0 ? 'Assist off: your doodle, untouched'
+      : lvl === 1 ? 'Assist light: strokes smoothed'
+      : 'Assist strong: smoothed, straightened and snapped to the lines', 2400);
+  });
+
   document.getElementById('prevBtn').addEventListener('click', function () { step(-1); });
   document.getElementById('nextBtn').addEventListener('click', function () { step(1); });
   document.getElementById('exportBtn').addEventListener('click', exportFont);
@@ -1095,6 +1446,7 @@ var opentype=(()=>{var vn=Object.defineProperty;var vo=Object.getOwnPropertyDesc
   /* ---------- boot ---------- */
 
   load();
+  refreshAssist();
   buildStrip();
   refreshChrome();
   resize();
@@ -1107,6 +1459,9 @@ var opentype=(()=>{var vn=Object.defineProperty;var vo=Object.getOwnPropertyDesc
 
   window.__fm = {
     state: state,
+    assistStroke: function (st, lvl) { return window.BrushAssist.assistStroke(st, lvl); },
+    assistedStrokes: assistedStrokes,
+    refreshAssist: refreshAssist,
     vectorizeGlyph: vectorizeGlyph,
     contoursToPath: contoursToPath,
     buildFont: buildFont,
