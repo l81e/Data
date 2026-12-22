@@ -1453,16 +1453,17 @@ button:disabled { opacity: .45; }
     return out;
   }
 
-  /* A letter typed twice in a row gets a small dot above the second one, but
-     only when that second letter is an ordinary letter glyph. When a saved word
-     or part rule covers it, his drawing stands as drawn and no dot is added. */
+  /* A letter typed twice in a row becomes that one letter carrying a small dot
+     above it, and only when both positions are ordinary letter glyphs. When a
+     saved word or part rule covers the second letter, his drawing stands as
+     drawn: no collapse, no dot. */
   function isDoubledLetter(prev, tok) {
     if (!prev || !tok) return false;
     if (isWordKey(prev.key) || isWordKey(tok.key)) return false;
     if (typeof prev.key !== 'string' || typeof tok.key !== 'string') return false;
     if (prev.key.length !== 1 || tok.key.length !== 1) return false;
     if (!/[a-z]/i.test(tok.key)) return false;
-    return prev.key.toLowerCase() === tok.key.toLowerCase();
+    return prev.key === tok.key;
   }
 
   function inkTopOf(contours) {
@@ -1524,7 +1525,15 @@ button:disabled { opacity: .45; }
       var parts = [], totalW = 0;
       for (var c = 0; c < toks.length; c++) {
         var m = measureKey(g, toks[c].key, size, toks[c].text);
-        parts.push({ tok: toks[c], m: m });
+        var lastPart = parts.length ? parts[parts.length - 1] : null;
+        /* A repeated drawn letter is drawn once, with the dot, so the line
+           closes up by one letter's width. */
+        if (lastPart && !lastPart.dotted && lastPart.m.contours && m.contours &&
+            isDoubledLetter(lastPart.tok, toks[c])) {
+          lastPart.dotted = true;
+          continue;
+        }
+        parts.push({ tok: toks[c], m: m, dotted: false });
         totalW += m.advance;
       }
       var sc = totalW > maxW ? maxW / totalW : 1;
@@ -1546,7 +1555,7 @@ button:disabled { opacity: .45; }
           g.fillStyle = '#16181b';
           g.fill('nonzero');
           g.restore();
-          if (p > 0 && isDoubledLetter(parts[p - 1].tok, part.tok)) drawRepeatDot(g, x, baseline, part.m.contours, s2);
+          if (part.dotted) drawRepeatDot(g, x, baseline, part.m.contours, s2);
           x += part.m.advance * sc;
         } else {
           g.font = s2 + 'px ' + GUIDE_STACK;
