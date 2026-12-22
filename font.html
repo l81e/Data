@@ -783,6 +783,7 @@ button:disabled { opacity: .45; }
   var GUIDE_STACK = 'system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif';
 
   var UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  var DOUBLED_CHARS = (UPPER + 'abcdefghijklmnopqrstuvwxyz').split('');
   var LOWER = 'abcdefghijklmnopqrstuvwxyz';
   var DIGITS = '0123456789';
   var PUNCT = '.,:;!?\'"-_()/&+*=#@$%';
@@ -794,6 +795,16 @@ button:disabled { opacity: .45; }
   var WORD_MAX = 18;
   var WORD_MARGIN = 90;
   var WORD_ADV_MAX = 9000;
+
+  /* One drawing, several codepoints: a phone or a word processor types a
+     curly apostrophe where the rule was drawn on the straight one, and a
+     non-breaking space where the rule was drawn on a plain space. Each entry
+     here is another codepoint that maps to the same glyph. */
+  var SAME_GLYPH = {
+    "'": [0x2018, 0x2019, 0x02BC],
+    '"': [0x201C, 0x201D],
+    ' ': [0x00A0]
+  };
 
   var GLYPH_NAMES = {
     '.': 'period', ',': 'comma', ':': 'colon', ';': 'semicolon', '!': 'exclam',
@@ -1283,6 +1294,22 @@ button:disabled { opacity: .45; }
     return Math.round(Math.min(Math.max(maxX + SIDE_BEARING, 140), maxAdv || 1600));
   }
 
+  /* The dot over a repeated letter: same ink as the letters, sized from the
+     em, sitting clear above the top of the letter's own ink. Mirrors the
+     preview's drawRepeatDot. */
+  function repeatDotContour(contours) {
+    var ink = inkTopOf(contours);
+    if (!isFinite(ink.top)) return null;
+    var r = EM * 0.045;
+    var cy = ink.top + r * 1.9;
+    var pts = [];
+    for (var i = 0; i < 16; i++) {
+      var a = Math.PI * 2 * i / 16;
+      pts.push([Math.round(ink.cx + r * Math.cos(a)), Math.round(cy + r * Math.sin(a))]);
+    }
+    return { pts: pts };
+  }
+
   function slug(s) {
     var out = String(s || '').replace(/[^A-Za-z0-9]+/g, '');
     return out.slice(0, 32) || 'MyFont';
@@ -1292,7 +1319,7 @@ button:disabled { opacity: .45; }
   function buildFont(onProgress) {
     var glyphs = [new opentype.Glyph({ name: '.notdef', unicode: 0, advanceWidth: 500, path: new opentype.Path() })];
     glyphs.push(new opentype.Glyph({ name: 'space', unicode: 32, advanceWidth: 260, path: new opentype.Path() }));
-    var charId = { ' ': 1 };
+    var charId = { ' ': 1, '\u00A0': 1 };
     var queue = CHARS.slice();
     var made = 0;
     var total = CHARS.length + 2 + words().length;
@@ -1301,10 +1328,12 @@ button:disabled { opacity: .45; }
       if (!queue.length) return addWords();
       var ch = queue.shift();
       var contours = getContours(ch);
+      var uni = [ch.charCodeAt(0)].concat(SAME_GLYPH[ch] || []);
       charId[ch] = glyphs.length;
+      for (var u = 1; u < uni.length; u++) charId[String.fromCharCode(uni[u])] = glyphs.length;
       glyphs.push(new opentype.Glyph({
         name: GLYPH_NAMES[ch] || ch,
-        unicode: ch.charCodeAt(0),
+        unicodes: uni,
         advanceWidth: contours ? advanceFor(contours) : 400,
         path: contours ? contoursToPath(contours) : new opentype.Path()
       }));
@@ -1337,6 +1366,34 @@ button:disabled { opacity: .45; }
         ligatures.push({ text: w.text, id: id });
       });
 
+      /* The same rule with its first letter capitalized, so a rule drawn for
+         "'s" also fires on "'S". A rule that already has a capital twin in the
+         list is left alone. */
+      var have = {};
+      ligatures.forEach(function (l) { have[l.text] = true; });
+      ligatures.slice().forEach(function (l) {
+        var cap = l.text.replace(/[a-z]/, function (c) { return c.toUpperCase(); });
+        if (cap !== l.text && !have[cap]) { have[cap] = true; ligatures.push({ text: cap, id: l.id }); }
+      });
+
+      /* A letter typed twice is drawn once, with a small dot above it. One
+         glyph per drawn letter, and the pair rule that selects it. */
+      var dots = [];
+      for (var d = 0; d < DOUBLED_CHARS.length; d++) {
+        var dc = DOUBLED_CHARS[d];
+        var base = getContours(dc);
+        if (!base || charId[dc] === undefined) continue;
+        var dot = repeatDotContour(base);
+        if (!dot) continue;
+        var dg = glyphs.length;
+        glyphs.push(new opentype.Glyph({
+          name: 'repeat' + (GLYPH_NAMES[dc] || dc),
+          advanceWidth: advanceFor(base),
+          path: contoursToPath(base.concat([dot]))
+        }));
+        dots.push({ sub: [charId[dc], charId[dc]], by: dg });
+      }
+
       var family = (state.family || 'My Font').trim() || 'My Font';
       var font = new opentype.Font({
         familyName: family,
@@ -1368,6 +1425,26 @@ button:disabled { opacity: .45; }
         }
         if (!ok || sub.length < 2) continue;
         try { font.substitution.add('liga', { sub: sub, by: rules[j].id }); } catch (e) {}
+      }
+
+      /* The pair rules go in a second lookup of the same feature, so the shaper
+         runs them over the line after the word rules have had their turn. That
+         is what keeps a doubled letter that starts a rule out of the collapse:
+         in ssymptom the second s is already inside his symptom drawing by then,
+         so only plain pairs like the nn in running are left to dot. */
+      if (dots.length) {
+        var gsub = font.tables && font.tables.gsub;
+        var feats = (gsub && gsub.features) || [];
+        var liga = null;
+        for (var f = 0; f < feats.length; f++) if (feats[f].tag === 'liga') liga = feats[f];
+        if (liga) {
+          var before = liga.feature.lookupListIndexes;
+          liga.feature.lookupListIndexes = [];
+          for (var q = 0; q < dots.length; q++) {
+            try { font.substitution.add('liga', dots[q]); } catch (e) {}
+          }
+          liga.feature.lookupListIndexes = before.concat(liga.feature.lookupListIndexes);
+        }
       }
       return font;
     }
@@ -1430,9 +1507,20 @@ button:disabled { opacity: .45; }
     return { advance: g.measureText(text).width, fallback: true, text: text };
   }
 
+  /* A phone types curly marks where a rule was drawn with straight ones. Fold
+     them so the preview agrees with the exported font. */
+  function plainMarks(s) {
+    return String(s).replace(/[\u2018\u2019\u02BC]/g, "'")
+      .replace(/[\u201C\u201D]/g, '"')
+      .replace(/\u00A0/g, ' ');
+  }
+
   /* Splits a preview line into glyph keys: saved words first, longest match wins. */
   function tokenize(line) {
-    var ws = words().filter(function (w) { return w.text; });
+    line = plainMarks(line);
+    var ws = words().filter(function (w) { return w.text; }).map(function (w) {
+      return { id: w.id, text: plainMarks(w.text) };
+    });
     ws.sort(function (a, b) { return b.text.length - a.text.length; });
     var out = [], i = 0;
     while (i < line.length) {
