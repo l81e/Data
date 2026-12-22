@@ -1372,7 +1372,7 @@ button:disabled { opacity: .45; }
       var have = {};
       ligatures.forEach(function (l) { have[l.text] = true; });
       ligatures.slice().forEach(function (l) {
-        var cap = l.text.replace(/[a-z]/, function (c) { return c.toUpperCase(); });
+        var cap = l.text.replace(/^([^a-zA-Z]*)([a-z])/, function (m, pre, c) { return pre + c.toUpperCase(); });
         if (cap !== l.text && !have[cap]) { have[cap] = true; ligatures.push({ text: cap, id: l.id }); }
       });
 
